@@ -1,0 +1,428 @@
+ 
+Claude made me 75 designer quality
+websites in a single day. Every site
+behind me is one of those sites that he
+made for me, and each one was created
+with a single prompt. I never wrote any
+type of code. I never moved really
+anything around. I give a prompt, and I
+got a site back. This one, for example,
+launches a rocket into orbit as you
+scroll. This one, a gold ring turns into
+3D.
+And I put all 75 into a free library,
+and each one is a prompt you copy into
+Claude to make your own version of this
+website. In this video, I'm going to
+show you seven of them because I want to
+show you exactly how this whole process
+works step-by-step. And each example, I
+want to show you something new, some
+tips that I learned along the way of
+making websites with Claude. And by the
+end of it, I'll also show you how to
+connect this to your own live domain.
+And this is the library that I mentioned
+here. So, it has 75 designs in 11
+groups. So, I broke it down into these
+categories. So, if you have a startup,
+for example, it'll just show you the
+startups. If you have, let's say, a
+fitness website, these are the fitness
+ones. And I also made a category here
+for Black Friday. But, let me show you
+what the live example of these sites
+look like. I already showed you some of
+them. Here's the desktop version of that
+site. So, any of them, you could
+actually see what the site would look
+like as you scroll through it. And the
+great thing about these is they're
+already optimized for iPad. So, you can
+see exactly what it looks like on the
+iPad here. And they're also optimized
+for your phone here. So, this is what
+ends up looking like on your phone. You
+don't have to do any extra work. The
+prompt just creates them in Claude in
+those three different sizes for you.
+Now, you could grab this whole library
+for free. I'll put a link in the
+description of this video. I'll also put
+a QR code here on screen. So, every
+single example that you see, all you
+have to do is click on that example, and
+then look at it live across the
+different devices that I showed you,
+fill this out here, and then just copy
+the prompt from here and then I'll show
+you with the examples on exactly how it
+ends up working. I also put some
+follow-up things here and I have a setup
+guide here on exactly how to do this
+with the step-by-step setup guide, but
+I'll cover that in my examples. But make
+sure you grab this, it'll make this
+video more useful. So, what exactly do
+you need to do the exact same thing?
+Well, you just need to download Claude
+to your computer. Technically, it uses
+another part of Claude called Claude
+Coding. Again, if you don't know
+anything about code, don't worry about
+the word code in the name. It actually
+will require no coding at all. We're not
+even going to look at the code, but you
+just download it for your Mac or PC. And
+this will require the paid Claude
+subscription. So, if you watch my
+videos, you probably already have this
+subscription, basically $20 monthly or
+$17 yearly subscription. To make all 75,
+I was on this plan right here, this
+ultra plan for 200 bucks a month, but I
+didn't go over that and I was using it
+for all kinds of other things. So, it
+wasn't just that I was using it to build
+these websites for this video, but this
+is the plan I had. So, if you just plan
+on making one or two websites, this pro
+plan is fine. Now, when you have Claude
+installed on your computer, you just
+have to go from the Claude chat icon on
+top over to Claude Code, which is this
+icon and it looks like this. But again,
+all I have to do is type in a prompt
+here, too. I don't have to do anything
+technical on this. Works similar to the
+Claude chat, but this will actually be
+able to create things like the websites
+that I showed you. Now, for the first
+demo, let's say you're a marketing
+agency. Well, you could use some of
+these templates here to create local
+business websites. And here, I just have
+local services as a category here. And
+let's say this is the one that I want to
+create here. This is for a plumbing
+company here. Makes it really obvious
+what the CTA is. Let me just show you
+what this website looks like. So, it has
+a really unique look. It has really fun
+animations to it and it actually breaks
+down all the different prices they have
+to offer. The CTA is right on top.
+Getting a quote is really easy down
+here. And it has a box here where you
+would send the information to your
+email. But it does say the font and
+brand colors for every one of them up
+here. I'm going to go ahead and copy
+this prompt from here. And now in this
+code tab here, I'm going to paste that
+prompt, but I also want to show you one
+other thing you got to do. You could
+actually choose a folder, so if I press
+choose folder, you could choose a folder
+so it creates those files right on your
+computer. And I'll put everything into
+this folder and I'm going to say trust
+workspace. There's also this permission
+option right here. So, if you just want
+this to go and do all the work, just set
+it to auto. This will take care of all
+the permission it needs to do it. Now,
+if you want more control, you could set
+it to manual or accept edits. Plan is if
+you don't have a prompt to start with,
+you could just chat with it and plan it
+and then set one of these permissions
+here. I typically set this on auto, but
+I've been using cloud code for a long
+time. I'm pretty comfortable with it.
+And if you're new to cloud, by the way,
+I also used Opus 5.5. That's the model
+that I used, but again, if a new model
+comes out, always use the best model
+available. Before reasoning effort right
+here, basically how long you think it
+takes to create something for you. I
+offset mine to extra, but medium and
+high also got me pretty good websites.
+But just to follow what I did, I was on
+extra for all 75 websites. Now, let me
+show you exactly what it ended up giving
+me while this was working. You pretty
+much get a finished website. Let me open
+this up here. And look how creative this
+is. As I scroll down, the water goes
+down the pipe here and by the end, if I
+get to the end here, it fills out our
+logo. And I just changed the name here
+to Skills Plumbing from what the
+template gave me. I mean, how cool of a
+website is this? The other things you'll
+see is if he finds any issues, for
+example, it says a 555 isn't a working
+area code. I put a fake number there.
+So, it's telling me things to look out
+for. And if it looks right, I could say
+it looks right. If it doesn't look
+right, I could say no, it needs changes.
+And if I open this again, you also get
+this toolbar down here. So, if I want to
+specifically change something, I could
+highlight exactly that and then tell in
+chat just to change that section or just
+to change the color of something. But if
+you describe it to it does a really good
+job doing that. And remember that folder
+we created? Well, he's created those
+files right on my computer. So, index,
+style, and script. I have an example
+where I'll show you exactly how to put
+it on the web with your own custom
+domain so you can send people exactly to
+your website. And some of these take 30
+minutes, some of them took 10 minutes.
+It really depends on what reasoning you
+have and if you have other things
+running. I actually have multiple other
+projects running right now on my
+account, so it slowed it down a bit, but
+it's extremely impressive. Now, this
+next demo is for a creator's brand for a
+cold brew company. So, there's a couple
+of different examples, but let me show
+you this one here. And this one's
+actually one of my favorites. It's super
+animated type of a website. Things are
+moving. It has a really cool look to it.
+&gt;&gt; [laughter]
+&gt;&gt; It has a lot of animation going on here.
+And again, as usual, fill out all these
+right here and then take the prompt. And
+the reason why they end up looking
+exactly like my demos is because the
+prompt really spells out what these
+should look like. And it tells you
+exactly how to change the colors with
+your own brand color. So, it makes it
+really easy. And these follow-up prompts
+come in handy, too, because a lot of
+times you might not get it exactly the
+way you want it to, especially if you're
+customizing it for yourself. I also made
+another beverage one. So, if I scroll
+through this one, this has a whole
+different style. Now, let me show you
+one interesting thing with this one that
+you could turn on. There is something
+called remote control. So, if you turn
+this on, and this has to happen in every
+chat that you create, and you get the
+Claude app on your phone, it will
+actually ping you if he needs any
+changes or if you wanted to give it any
+revisions from your phone or do any
+reviews, you could do that on the go.
+You don't have to be sitting on your
+computer to do that. Now, for this next
+one, you also could actually choose from
+the style drop down that I added. So, if
+you want it more cinematical looking
+here or something that looks more
+simple, this does have different styles
+that you could choose from. And as I
+mentioned, some of them do have photos.
+So, let me actually choose any style
+with photos. So, you could see these are
+using actual photos. If I click on one
+of them here, this one does use photos
+here. So, how do you exactly add photos
+when it's trying to do that design.
+Well, there's a couple of things you
+could do is you could use royalty-free
+photos or if you have your own photos.
+If you want to use royalty-free photos,
+there's a website called unsplash.com.
+This is just a free website and this
+website has literally millions of photos
+across a ton of different categories.
+So, you could download them from here
+and then use those on your site. So, for
+example, the sofa that was used in that
+came directly from here. So, once you
+download it though, you don't have to
+upload it to Claude. Instead, go to a
+folder on your computer and just create
+a folder for whatever project you have
+and within that folder, create another
+folder called photos and in that photos
+folder, you could just add any photo
+that you want to use. And remember, we
+pointed that project to this folder
+here. So, it'll be able to pull in any
+photos that I have now or if I continue
+to add to it. Now, this Black Friday
+category ended up turning out really,
+really nice. So, let me show you this
+example right here. And this one
+actually has two different panels. So,
+as I scroll through the left side here,
+you could see the right side actually
+looks totally different. So, this is
+another type of website you could
+create. This Black Friday one is
+actually one of my favorites here and I
+think it especially looks great on the
+phone, right? You have the headline
+right on top. You have an image, things
+are moving and it looks really, really
+good on mobile with a different type of
+menu here. That's really nice and easy
+to read. Next, I want to show you a 3D
+demo here. Let me open this one up. Now,
+let me scroll through this one and this
+is really cool. this 3D object that
+moves as you scroll through the site.
+And I haven't seen anything like this
+before. It was just such a creative way
+to showcase [snorts] a product here. So,
+if you have any type of product that
+could use 3D, Claude actually made this.
+This is not an image that I gave. It
+Claude made every single thing you see
+on this and it didn't use any images to
+do it. It even does it on the iPad view,
+too and the mobile view, too. So, it
+works on every device. And you can see
+typically for all these, the prompt
+follows the similar type of structure.
+So, it has those things about your
+business that requires these
+placeholders to be filled and then the
+design of it and how it should be built.
+It's telling Claude exactly what to do.
+So, if there's a photo, it's telling you
+to look for a photos folder. If there
+isn't one, just ignore that prompt. But,
+it has these six steps that it has to go
+through. Now, my background's in video
+production, so I added a whole video
+production category. I want to show you
+this Uplink Studio here. And let me show
+you my favorite part about this website
+here. As you scroll through, you get to
+this timeline here. I love this
+animation here. And it has a lot more
+creative sections to it, too, to tell
+you exactly what they do here. So, this
+one is one of my favorite templates,
+too, especially if you're an editor or
+if you run a production company. Now,
+this next one is for courses. So, if you
+have courses, this is a really
+interesting one. And this one is for a
+copywriting course. So, let me just
+scroll to show you what it does. As I
+scroll through, this pencil moves up and
+down. I mean,
+this is another really creative one
+here. And under the cinematic category,
+I want to show you this one. This
+actually ended up being my favorite one
+of them all, especially if you have a
+SaaS company. So, this is under the
+startup and tech category. Now, as you
+scroll through this one, this rocket
+launches and goes through these
+different stages and then it starts
+going through the rest of the website.
+And somehow the same exact idea even
+works on the phone here. So, as you go
+through the phone version, you could see
+it's just so well organized here for
+mobile view. Okay. Now, let's say you
+created the perfect website, use a
+template, you customize it exactly for
+you. And by the way, you can do this in
+Claude chat, but Claude code actually
+goes through its own work and ends up
+being a far better result. That's why
+I'm showing you this exact same process
+that I've been using. And now, it's
+sitting on a folder on my computer, but
+I can't share a link technically, right?
+So, I added this section here for going
+online. You want to share your Claude
+code, and all you have to do is publish
+my site as an artifact with all these
+photos included, then tell me exactly
+where to click to share it. So, I'm
+going to copy this prompt here, and in a
+couple minutes it creates this link
+right here. So, this is actually now
+going to be a live link. Now, if I click
+that link, this is actually now a web
+link, but it's still private. So, all I
+have to do is press share, and you just
+have to change the privacy settings to
+anyone with a link, and then say share
+publicly. And now, if you just copy that
+link from here and open up any web page,
+anyone is going to be able to see
+exactly what you saw on your computer.
+But, it's still not exactly what you
+want if you want a real business to be
+using this website because this is
+technically still a Claude artifact, so
+it's on the Claude domain. What you want
+to do in most cases is actually create
+your own custom domain and upload to
+that. So, the easiest way to do that is
+there is an app called Netlify, so
+app.netlify.com,
+and I actually put it in this resource.
+So, this is kind of the second way, and
+really the right way on your own domain
+to do it. So, you go to this link right
+here, and this shows you a step-by-step
+on exactly how to do it. And it's super
+simple, I'll just show you. Remember
+that first website we created here, that
+plumbing one? I could grab that folder,
+and remember this just had those three
+different files that it created on our
+computer. So, I'm going to drag and drop
+it here. So, that's now going to upload
+it to this platform, and then you just
+have to say claim the site, and once you
+create yourself a free account here, it
+brings you here, and it technically puts
+it on this domain right here. So, this
+is still a public domain, but we want to
+make our own. So, in order to do that,
+if you go to project overview, and if
+you go to domain management, you could
+actually add a domain. Now, domains are
+paid, but you don't have to buy it from
+them. You could buy it from GoDaddy, or
+wherever you get your domain. And then
+you just add the domain by pressing add
+the one you own, or you could buy one
+directly from here, and then it'd be
+whatever domain you want attached to
+this website. And as [clears throat] I
+mentioned, the link in the description
+brings you to this page here. So, this
+is a free resource on our website, and
+any of the websites that you want to
+create from here, just copy and paste
+the prompt by customizing it. Now, I've
+been using Cloud a whole lot lately, so
+you actually could create 3D things,
+too, like entire 3D worlds you could
+walk through. So, I created a video
+covering exactly how to do that right
+here. Thanks for watching this one.
