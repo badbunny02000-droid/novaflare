@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Corner Koropi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, plain, family taverna; short sentences, two languages.
+   IDEA: the fishmonger's ice counter where guests pick their own fish.
+   PICTURE: tiled wall, steel tray of crushed ice, fish and lemons, a hanging painted sign.
+   COLOUR and TYPE: whitewash white, harbour-tile teal, tomato red for "hot", lemon; Commissioner (Greek + Latin).
+   LAYOUT: hero scene first, then menu board, hours with live open/closed, find us; sticky call bar on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b2229);--ink:light-dark(#10303a,#eef6f7);--soft:light-dark(#4b6770,#a9c3c8);
+--teal:light-dark(#1d6f80,#2b8ea2);--teal2:light-dark(#e6f2f4,#12343d);--red:#d6382b;--lemon:#f3c531;--line:light-dark(#d5e5e8,#1f4752)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.01em;margin-bottom:18px}
+h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:62ch}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--soft)}
+.links a:hover{color:var(--ink);background:var(--teal2)}
+.lang{display:flex;border:2px solid var(--teal);border-radius:999px;overflow:hidden}
+.lang button{font:700 14px Commissioner,sans-serif;border:0;background:none;color:var(--teal);padding:9px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:#fff}
+
+/* hero */
+.hero{background:var(--teal2)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--soft);margin:18px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn.call{background:var(--red);color:#fff}
+.btn.call:hover{background:#b92c21}
+.btn.ghost{border:2px solid var(--teal);color:var(--teal)}
+.btn.ghost:hover{background:var(--teal);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:22px;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--soft)}
+.status.open .dot{background:#22a35a;box-shadow:0 0 0 4px rgba(34,163,90,.2)}
+.status.closed .dot{background:var(--red)}
+.scene{position:relative;aspect-ratio:600/440}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sign{transform-origin:300px 30px;animation:swing 3.2s ease-in-out 1}
+@keyframes swing{0%{transform:rotate(-5deg)}40%{transform:rotate(3deg)}70%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.sign{animation:none}}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:8px}
+.step{border-top:4px solid var(--teal);padding-top:16px}
+.step b{display:block;font-size:44px;line-height:1;color:var(--red);margin-bottom:10px}
+.step p{color:var(--soft);margin:0}
+
+/* menu */
+.menu{background:var(--teal);color:#fff}
+.menu h2,.menu h3{color:#fff}
+.menu .intro{color:#d4ecf0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(20px,3vw,40px);margin-top:26px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.35)}
+.board li span:last-child{color:#d4ecf0;font-size:14px;white-space:nowrap;text-align:right}
+.board h3{display:flex;align-items:center;gap:10px;color:var(--lemon)}
+.note{font-size:14px;color:#d4ecf0;margin-top:26px}
+
+/* hours + find */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.hours{list-style:none;margin:0;padding:0;font-size:17px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours li.today{font-weight:800}
+.hours li.today span:first-child::after{content:attr(data-t);margin-left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:2px 8px;border-radius:999px}
+.hours li.off span:last-child{color:var(--red)}
+.card{background:var(--teal2);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.card .big{font-size:22px;font-weight:800;margin-bottom:4px}
+.card .num{font-size:24px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.card .btns{margin-top:20px}
+.muted{color:var(--soft)}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 100px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* phone call bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar .btn{flex:1;justify-content:center;padding:0 10px}
+
+@media(max-width:860px){.links{display:none}}
+@media(max-width:760px){
+ .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .scene{order:-1;max-width:560px;width:100%;margin:0 auto}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .bar{display:flex}
+ .hero .btns{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d6382b"/><path d="M7 20c5-7 15-8 22 0-7 8-17 7-22 0z" fill="#fff"/><path d="M29 20l6-5-2 5 2 5z" fill="#fff"/><circle cx="12" cy="19" r="1.6" fill="#d6382b"/></svg>
+   Hot Corner
+  </a>
+  <div class="links">
+   <a href="#menu" data-i="navMenu">Menu</a>
+   <a href="#hours" data-i="navHours">Hours</a>
+   <a href="#find" data-i="navFind">Find us</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" data-lang="en" aria-pressed="true">EN</button>
+   <button type="button" data-lang="el" aria-pressed="false">ΕΛ</button>
+  </div>
+ </nav>
+</header>
+
+<main id="top">
+ <section class="band hero">
+  <div class="wrap">
+   <div>
+    <h1 data-i="h1">Fresh fish in Koropi. You pick it, we cook it.</h1>
+    <p class="lead" data-i="lead">A family-run seafood taverna. Choose your fish from the ice, and we grill or fry it the simple Greek way.</p>
+    <div class="btns">
+     <a class="btn call" href="tel:+302106624813"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i="call">Call to book</span></a>
+     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hot+Corner+Georga+9+Koropi" target="_blank" rel="noopener"><span data-i="dir">Get directions</span></a>
+    </div>
+    <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">…</span></div>
+   </div>
+   <div class="scene" role="img" aria-label="Fresh fish and lemons on crushed ice under a hanging Hot Corner sign">
+    <svg viewBox="0 0 600 440" aria-hidden="true">
+     <defs>
+      <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4fafb"/><rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="#ffffff" stroke="#cfe3e7"/></pattern>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8eb"/><stop offset="1" stop-color="#8fa4ab"/></linearGradient>
+      <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8796"/><stop offset=".45" stop-color="#c9d9de"/><stop offset="1" stop-color="#f2f6f7"/></linearGradient>
+      <linearGradient id="snap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2352a"/><stop offset=".5" stop-color="#ef7a5f"/><stop offset="1" stop-color="#fbe3d9"/></linearGradient>
+      <radialGradient id="ice" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7ecf1"/></radialGradient>
+      <symbol id="fish" viewBox="0 0 130 44" overflow="visible">
+       <path d="M2 22C24 2 74 0 100 22 74 44 24 42 2 22z"/>
+       <path d="M98 22l28-16-6 16 6 16z"/>
+       <path d="M40 9c8-5 22-6 30-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M30 14c3 5 3 11 0 16" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+       <circle cx="16" cy="19" r="4" fill="#fff"/><circle cx="16" cy="19" r="2" fill="#10303a"/>
+      </symbol>
+      <symbol id="lemon" viewBox="0 0 40 40" overflow="visible">
+       <circle cx="20" cy="20" r="18" fill="#f3c531"/><circle cx="20" cy="20" r="14" fill="#fbe58a"/>
+       <g stroke="#f3c531" stroke-width="2"><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30"/></g>
+      </symbol>
+     </defs>
+     <rect width="600" height="440" fill="url(#tile)"/>
+     <rect y="236" width="600" height="8" fill="#1d6f80"/>
+     <!-- sign -->
+     <g class="sign">
+      <path d="M240 0v52M360 0v52" stroke="#4b6770" stroke-width="3"/>
+      <rect x="196" y="48" width="208" height="76" rx="12" fill="#d6382b"/>
+      <rect x="204" y="56" width="192" height="60" rx="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <text x="300" y="98" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="800" font-size="32" fill="#fff">Hot Corner</text>
+     </g>
+     <!-- counter shadow, body, light edge -->
+     <ellipse cx="300" cy="424" rx="280" ry="14" fill="#10303a" opacity=".12"/>
+     <path d="M30 300h540l-30 120H60z" fill="#1d6f80"/>
+     <path d="M30 300h540l-6 22H36z" fill="#16586a"/>
+     <path d="M18 250h564l-12 54H30z" fill="url(#steel)"/>
+     <path d="M18 250h564" stroke="#fff" stroke-width="3"/>
+     <!-- crushed ice -->
+     <path d="M34 262c20-18 40-6 60-14s38 8 60 0 40-10 62 0 36 6 60-4 44 6 64 2 40-10 62 0 40 4 58-4 38 6 52 14l-6 30H40z" fill="url(#ice)"/>
+     <g fill="#fff" opacity=".9"><circle cx="70" cy="282" r="5"/><circle cx="150" cy="290" r="4"/><circle cx="250" cy="286" r="5"/><circle cx="360" cy="292" r="4"/><circle cx="470" cy="284" r="5"/><circle cx="530" cy="292" r="4"/></g>
+     <!-- fish -->
+     <use href="#fish" x="60" y="232" width="150" height="50" fill="url(#silver)" transform="rotate(-8 135 257)"/>
+     <use href="#fish" x="215" y="226" width="170" height="56" fill="url(#snap)" transform="rotate(4 300 254)"/>
+     <use href="#fish" x="390" y="236" width="140" height="46" fill="url(#silver)" transform="rotate(-5 460 259)"/>
+     <use href="#fish" x="130" y="262" width="120" height="40" fill="url(#silver)" transform="rotate(6 190 282)"/>
+     <use href="#fish" x="360" y="266" width="125" height="42" fill="url(#silver)" transform="rotate(-3 422 287)"/>
+     <!-- lemons -->
+     <use href="#lemon" x="268" y="270" width="34" height="34"/>
+     <use href="#lemon" x="500" y="268" width="30" height="30"/>
+     <use href="#lemon" x="62" y="272" width="28" height="28"/>
+     <!-- parsley -->
+     <g fill="#3f9a4f"><circle cx="314" cy="290" r="6"/><circle cx="322" cy="284" r="5"/><circle cx="326" cy="293" r="5"/><circle cx="96" cy="292" r="5"/><circle cx="103" cy="286" r="4"/></g>
+    </svg>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <h2 data-i="howT">How it works</h2>
+   <div class="steps">
+    <div class="step"><b>1</b><h3 data-i="s1t">Pick your fish</h3><p data-i="s1">Look at today's catch on the ice and choose the one you like.</p></div>
+    <div class="step"><b>2</b><h3 data-i="s2t">Choose how</h3><p data-i="s2">Grilled with olive oil and lemon, or lightly fried. We weigh it in front of you.</p></div>
+    <div class="step"><b>3</b><h3 data-i="s3t">Sit and enjoy</h3><p data-i="s3">Add salads and dips while it cooks. Everything comes to the table fresh.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band menu" id="menu">
+  <div class="wrap">
+   <h2 data-i="menuT">Menu</h2>
+   <p class="intro" data-i="menuI">Fish changes every day, depending on the catch. Ask us what came in this morning.</p>
+   <div class="board" id="board"></div>
+   <p class="note" data-i="note">Sample menu for this demo. Dishes and prices will be added by the restaurant.</p>
+  </div>
+ </section>
+
+ <section class="band" id="hours">
+  <div class="wrap two">
+   <div>
+    <h2 data-i="hoursT">Opening hours</h2>
+    <ul class="hours" id="hoursList"></ul>
+   </div>
+   <div id="find">
+    <h2 data-i="findT">Find us</h2>
+    <div class="card">
+     <div class="big">Georga 9, Koropi 194 00</div>
+     <p class="muted" data-i="near">In the centre of Koropi, a short drive from Athens Airport. Easy stop before or after a flight.</p>
+     <div class="num">210 662 4813</div>
+     <div class="btns">
+      <a class="btn call" href="tel:+302106624813"><span data-i="callNow">Call now</span></a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hot+Corner+Georga+9+Koropi" target="_blank" rel="noopener"><span data-i="openMap">Open in Google Maps</span></a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Hot Corner · Koropi</span>
+  <span data-i="credit">Sample website made by Olive Web Studio</span>
+ </div>
+</footer>
+
+<div class="bar">
+ <a class="btn call" href="tel:+302106624813"><span data-i="call">Call to book</span></a>
+ <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hot+Corner+Georga+9+Koropi" target="_blank" rel="noopener"><span data-i="dir">Get directions</span></a>
+</div>
+
+<script>
+{
+const T={
+ en:{navMenu:"Menu",navHours:"Hours",navFind:"Find us",h1:"Fresh fish in Koropi. You pick it, we cook it.",lead:"A family-run seafood taverna. Choose your fish from the ice, and we grill or fry it the simple Greek way.",call:"Call to book",dir:"Get directions",howT:"How it works",s1t:"Pick your fish",s1:"Look at today's catch on the ice and choose the one you like.",s2t:"Choose how",s2:"Grilled with olive oil and lemon, or lightly fried. We weigh it in front of you.",s3t:"Sit and enjoy",s3:"Add salads and dips while it cooks. Everything comes to the table fresh.",menuT:"Menu",menuI:"Fish changes every day, depending on the catch. Ask us what came in this morning.",note:"Sample menu for this demo. Dishes and prices will be added by the restaurant.",hoursT:"Opening hours",findT:"Find us",near:"In the centre of Koropi, a short drive from Athens Airport. Easy stop before or after a flight.",callNow:"Call now",openMap:"Open in Google Maps",credit:"Sample website made by Olive Web Studio",open:"Open now, until ",closed:"Closed now",opens:"Closed now, opens ",today:"Today",closedDay:"Closed",kilo:"by the kilo",
+  days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]},
+ el:{navMenu:"Μενού",navHours:"Ώρες",navFind:"Πού είμαστε",h1:"Φρέσκο ψάρι στο Κορωπί. Το διαλέγετε, το μαγειρεύουμε.",lead:"Οικογενειακή ψαροταβέρνα. Διαλέξτε το ψάρι σας από τον πάγο και το ψήνουμε στα κάρβουνα ή το τηγανίζουμε, απλά, ελληνικά.",call:"Κράτηση με τηλέφωνο",dir:"Οδηγίες",howT:"Πώς λειτουργεί",s1t:"Διαλέξτε ψάρι",s1:"Δείτε την ψαριά της ημέρας στον πάγο και διαλέξτε αυτό που σας αρέσει.",s2t:"Διαλέξτε μαγείρεμα",s2:"Ψητό με λάδι και λεμόνι ή ελαφρά τηγανητό. Το ζυγίζουμε μπροστά σας.",s3t:"Καθίστε και απολαύστε",s3:"Πάρτε σαλάτες και ορεκτικά όσο ψήνεται. Όλα έρχονται φρέσκα στο τραπέζι.",menuT:"Μενού",menuI:"Τα ψάρια αλλάζουν κάθε μέρα, ανάλογα με την ψαριά. Ρωτήστε μας τι ήρθε σήμερα το πρωί.",note:"Δείγμα μενού για την παρουσίαση. Τα πιάτα και οι τιμές θα προστεθούν από το εστιατόριο.",hoursT:"Ώρες λειτουργίας",findT:"Πού είμαστε",near:"Στο κέντρο του Κορωπίου, λίγα λεπτά από το αεροδρόμιο της Αθήνας. Ιδανική στάση πριν ή μετά την πτήση.",callNow:"Καλέστε τώρα",openMap:"Άνοιγμα στο Google Maps",credit:"Δείγμα ιστοσελίδας από το Olive Web Studio",open:"Ανοιχτά τώρα, έως ",closed:"Κλειστά τώρα",opens:"Κλειστά τώρα, ανοίγει ",today:"Σήμερα",closedDay:"Κλειστά",kilo:"με το κιλό",
+  days:["Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο","Κυριακή"]}
+};
+const MENU=[
+ {en:"From the ice",el:"Από τον πάγο",items:[["Red snapper","Λυθρίνι",1],["Sea bream","Τσιπούρα",1],["Sea bass","Λαβράκι",1],["Grilled octopus","Χταπόδι στα κάρβουνα",0]]},
+ {en:"Fried",el:"Τηγανητά",items:[["Calamari","Καλαμαράκια",0],["Shrimp","Γαρίδες",0],["Small fried fish","Μαρίδα",0],["Zucchini chips","Κολοκυθάκια τηγανητά",0]]},
+ {en:"Salads and dips",el:"Σαλάτες και ορεκτικά",items:[["Greek salad","Χωριάτικη",0],["Tzatziki","Τζατζίκι",0],["Taramosalata","Ταραμοσαλάτα",0],["Fava","Φάβα",0]]}
+];
+const H=[[660,1380],null,[660,1410],[660,1410],[660,1410],[660,1410],[660,1140]];
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function athensNow(){
+ const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const g=t=>p.find(x=>x.type===t).value;
+ const d=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday"));
+ return {d,m:+g("hour")*60+ +g("minute")};
+}
+let lang="en";
+try{const s=localStorage.getItem("hc-lang");if(s==="el"||s==="en")lang=s}catch(e){}
+function render(){
+ const t=T[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t[k])el.textContent=t[k]});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ document.getElementById("board").innerHTML=MENU.map(sec=>`<div><h3>${esc(sec[lang])}</h3><ul>${sec.items.map(it=>`<li><span>${esc(lang==="en"?it[0]:it[1])}</span><span>${it[2]?esc(t.kilo):""}</span></li>`).join("")}</ul></div>`).join("");
+ const now=athensNow();
+ document.getElementById("hoursList").innerHTML=t.days.map((day,i)=>{const h=H[i];return `<li class="${i===now.d?"today":""} ${h?"":"off"}"><span data-t="${esc(t.today)}">${esc(day)}</span><span>${h?fmt(h[0])+" – "+fmt(h[1]):esc(t.closedDay)}</span></li>`}).join("");
+ const st=document.getElementById("status"),tx=document.getElementById("statusText"),h=H[now.d];
+ if(h&&now.m>=h[0]&&now.m<h[1]){st.className="status open";tx.textContent=t.open+fmt(h[1])}
+ else{
+  st.className="status closed";
+  let msg=t.closed;
+  if(h&&now.m<h[0])msg=t.opens+fmt(h[0]);
+  else{for(let k=1;k<8;k++){const n=(now.d+k)%7;if(H[n]){msg=t.opens+t.days[n]+" "+fmt(H[n][0]);break}}}
+  tx.textContent=msg;
+ }
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("hc-lang",lang)}catch(e){}render()}));
+render();
+setInterval(render,60000);
+}
+</script>
+</body>
+</html>
