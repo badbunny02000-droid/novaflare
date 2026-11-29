@@ -13,282 +13,235 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: young, confident, local; plain words, Greek and English.
-   IDEA: a nova: a new star bursting into light, the way a shop appears online.
-   PICTURE: a star field with a flare burst; three phones rise out of it and build their sites; later one phone builds as you scroll.
-   COLOUR and TYPE: deep space violet field, flare pink, star yellow, white; Commissioner 800 titles, Commissioner text.
-   LAYOUT: space hero band with phones under the title, pinned build story, features, work, prices, contact; WhatsApp bar on phones. */
-:root{color-scheme:dark;
---bg:#0c0920;--ink:#f1effb;--soft:#b9b3dc;
---olive:#0c0920;--olive2:#140f30;--leaf:#ff4f79;--star:#ffd36b;--plum:#a594ff;--line:#2b2450}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: calm, premium, confident; few words, lots of air.
+   IDEA: a nova in a dark studio: the Novaflare star in polished chrome with a glowing pink core, the way a good site makes a shop shine.
+   PICTURE: a live 3D chrome nova star turning slowly over black, lit by soft light curtains, its pink core pulsing.
+   COLOUR and TYPE: black, white, steel greys, a single nova-pink accent; Commissioner 200-300 for huge thin titles.
+   LAYOUT: thin header, giant thin headline with a fact column, ring filling the right; then numbered steps, work, features, prices, questions, contact. */
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f6;--soft:#a3a3ad;--dim:#6b6b75;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.035);--pink:#ff3d81}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;font-weight:300;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-h1,h2,h3{font-family:Commissioner,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.015em;max-width:15ch}
-h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:20px}
-h3{font-size:22px;margin-bottom:8px}
-p{margin:0 0 14px;max-width:62ch}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px)}
+h1,h2,h3{font-weight:200;line-height:1.02;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,104px)}
+h2{font-size:clamp(36px,5vw,64px);margin-bottom:clamp(28px,4vw,48px)}
+h3{font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 14px;max-width:60ch}
+.muted{color:var(--soft)}
 
-header{position:sticky;top:0;z-index:20;background:rgba(12,9,32,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 21px Commissioner,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-.logo svg{width:30px;height:30px}
-.links{display:flex;gap:2px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:10px 12px;border-radius:8px;color:#d8d3f0}
-.links a:hover{background:rgba(255,255,255,.12);color:#fff}
-.lang{display:flex;border:2px solid var(--leaf);border-radius:999px;overflow:hidden}
-.lang button{font:700 14px Commissioner,sans-serif;border:0;background:none;color:#fff;padding:9px 14px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--leaf);color:#fff}
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:linear-gradient(#000c,#0000);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px max(5vw,18px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;letter-spacing:.01em;text-decoration:none;margin-right:auto}
+.logo svg{width:22px;height:22px}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 12px;font-size:15px;font-weight:400;border-radius:999px}
+.links a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:500 13px Commissioner,sans-serif;border:0;background:none;color:var(--soft);padding:8px 13px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px Commissioner,sans-serif;text-decoration:none;white-space:nowrap}
+.pill.w{background:#fff;color:#000}
+.pill.w:hover{background:#e6e6ea}
+.pill.o{border:1px solid var(--line);color:#fff}
+.pill.o:hover{border-color:#fff}
+.pill .dot{width:22px;height:22px;border-radius:50%;background:#000;display:grid;place-items:center}
+.pill.w .dot svg{width:12px;height:12px}
+.navcta{display:inline-flex}
 
-.hero{background:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 12%,#ffd36b 50%,transparent 51%),radial-gradient(1px 1px at 63% 38%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 81% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 55%,#ffd36b 50%,transparent 51%),radial-gradient(1px 1px at 7% 78%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 70%,#fff 50%,transparent 51%),var(--olive);color:#fff;padding-bottom:0;overflow:hidden;position:relative}
-#space{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
-.hero .wrap{position:relative;z-index:1}
-.hero h1{text-shadow:0 0 42px rgba(255,79,121,.35)}
-.hero h1 .w{display:inline-block}
-.nova{position:absolute;left:50%;top:38%;width:min(560px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd36b 6%,rgba(255,79,121,.7) 16%,rgba(91,63,209,.35) 34%,rgba(91,63,209,0) 62%);z-index:0;pointer-events:none;mix-blend-mode:screen}
-.stage .phone{z-index:1}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#d8d3f0;margin:20px 0 28px;max-width:56ch}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px max(5vw,18px) clamp(36px,6vw,72px);overflow:hidden}
+.curtain{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.035) 18px 19px,rgba(255,255,255,0) 19px 46px),
+ radial-gradient(60% 70% at 70% 45%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);
+ -webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 35%,#000 85%,transparent)}
+#ring{position:absolute;top:0;right:-4vw;width:min(62vw,900px);height:100%;display:block}
+.ringfb{position:absolute;right:6vw;top:18%;width:min(38vw,480px);aspect-ratio:1;background:conic-gradient(from 20deg,#2a2a2e,#f4f4f6,#55555c,#ffffff,#33333a,#c8c8d0,#2a2a2e);clip-path:polygon(50.0% 0.0%,53.3% 42.1%,64.1% 35.9%,57.9% 46.7%,100.0% 50.0%,57.9% 53.3%,64.1% 64.1%,53.3% 57.9%,50.0% 100.0%,46.7% 57.9%,35.9% 64.1%,42.1% 53.3%,0.0% 50.0%,42.1% 46.7%,35.9% 35.9%,46.7% 42.1%);filter:drop-shadow(0 0 40px rgba(255,255,255,.15))}
+.ringfb::after{content:"";position:absolute;left:50%;top:50%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8ab3,#ff3d81 60%,#b3134d);box-shadow:0 0 40px #ff3d81}
+.heroin{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:end}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:28px;background:rgba(0,0,0,.4)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin:26px 0 30px;max-width:46ch}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent}
-.btn svg{width:22px;height:22px;flex:none}
-.btn.wa{background:var(--leaf);color:#fff}
-.btn.wa:hover{background:#ff7092}
-.btn.line{border-color:#d8d3f0;color:#fff}
-.btn.line:hover{background:rgba(255,255,255,.12)}
-.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,40px);margin-top:clamp(36px,5vw,64px);height:clamp(300px,42vw,500px)}
-.stage::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(1100px,140vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 32%,rgba(255,211,107,.55),rgba(255,79,121,.35) 18%,rgba(91,63,209,.25) 38%,rgba(91,63,209,0) 60%)}
-.cap{position:absolute;top:-30px;left:0;right:0;text-align:center;font-size:14px;color:#b9b2e0}
+.facts{display:grid;gap:10px;justify-items:end;text-align:right}
+.facts>div{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:170px}
+.facts b{display:block;font-size:clamp(34px,3.4vw,44px);font-weight:200;letter-spacing:-.03em;line-height:1}
+.facts span{font-size:13px;color:var(--soft)}
+.scrollhint{position:absolute;left:max(5vw,18px);bottom:18px;z-index:2;font-size:12px;color:var(--dim)}
 
-/* phones */
-.phone{position:relative;width:clamp(150px,19vw,230px);aspect-ratio:9/18.5;background:#140e2e;border-radius:clamp(22px,2.6vw,34px);padding:clamp(6px,.7vw,9px);box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.12);flex:none}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:clamp(16px,2vw,26px);overflow:hidden;background:#fff;color:#18123a;font-size:clamp(8px,.85vw,11px)}
-.phone .notch{position:absolute;top:clamp(10px,1.2vw,14px);left:50%;transform:translateX(-50%);width:30%;height:clamp(10px,1.1vw,14px);background:#140e2e;border-radius:99px;z-index:3}
-.stage .phone:nth-child(2){transform:rotate(-7deg) translateY(30px)}
-.stage .phone:nth-child(3){width:clamp(170px,22vw,260px);z-index:2}
-.stage .phone:nth-child(4){transform:rotate(7deg) translateY(30px)}
-.ms{position:absolute;inset:0;display:flex;flex-direction:column}
-.ms .top{height:16%;display:flex;align-items:flex-end;padding:0 10% 5%;font-weight:700;font-size:1.25em}
-.ms .pic{height:30%;margin:0 6%;border-radius:10px;position:relative;overflow:hidden}
-.ms .tl{margin:8% 8% 0;font:800 1.5em/1.1 Commissioner,sans-serif}
-.ms .ln{height:6px;border-radius:4px;background:#dfe3d3;margin:5% 8% 0}
-.ms .ln.s{width:55%}
-.ms .cta{margin:auto 8% 10%;height:12%;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.1em}
-.ms .open{display:flex;align-items:center;gap:5px;margin:5% 8% 0;font-weight:700;color:#1d8a4a}
-.ms .open i{width:7px;height:7px;border-radius:50%;background:#22a35a}
-
-/* build story */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
-.steps{display:grid;gap:clamp(20px,3vw,34px)}
-.step{border-left:4px solid var(--line);padding-left:20px;transition:border-color .3s}
-.step.on{border-color:var(--leaf)}
-.step b{font:700 15px Commissioner,sans-serif;color:var(--leaf);display:block;margin-bottom:6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
+.step+.step{padding-left:28px}
+.step:last-child{border-right:0}
+.step .n{font-size:13px;color:var(--pink);margin-bottom:28px;display:block;font-weight:500}
 .step p{color:var(--soft);margin:0}
-.build{display:flex;justify-content:center}
-.build .phone{width:clamp(200px,24vw,270px)}
-.lay{position:absolute;inset:0}
-.sk .box{position:absolute;border:2px dashed #b9c29c;border-radius:10px}
-
-/* features */
-.feat{background:var(--olive2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(18px,2.5vw,32px)}
-.f{display:flex;gap:14px;align-items:flex-start}
-.f svg{width:34px;height:34px;flex:none;color:var(--plum)}
-.f h3{font:700 18px Commissioner,sans-serif;margin:4px 0 4px}
-.f p{color:var(--soft);margin:0;font-size:15px}
 
 /* work */
-.work{background:var(--olive2);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border:2px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,40px)}
-.work .tag{font-size:14px;color:var(--soft)}
-.work a.more{display:inline-flex;margin-top:8px;font-weight:700;color:var(--plum);min-height:44px;align-items:center}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.shot{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#16161a,#050506);aspect-ratio:4/3;display:grid;place-items:center}
+.shot .ph{width:46%;aspect-ratio:9/18.5;background:#fff;border-radius:26px;border:7px solid #111;box-shadow:0 40px 80px -20px #000,0 0 0 1px #333;overflow:hidden;color:#10303a;font-size:11px;transform:rotate(-6deg)}
+.ph .t{padding:16% 10% 4%;font-weight:600;color:#d6382b;font-size:1.25em}
+.ph .p{margin:0 7%;height:30%;border-radius:10px;background:linear-gradient(170deg,#e6f2f4,#bcd9df);position:relative}
+.ph .h{margin:8% 8% 0;font-weight:600;font-size:1.6em;line-height:1.1;letter-spacing:-.02em}
+.ph .o{margin:5% 8% 0;color:#1d8a4a;font-weight:600;display:flex;gap:5px;align-items:center}
+.ph .o i{width:7px;height:7px;border-radius:50%;background:#22a35a}
+.ph .c{margin:14% 8% 0;padding:9px 0;border-radius:9px;background:#d6382b;color:#fff;text-align:center;font-weight:600}
+.work .meta{font-size:14px;color:var(--soft);margin-bottom:18px}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;color:#fff;font-weight:500;text-decoration:none;border-bottom:1px solid var(--pink)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.f{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.f svg{width:26px;height:26px;color:#fff;margin-bottom:22px}
+.f h3{font-size:18px}
+.f p{color:var(--soft);font-size:15px;margin:0}
 
 /* prices */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(16px,2.5vw,28px)}
-.plan{border:2px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
-.plan.main{background:linear-gradient(180deg,#221a4d,#140f30);color:#fff;border-color:var(--leaf);box-shadow:0 0 40px -10px rgba(255,79,121,.5)}
-.plan .pr{font:800 clamp(40px,4.5vw,52px)/1 Commissioner,sans-serif;letter-spacing:-.03em;margin:10px 0 4px;white-space:nowrap}
-.plan .pr small{font:500 16px Commissioner,sans-serif}
-.plan .sub{color:var(--soft);margin-bottom:16px}
-.plan.main .sub,.plan.main li{color:#d8d3f0}
-.plan ul{margin:0;padding:0;list-style:none}
-.plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
-.plan.main li{border-color:rgba(255,255,255,.18)}
-.plan li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--leaf);border-bottom:2.5px solid var(--leaf);transform:rotate(-45deg)}
-.small{font-size:14px;color:var(--soft);margin-top:22px}
-details{border-top:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
-details p{color:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--card);display:flex;flex-direction:column}
+.plan.main{background:#fff;color:#000;border-color:#fff}
+.plan h3{font-size:16px;font-weight:500;letter-spacing:0}
+.plan .pr{font-size:clamp(48px,5vw,64px);font-weight:200;letter-spacing:-.05em;line-height:1;margin:18px 0 6px;white-space:nowrap}
+.plan .pr small{font-size:15px;letter-spacing:0}
+.plan .sub{color:var(--soft);font-size:14px;margin-bottom:20px}
+.plan.main .sub,.plan.main li{color:#444}
+.plan ul{list-style:none;margin:0;padding:0}
+.plan li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.plan.main li{border-color:#e4e4e8}
+.plan.main .badge{align-self:flex-start;font-size:12px;font-weight:500;background:#000;color:#fff;border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.small{font-size:14px;color:var(--soft);margin-top:24px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:400;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:16px}
 
-.contact{background:var(--plum);color:#fff;text-align:left}
-.contact{background:#4b32c4}
-.contact p{color:#e6e0ff;font-size:18px}
-.contact .btn.wa{background:#fff;color:#2a1a6b}
-.contact .btn.line{border-color:#e6e0ff}
-.contact .num{font-size:20px;font-weight:700;margin:18px 0 0}
-footer{padding:26px max(5vw,16px) 100px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.bar .btn{width:100%}
+.contact{text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(44px,7vw,96px);margin-bottom:22px}
+.contact p{margin:0 auto 30px;color:var(--soft);font-size:18px}
+.contact .btns{justify-content:center}
+.glow{position:absolute;left:50%;top:60%;width:min(900px,120vw);aspect-ratio:2/1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,61,129,.22),rgba(255,61,129,0));pointer-events:none}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,18px) 100px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none}
+.bar .pill{width:100%;justify-content:center;box-shadow:0 10px 30px #000}
 
-@media(max-width:900px){.links{display:none}}
+@media(max-width:900px){.links,.navcta{display:none}}
 @media(max-width:760px){
- .story,.work{grid-template-columns:minmax(0,1fr)}
- .build{order:-1}
- .stage .phone:nth-child(2),.stage .phone:nth-child(4){display:none}
- .stage .phone:nth-child(3){width:min(62vw,250px)}
- .stage{height:auto;padding-top:10px}
+ .heroin{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;text-align:left;gap:8px}
+ .facts>div{min-width:0;padding:12px}
+ .facts b{font-size:28px}
+ #ring{right:-30vw;width:130vw;height:62%;top:40px}
+ .ringfb{right:-8vw;top:9%;width:84vw}
+ .hero{align-items:flex-end;padding-top:56vh}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .step,.step+.step{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .work{grid-template-columns:minmax(0,1fr)}
  .bar{display:block}
+ .scrollhint{display:none}
 }
 </style>
 </head>
 <body>
 <header>
  <nav class="nav" aria-label="Main">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3 10 10-3-7 8 7 8-10-3-3 10-3-10-10 3 7-8-7-8 10 3z" fill="#ff4f79"/><circle cx="16" cy="16" r="5" fill="#ffd36b"/></svg>Novaflare</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3 10 10-3-7 8 7 8-10-3-3 10-3-10-10 3 7-8-7-8 10 3z" fill="#fff"/><circle cx="16" cy="16" r="4" fill="#ff3d81"/></svg>Novaflare</a>
   <div class="links"><a href="#how" data-i="nHow">How it works</a><a href="#work" data-i="nWork">Work</a><a href="#prices" data-i="nPrices">Prices</a><a href="#contact" data-i="nContact">Contact</a></div>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="el" aria-pressed="false">ΕΛ</button></div>
+  <a class="pill w navcta" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="talk">Let's talk</span></a>
  </nav>
 </header>
 
 <main id="top">
- <section class="band hero"><canvas id="space" aria-hidden="true"></canvas>
-  <div class="wrap">
-   <h1 class="h1" data-i="h1">Websites that bring customers to your door.</h1>
-   <p class="lead" data-i="lead">Simple, fast sites for tavernas, shops, garages and rooms to rent. In Greek and English, made for phones. Free sample first.</p>
-   <div class="btns hb">
-    <a class="btn wa" href="https://wa.me/306949504738" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11 11 0 0 1-4.4-4c-.4-.6-1-1.6-1-2.7s.6-1.7.8-1.9c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg><span data-i="wa">Message me on WhatsApp</span></a>
-    <a class="btn line" href="#prices" data-i="seeP">See prices</a>
+ <section class="hero">
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="ringfb" id="ringfb" aria-hidden="true"></div>
+  <canvas id="ring" aria-hidden="true"></canvas>
+  <div class="heroin">
+   <div>
+    <div class="tag"><i></i><span data-i="tag">Web studio · Koropi, Greece</span></div>
+    <h1 data-i="h1">Websites that bring customers to your door.</h1>
+    <p class="lead" data-i="lead">Simple, fast sites for tavernas, shops, garages and rooms to rent. In Greek and English, made for phones. Free sample first.</p>
+    <div class="btns">
+     <a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span></a>
+     <a class="pill o" href="#prices" data-i="seeP">See prices</a>
+    </div>
    </div>
-   <div class="stage" role="img" aria-label="Three example phone websites: a taverna, a garage and rooms to rent">
-    <div class="cap" data-i="cap">Example designs</div>
-    <div class="phone p1"><div class="notch"></div><div class="scr"><div class="ms" style="background:#f4f8fb">
-     <div class="top" style="color:#1f5f9e">AutoFix</div>
-     <div class="pic b" style="background:linear-gradient(160deg,#1f5f9e,#174676)"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%"><rect x="18" y="30" width="64" height="16" rx="6" fill="#f2c22e"/><path d="M30 30l8-12h24l8 12z" fill="#f2c22e"/><circle cx="32" cy="47" r="6" fill="#0f2a44"/><circle cx="68" cy="47" r="6" fill="#0f2a44"/></svg></div>
-     <div class="tl b" style="color:#0f2a44">Car service near the airport</div>
-     <div class="ln b"></div><div class="ln s b"></div>
-     <div class="cta b" style="background:#1f5f9e">Book a service</div>
-    </div></div></div>
-    <div class="phone p2"><div class="notch"></div><div class="scr"><div class="ms" style="background:#fff">
-     <div class="top" style="color:#d6382b">Hot Corner</div>
-     <div class="pic b" style="background:linear-gradient(170deg,#e6f2f4,#bcd9df)"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%"><path d="M20 30c10-12 34-12 46 0-12 12-36 12-46 0z" fill="#d6382b"/><path d="M66 30l12-8-3 8 3 8z" fill="#d6382b"/><circle cx="28" cy="28" r="2" fill="#fff"/><circle cx="76" cy="44" r="6" fill="#f3c531"/></svg></div>
-     <div class="tl b" style="color:#10303a">Fresh fish in Koropi</div>
-     <div class="open b"><i></i>Open now</div>
-     <div class="ln b"></div><div class="ln s b"></div>
-     <div class="cta b" style="background:#d6382b">Call to book</div>
-    </div></div></div>
-    <div class="phone p3"><div class="notch"></div><div class="scr"><div class="ms" style="background:#fbfaf6">
-     <div class="top" style="color:#2a6f97">Naxos Rooms</div>
-     <div class="pic b" style="background:linear-gradient(180deg,#bfe3f2,#5fa8cf)"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%"><rect x="30" y="22" width="30" height="24" fill="#fff"/><path d="M58 26a8 8 0 0 1 16 0v20H58z" fill="#fff"/><path d="M66 18a8 8 0 0 1 0 0" /><circle cx="66" cy="20" r="6" fill="#2a6f97"/><rect x="40" y="32" width="8" height="14" fill="#2a6f97"/><rect y="46" width="100" height="14" fill="#2a6f97"/></svg></div>
-     <div class="tl b" style="color:#173b52">Rooms by the sea</div>
-     <div class="ln b"></div><div class="ln s b"></div>
-     <div class="cta b" style="background:#2a6f97">Check dates</div>
-    </div></div></div>
-    <div class="nova" aria-hidden="true"></div>
+   <div class="facts">
+    <div><b>€20</b><span data-i="f1">starting price</span></div>
+    <div><b>2</b><span data-i="f2">languages, Greek + English</span></div>
+    <div><b>€0</b><span data-i="f3">for your sample</span></div>
    </div>
   </div>
+  <div class="scrollhint" data-i="scroll">Scroll</div>
  </section>
 
  <section class="band" id="how">
-  <div class="wrap story">
-   <div>
-    <h2 data-i="howT">From idea to open for business</h2>
-    <div class="steps">
-     <div class="step on"><b data-i="st1">Step 1</b><h3 data-i="s1t">Tell me about your shop</h3><p data-i="s1">Send your menu or services, a few photos and your hours on WhatsApp.</p></div>
-     <div class="step"><b data-i="st2">Step 2</b><h3 data-i="s2t">Get a free sample</h3><p data-i="s2">I design your site and send you a link to see it on your phone.</p></div>
-     <div class="step"><b data-i="st3">Step 3</b><h3 data-i="s3t">Go live</h3><p data-i="s3">You like it, we put it online, and customers can find you and call you.</p></div>
-    </div>
-   </div>
-   <div class="build">
-    <div class="phone" id="bp"><div class="notch"></div><div class="scr">
-     <div class="lay sk" id="L1" style="background:#fff">
-      <div class="box" style="top:12%;left:8%;width:50%;height:6%"></div>
-      <div class="box" style="top:22%;left:6%;right:6%;height:28%"></div>
-      <div class="box" style="top:55%;left:8%;width:70%;height:8%"></div>
-      <div class="box" style="top:67%;left:8%;width:55%;height:4%"></div>
-      <div class="box" style="bottom:9%;left:8%;right:8%;height:11%"></div>
-     </div>
-     <div class="lay" id="L2"><div class="ms" style="background:#fff">
-      <div class="top" style="color:#d6382b">Hot Corner</div>
-      <div class="pic" style="background:#cfe3e7"></div>
-      <div class="tl" style="color:#10303a">Fresh fish in Koropi</div>
-      <div class="ln"></div><div class="ln s"></div>
-      <div class="cta" style="background:#d6382b">Call to book</div>
-     </div></div>
-     <div class="lay" id="L3"><div class="ms" style="background:#fff">
-      <div class="top" style="color:#d6382b">Hot Corner</div>
-      <div class="pic" style="background:linear-gradient(170deg,#e6f2f4,#bcd9df)"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%"><path d="M20 30c10-12 34-12 46 0-12 12-36 12-46 0z" fill="#d6382b"/><path d="M66 30l12-8-3 8 3 8z" fill="#d6382b"/><circle cx="28" cy="28" r="2" fill="#fff"/><circle cx="76" cy="44" r="6" fill="#f3c531"/></svg></div>
-      <div class="tl" style="color:#10303a">Fresh fish in Koropi</div>
-      <div class="open"><i></i>Open now · until 23:00</div>
-      <div class="ln"></div><div class="ln s"></div>
-      <div class="cta" style="background:#d6382b">Call to book</div>
-     </div></div>
-    </div></div>
+  <div class="wrap">
+   <h2 data-i="howT">From idea to open for business</h2>
+   <div class="steps">
+    <div class="step"><span class="n">01</span><h3 data-i="s1t">Tell me about your shop</h3><p data-i="s1">Send your menu or services, a few photos and your hours on WhatsApp.</p></div>
+    <div class="step"><span class="n">02</span><h3 data-i="s2t">Get a free sample</h3><p data-i="s2">I design your site and send you a link to see it on your phone.</p></div>
+    <div class="step"><span class="n">03</span><h3 data-i="s3t">Go live</h3><p data-i="s3">You like it, we put it online, and customers can find you and call you.</p></div>
    </div>
   </div>
  </section>
 
- <section class="band feat">
+ <section class="band" id="work" style="padding-top:0">
+  <div class="wrap work">
+   <div class="shot"><div class="ph"><div class="t">Hot Corner</div><div class="p"></div><div class="h">Fresh fish in Koropi</div><div class="o"><i></i>Open now</div><div class="c">Call to book</div></div></div>
+   <div>
+    <h2 data-i="wT" style="margin-bottom:18px">Recent work</h2>
+    <h3>Hot Corner</h3>
+    <p class="meta" data-i="wTag">Seafood taverna, Koropi · sample design made to show the owner</p>
+    <p class="muted" data-i="wP">A one-page site with the menu, live "open now" hours, a big call button and a Greek/English switch.</p>
+    <a class="more" href="https://badbunny02000-droid.github.io/novaflare/hotcorner/" target="_blank" rel="noopener"><span data-i="wL">View the site</span> ↗</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0">
   <div class="wrap">
    <h2 data-i="fT">What every site includes</h2>
    <div class="grid" id="feats"></div>
   </div>
  </section>
 
- <section class="band" id="work">
-  <div class="wrap">
-   <h2 data-i="wT">Recent work</h2>
-   <div class="work">
-    <div>
-     <h3>Hot Corner</h3>
-     <p class="tag" data-i="wTag">Seafood taverna, Koropi · sample design made to show the owner</p>
-     <p data-i="wP">A one-page site with the menu, live "open now" hours, a big call button and a Greek/English switch.</p>
-     <a class="more" href="https://claude.ai/artifact/3QUU2aQFDM4y5NoejbKVWt" target="_blank" rel="noopener" data-i="wL">View the site</a>
-    </div>
-    <div class="build"><div class="phone" style="width:clamp(170px,18vw,220px)"><div class="notch"></div><div class="scr"><div class="ms" style="background:#fff">
-     <div class="top" style="color:#d6382b">Hot Corner</div>
-     <div class="pic" style="background:linear-gradient(170deg,#e6f2f4,#bcd9df)"><svg viewBox="0 0 100 60" style="position:absolute;inset:0;width:100%;height:100%"><path d="M20 30c10-12 34-12 46 0-12 12-36 12-46 0z" fill="#d6382b"/><path d="M66 30l12-8-3 8 3 8z" fill="#d6382b"/><circle cx="76" cy="44" r="6" fill="#f3c531"/></svg></div>
-     <div class="tl" style="color:#10303a">Fresh fish in Koropi</div>
-     <div class="open"><i></i>Open now</div>
-     <div class="ln"></div><div class="ln s"></div>
-     <div class="cta" style="background:#d6382b">Call to book</div>
-    </div></div></div></div>
-   </div>
-  </div>
- </section>
-
- <section class="band feat" id="prices">
+ <section class="band" id="prices" style="padding-top:0">
   <div class="wrap">
    <h2 data-i="pT">Simple prices</h2>
    <div class="plans" id="plans"></div>
    <p class="small" data-i="pNote">Pay when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
-   <div style="margin-top:28px;max-width:760px" id="faq"></div>
+   <div style="margin-top:56px;max-width:820px" id="faq"></div>
   </div>
  </section>
 
  <section class="band contact" id="contact">
-  <div class="wrap">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
    <h2 data-i="cT">Let's make your website</h2>
    <p data-i="cP">Send a message with your shop name. I usually reply the same day.</p>
    <div class="btns">
-    <a class="btn wa" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a>
-    <a class="btn line" href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a>
+    <a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a>
+    <a class="pill o" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener">Facebook</a>
+    <a class="pill o" href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a>
    </div>
-   <div class="btns" style="margin-top:12px"><a class="btn line" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener">Facebook: Novaflare Web</a></div>
   </div>
  </section>
 </main>
 <footer><div class="wrap"><span>Novaflare Web · Koropi, Attica</span><span data-i="foot">Websites in Greek and English</span></div></footer>
-<div class="bar"><a class="btn wa" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a></div>
+<div class="bar"><a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
 const ICON={
@@ -309,6 +262,10 @@ const T={
   plans:[["Mini","20","","Το μαγαζί σας online",["Μία απλή σελίδα","Ωράριο και χάρτης","Κουμπί WhatsApp"]],["Μενού","30","","Μία σελίδα + μενού",["Μενού ή υπηρεσίες","Φωτογραφίες","Ωράριο και χάρτης","Ελληνικά και αγγλικά"]],["Επιχείρηση","70","","Έως 3 σελίδες",["Όλα του Μενού","Γκαλερί φωτογραφιών","Φόρμα επικοινωνίας","Ρύθμιση Google Maps"],1],["Pro","120","","Έως 5 σελίδες",["Όλα της Επιχείρησης","Δωμάτια ή κρατήσεις","Animations","1 μήνας δωρεάν αλλαγές"]]],
   faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω μενού, φωτογραφίες και ωράριο."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε την αλλαγή στο WhatsApp και ενημερώνω την ιστοσελίδα."]]}
 };
+
+const X={en:{talk:"Let's talk",tag:"Web studio · Koropi, Greece",f1:"starting price",f2:"languages, Greek + English",f3:"for your sample",scroll:"Scroll",best:"Most popular"},
+ el:{talk:"Μιλήστε μαζί μου",tag:"Web studio · Κορωπί",f1:"τιμή εκκίνησης",f2:"γλώσσες, ελληνικά + αγγλικά",f3:"για το δείγμα σας",scroll:"Κύλιση",best:"Δημοφιλές"}};
+Object.assign(T.en,X.en);Object.assign(T.el,X.el);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="en";
 try{const s=localStorage.getItem("ows-lang");if(s==="el"||s==="en")lang=s}catch(e){}
@@ -317,83 +274,69 @@ function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t[k]==="string")el.textContent=t[k]});
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
- document.getElementById("feats").innerHTML=t.feats.map(f=>`<div class="f"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[f[0]]}</svg><div><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div></div>`).join("");
- document.getElementById("plans").innerHTML=t.plans.map(p=>`<div class="plan${p[5]?" main":""}"><h3>${esc(p[0])}</h3><div class="pr">€${esc(p[1])}<small>${esc(p[2])}</small></div><div class="sub">${esc(p[3])}</div><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ document.getElementById("feats").innerHTML=t.feats.map(f=>`<div class="f"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[f[0]]}</svg><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div>`).join("");
+ document.getElementById("plans").innerHTML=t.plans.map(p=>`<div class="plan${p[5]?" main":""}">${p[5]?`<span class="badge">${esc(t.best)}</span>`:""}<h3>${esc(p[0])}</h3><div class="pr">€${esc(p[1])}<small>${esc(p[2])}</small></div><div class="sub">${esc(p[3])}</div><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
  document.getElementById("faq").innerHTML=t.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
 }
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("ows-lang",lang)}catch(e){}render();if(window.ScrollTrigger)ScrollTrigger.refresh()}));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("ows-lang",lang)}catch(e){}render()}));
 render();
 
-// starfield: stars fly toward you; scrolling speeds them up
-const cv=document.getElementById("space"),cx=cv.getContext("2d"),hero=document.querySelector(".hero");
+// 3D chrome ring
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2),stars=[],speed=.004,target=.004,lastY=scrollY,visible=true;
-const COL=["#ffffff","#ffffff","#ffffff","#ffd36b","#ff8fab","#b9b2ff"];
-function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
- const n=W<600?220:520;stars=Array.from({length:n},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),c:COL[Math.floor(Math.random()*COL.length)]}))}
-function frame(){
- speed+=(target-speed)*.06;target+=(.004-target)*.04;
- cx.fillStyle="rgba(12,9,32,.55)";cx.fillRect(0,0,W,H);
- const f=Math.max(W,H)*.6,mx=W/2,my=H*.42;
- for(const st of stars){
-  const pz=st.z;st.z-=speed;
-  if(st.z<=.02){st.x=Math.random()*2-1;st.y=Math.random()*2-1;st.z=1;continue}
-  const x=mx+st.x/st.z*f*.5,y=my+st.y/st.z*f*.5;
-  if(x<0||x>W||y<0||y>H){st.z=0;continue}
-  const px=mx+st.x/pz*f*.5,py=my+st.y/pz*f*.5,r=(1-st.z)*2.2;
-  cx.strokeStyle=st.c;cx.globalAlpha=Math.min(1,(1-st.z)*1.4);cx.lineWidth=r;cx.lineCap="round";
-  cx.beginPath();cx.moveTo(px,py);cx.lineTo(x,y);cx.stroke();
+const cv=document.getElementById("ring");
+let ok=false;
+if(window.THREE){try{
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
+ // studio for reflections: dark room with soft light strips + one pink panel
+ const studio=new THREE.Scene();studio.background=new THREE.Color(0x050506);
+ const strip=(w,h,x,y,z,ry,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;studio.add(m)};
+ strip(2,14,-6,0,0,Math.PI/2,0xffffff,3);strip(1,14,6,0,-2,-Math.PI/2,0xffffff,2.2);strip(10,1.2,0,6,-4,0,0xffffff,2.5);strip(3,3,4,-3,5,Math.PI,0xff3d81,2.2);strip(14,.6,0,-6,0,0,0xffffff,1.2);
+ const pm=new THREE.PMREMGenerator(R);const env=pm.fromScene(studio,.04).texture;scene.environment=env;
+ // nova star: 4 long rays + 4 short rays, extruded and bevelled like polished chrome
+ const sh=new THREE.Shape();
+ for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%4===0?2.25:i%4===2?.9:.38;const x=Math.cos(a)*r,y=-Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y)}
+ sh.closePath();
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:true,bevelThickness:.32,bevelSize:.16,bevelSegments:10,curveSegments:1});geo.center();geo.computeVertexNormals();
+ const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.1,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.3});
+ const ring=new THREE.Group();scene.add(ring);
+ ring.add(new THREE.Mesh(geo,mat));
+ const core=new THREE.Mesh(new THREE.SphereGeometry(.42,64,64),new THREE.MeshPhysicalMaterial({color:0xff3d81,metalness:.1,roughness:.12,emissive:0xff3d81,emissiveIntensity:.9,clearcoat:1}));
+ ring.add(core);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,61,129,.9)");gr.addColorStop(.35,"rgba(255,61,129,.25)");gr.addColorStop(1,"rgba(255,61,129,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ halo.scale.set(3.2,3.2,1);ring.add(halo);
+ ring.rotation.set(.25,-.4,.15);
+ const inner=new THREE.Mesh(new THREE.SphereGeometry(.22,48,48),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.05,clearcoat:1}));
+ inner.position.set(2.3,1.6,-1);scene.add(inner);
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=w<520?.8:.82;ring.scale.setScalar(s);inner.scale.setScalar(s)};
+ size();new ResizeObserver(size).observe(cv);
+ let mx=0,my=0,sy=0,vis=true;
+ addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ addEventListener("scroll",()=>{sy=scrollY},{passive:true});
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!calm)requestAnimationFrame(loop)}).observe(cv);
+ const t0=performance.now();
+ function loop(now){
+  const t=(now-t0)/1000;
+  ring.rotation.x=.25+Math.sin(t*.35)*.18+my*.35+sy*.001;
+  ring.rotation.y=-.4+t*.45+mx*.7+sy*.002;
+  ring.rotation.z=.15+Math.sin(t*.2)*.08;
+  ring.position.y=Math.sin(t*.6)*.1-sy*.002;
+  core.material.emissiveIntensity=.8+Math.sin(t*2.2)*.25;halo.scale.setScalar(3+Math.sin(t*2.2)*.25);
+  inner.position.y=1.6+Math.sin(t*.9)*.18;inner.position.x=2.3+Math.cos(t*.5)*.12;
+  R.render(scene,cam);
+  if(vis&&!calm)requestAnimationFrame(loop);
  }
- cx.globalAlpha=1;
- if(visible&&!calm)requestAnimationFrame(frame);
-}
-size();
-if(calm){speed=0;target=0;for(let i=0;i<2;i++){cx.fillStyle="#0c0920";cx.fillRect(0,0,W,H)}for(const st of stars){cx.fillStyle=st.c;const x=W/2+st.x/st.z*W*.3,y=H*.42+st.y/st.z*W*.3;cx.fillRect(x,y,1.5,1.5)}}
-else requestAnimationFrame(frame);
-const ro=new ResizeObserver(()=>{size()});ro.observe(hero);
-const io=new IntersectionObserver(e=>{const was=visible;visible=e[0].isIntersecting;if(visible&&!was&&!calm)requestAnimationFrame(frame)});io.observe(hero);
-addEventListener("scroll",()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;target=Math.min(.004+dy*.0009,.05)},{passive:true});
-
-const steps=[...document.querySelectorAll(".step")];
-const setStep=i=>steps.forEach((s,k)=>s.classList.toggle("on",k===i));
-if(window.gsap){
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();
- mm.add("(prefers-reduced-motion: no-preference)",()=>{
-  // one orchestrated hero moment: phones rise, then each site builds itself
-  const tl=gsap.timeline({defaults:{ease:"power3.out"}});
-  const h=document.querySelector(".h1");
-  h.innerHTML=h.textContent.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ");
-  tl.from(".nova",{scale:0,opacity:0,duration:1.4,ease:"expo.out"})
-    .from(".h1 .w",{y:60,opacity:0,rotateX:-70,filter:"blur(8px)",duration:.9,stagger:.06},"-=1.1")
-    .from(".hero .lead,.hb",{y:20,opacity:0,duration:.6,stagger:.1},"-=.4")
-    .from(".stage .phone",{y:220,opacity:0,duration:1,stagger:.15},"-=.3");
-  [".p2",".p1",".p3"].forEach((p,i)=>{
-   tl.from(`${p} .b`,{opacity:0,y:14,scale:.96,duration:.45,stagger:.09},i===0?"-=.3":"-=.55");
-  });
-  tl.from(".p2 .open i",{scale:3,opacity:0,duration:.5,ease:"back.out(3)"},"-=.2");
- });
- mm.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)",()=>{
-  gsap.set("#L2,#L3",{opacity:0});
-  const st=gsap.timeline({scrollTrigger:{trigger:"#how",start:"top top",end:"+=1400",pin:true,scrub:.6,
-   onUpdate:s=>setStep(s.progress<.34?0:s.progress<.67?1:2)}});
-  st.to("#L2",{opacity:1,duration:1})
-    .from("#L2 .ms > *",{y:20,opacity:0,stagger:.12,duration:.6},"<")
-    .to("#L1",{opacity:0,duration:.6},"<.4")
-    .to({}, {duration:.5})
-    .to("#L3",{opacity:1,duration:1})
-    .fromTo("#bp",{rotate:0,scale:1},{rotate:-4,scale:1.04,duration:1},"<")
-    .to({}, {duration:.4});
-  return()=>{setStep(0)};
- });
- mm.add("(max-width: 760px), (prefers-reduced-motion: reduce)",()=>{
-  gsap.set("#L1,#L2",{opacity:0});gsap.set("#L3",{opacity:1});
-  steps.forEach(s=>s.classList.add("on"));
-  return()=>{steps.forEach((s,k)=>s.classList.toggle("on",k===0))};
- });
-}else{
- document.getElementById("L1").style.opacity=0;document.getElementById("L2").style.opacity=0;
- steps.forEach(s=>s.classList.add("on"));
+ if(calm){R.render(scene,cam)}else requestAnimationFrame(loop);
+ ok=true;document.getElementById("ringfb").style.display="none";
+ if(window.gsap&&!calm){gsap.from(ring.scale,{x:.2,y:.2,z:.2,duration:2.2,ease:"expo.out"});gsap.from(ring.rotation,{z:-3.2,duration:2.8,ease:"expo.out"})}
+}catch(e){ok=false}}
+if(!ok)cv.style.display="none";
+if(window.gsap&&!calm){
+ gsap.from(".hero h1",{y:40,opacity:0,duration:1.2,ease:"power3.out",delay:.2});
+ gsap.from(".tag,.hero .lead,.hero .btns,.facts > div",{y:20,opacity:0,duration:.9,stagger:.08,ease:"power3.out",delay:.45});
 }
 }
 </script>
