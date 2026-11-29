@@ -361,7 +361,7 @@ const cv=document.getElementById("cosmos");if(!cv)return;
 const gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"high-performance"});if(!gl){cv.style.background="#000";return}
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small=Math.min(innerWidth,innerHeight)<600,Q=small?.6:1;
-let W=0,H=0,D=Math.min(devicePixelRatio||1,small?1.5:1.75);
+let W=0,H=0,D=Math.min(devicePixelRatio||1,2),maxS=1;
 const rnd=(a,b)=>a+Math.random()*(b-a),gs=()=>(Math.random()+Math.random()+Math.random()+Math.random()-2)/2;
 // ---------- shaders ----------
 const VS=`attribute vec3 aPos;attribute vec4 aCol;attribute float aSize;attribute float aSpin;
@@ -456,10 +456,11 @@ function disc(c,r,col,glow){gl.useProgram(DP.p);const u=DP.u;
 const keys=[O.gal,O.bh,O.nova,O.pl],dist=[1000,230,230,300];
 function camAt(i){const o=keys[i],d=dist[i];return[o[0]-(small?0:d*.32),o[1]-(small?d*.17:0),o[2]+d]}
 let sy=scrollY,yaw=0,yawT=0,pitch=0,pitchT=0,warp=0,T=0,run=true,t0=performance.now();
-function resize(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);gl.viewport(0,0,cv.width,cv.height)}
+function measure(){maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+function resize(){W=innerWidth;H=innerHeight;measure();cv.width=Math.round(W*D);cv.height=Math.round(H*D);gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){
  T=calm?3:(now-t0)/1000;
- const maxS=Math.max(1,document.documentElement.scrollHeight-H),p=Math.min(1,Math.max(0,sy/maxS))*3,i=Math.min(2,Math.floor(p)),f=p-i,e=f<.2?0:f>.8?1:(f-.2)/.6,s=e*e*(3-2*e);
+ const p=Math.min(1,Math.max(0,sy/maxS))*3,i=Math.min(2,Math.floor(p)),f=p-i,e=f<.2?0:f>.8?1:(f-.2)/.6,s=e*e*(3-2*e);
  const A=camAt(i),B=camAt(i+1);cam=[A[0]+(B[0]-A[0])*s+Math.sin(T*.11)*6,A[1]+(B[1]-A[1])*s+Math.cos(T*.13)*4,A[2]+(B[2]-A[2])*s];
  yaw+=(yawT-yaw)*.06;pitch+=(pitchT-pitch)*.06;yawT*=.985;pitchT*=.985;warp*=.94;
  const tgt=[cam[0]+Math.sin(yaw)*100,cam[1]+Math.sin(pitch)*100,cam[2]-Math.cos(yaw)*100];
@@ -468,26 +469,26 @@ function frame(now){
  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  const near=o=>Math.hypot(o[0]-cam[0],o[1]-cam[1],o[2]-cam[2]);
  draw(stars,M.id(),{tw:1});
- if(near(O.gal)<3200){const m=M.mul(M.tr(...O.gal),M.mul(M.rz(-.45),M.rx(1.15)));
+ if(near(O.gal)<2300){const m=M.mul(M.tr(...O.gal),M.mul(M.rz(-.45),M.rx(1.15)));
   disc(O.gal,520,[.35,.4,.7,.12],1);disc(O.gal,170,[1,.82,.6,.45],1);draw(gal,m,{});disc(O.gal,40,[1,.95,.85,.6],1)}
- if(near(O.bh)<2600){const m=M.mul(M.tr(...O.bh),M.mul(M.rz(.06),M.rx(.13)));
+ if(near(O.bh)<1500){const m=M.mul(M.tr(...O.bh),M.mul(M.rz(.06),M.rx(.13)));
   disc(O.bh,RB*9,[1,.45,.15,.22],1);disc(O.bh,RB,[0,0,0,1],0);draw(disk,m,{});draw(lens,m,{bill:1,center:O.bh,lift:RB*1.6,tw:1})}
- if(near(O.nova)<2600){const k=(T%7)/7,boom=Math.max(0,1-k*4);const m=M.mul(M.tr(...O.nova),M.rx(.3));
+ if(near(O.nova)<1500){const k=(T%7)/7,boom=Math.max(0,1-k*4);const m=M.mul(M.tr(...O.nova),M.rx(.3));
   disc(O.nova,RN*3.2,[.6,.25,.9,.18],1);draw(neb,m,{});draw(shell,m,{pulse:.55});
   disc(O.nova,RN*(.6+boom*1.6),[1,.45,.75,.35+boom*.4],1);disc(O.nova,RN*(.18+boom*.4),[1,1,1,.9],1)}
- if(near(O.pl)<2600){const m=M.mul(M.tr(...O.pl),M.mul(M.rz(.38),M.rx(.22)));
+ if(near(O.pl)<1500){const m=M.mul(M.tr(...O.pl),M.mul(M.rz(.38),M.rx(.22)));
   disc(O.pl,RP*1.45,[.2,.6,1,.3],1);disc(O.pl,RP*.985,[.03,.11,.25,1],0);draw(ball,m,{add:false,shade:1});draw(ring,m,{})}
  gl.depthMask(true);
  if(run&&!calm)requestAnimationFrame(frame)}
 // ---------- input ----------
 let lx=null,ly=null;
-addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){yawT=(e.clientX/W-.5)*.25;pitchT=-(e.clientY/H-.5)*.15}else if(lx!==null){yawT+=(e.clientX-lx)*.0025;pitchT-=(e.clientY-ly)*.0006}lx=e.clientX;ly=e.clientY},{passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){yawT=(e.clientX/W-.5)*.25;pitchT=-(e.clientY/H-.5)*.15}else if(lx!==null){yawT+=(e.clientX-lx)*.0025;pitchT-=0}lx=e.clientX;ly=e.clientY},{passive:true});
 addEventListener("pointerdown",e=>{lx=e.clientX;ly=e.clientY;if(!calm&&!e.target.closest("a,button,summary,input,textarea,select"))warp=1},{passive:true});
 addEventListener("pointerup",()=>{lx=ly=null},{passive:true});
 addEventListener("scroll",()=>{sy=scrollY;if(calm)requestAnimationFrame(frame)},{passive:true});
 addEventListener("resize",()=>{resize();if(calm)requestAnimationFrame(frame)});
 document.addEventListener("visibilitychange",()=>{run=!document.hidden;if(run&&!calm)requestAnimationFrame(frame)});
-resize();requestAnimationFrame(frame);
+resize();addEventListener("load",measure);setInterval(measure,3000);requestAnimationFrame(frame);
 const els=document.querySelectorAll("main section:not(.hero) h2, .plan, .shot, .feat, details");
 if("IntersectionObserver"in window&&!calm){els.forEach(e=>e.classList.add("rv"));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
