@@ -192,6 +192,19 @@ h2{font-size:clamp(30px,4.4vw,58px)}
 .plan.main{box-shadow:0 0 0 1px #fff,0 30px 90px -30px rgba(255,61,129,.7)}
 .facts>div,.tag{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){h1,h2{animation:none}}
+
+/* project showcase */
+.proj{margin-top:clamp(56px,8vw,110px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.ptag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1a0f05;background:linear-gradient(90deg,#ffd38a,#e9a849);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.ph3{font-family:Unbounded,Commissioner,sans-serif;font-weight:300;font-size:clamp(24px,3vw,34px);margin-bottom:8px}
+.ticks{list-style:none;padding:0;margin:6px 0 18px}
+.ticks li{position:relative;padding:8px 0 8px 28px;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd38a,#e9a849 60%,#9a5a22);box-shadow:0 0 10px rgba(233,168,73,.7)}
+.pshot{background:radial-gradient(60% 60% at 50% 55%,rgba(233,168,73,.28),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1c130b,#070504)}
+.pshot img{width:44%;height:auto;border-radius:26px;border:7px solid #111;box-shadow:0 40px 80px -20px #000,0 0 0 1px #333,0 0 60px -10px rgba(233,168,73,.5);transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pshot:hover img{transform:rotate(0) scale(1.04)}
+.badge3d{position:absolute;right:8%;top:10%;font:500 13px Unbounded,sans-serif;color:#1a0f05;background:#ffd38a;border-radius:999px;padding:8px 12px;box-shadow:0 0 30px rgba(233,168,73,.8);animation:floaty 4s ease-in-out infinite}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.proj .pshot{order:-1}}
 </style>
 </head>
 <body>
@@ -251,10 +264,24 @@ h2{font-size:clamp(30px,4.4vw,58px)}
     <p class="meta" data-i="wTag">Seafood taverna, Koropi · sample design made to show the owner</p>
     <p class="muted" data-i="wP">A one-page site with the menu, live "open now" hours, a big call button and a Greek/English switch.</p>
     <a class="more" href="https://badbunny02000-droid.github.io/novaflare/hotcorner/" target="_blank" rel="noopener"><span data-i="wL">View the site</span> ↗</a>
-    <h3 style="margin-top:34px">Golden Crust Bakery</h3>
-    <p class="muted">3D product demo: turn the bread with your finger and switch between 4 loaves.</p>
-    <a class="more" href="https://badbunny02000-droid.github.io/novaflare/bakery/" target="_blank" rel="noopener">See the 3D demo ↗</a>
    </div>
+  </div>
+  <div class="wrap work proj">
+   <div>
+    <p class="ptag" data-i="bTag">New · 3D product website</p>
+    <h3 class="ph3">Golden Crust Bakery</h3>
+    <p class="meta" data-i="bMeta">Bakery demo · made to show what a premium shop site can look like</p>
+    <p class="muted" data-i="bP">The bread on this page is real 3D, not a photo. Visitors can turn it with a finger, and it spins as they scroll. They can switch between four loaves and the bread changes shape and colour in front of them.</p>
+    <ul class="ticks">
+     <li data-i="b1">Live 3D product you can touch and turn</li>
+     <li data-i="b2">Pick a product: sourdough, baguette, rye or olive</li>
+     <li data-i="b3">Menu with prices, opening hours, order button</li>
+     <li data-i="b4">Works on phones, loads fast</li>
+    </ul>
+    <p class="muted" data-i="bFor">Great for bakeries, cafés, shops and any business that sells a product.</p>
+    <a class="pill w" href="https://badbunny02000-droid.github.io/novaflare/bakery/" target="_blank" rel="noopener"><span data-i="bL">See it live</span> ↗</a>
+   </div>
+   <a class="shot pshot" href="https://badbunny02000-droid.github.io/novaflare/bakery/" target="_blank" rel="noopener" aria-label="Open the Golden Crust 3D demo"><img src="bakery/preview.jpg" alt="Golden Crust Bakery demo on a phone, with a 3D loaf of bread" width="390" height="844" loading="lazy"><span class="badge3d">3D</span></a>
   </div>
  </section>
 
@@ -318,8 +345,8 @@ const T={
   faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω μενού, φωτογραφίες και ωράριο."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε την αλλαγή στο WhatsApp και ενημερώνω την ιστοσελίδα."]]}
 };
 
-const X={en:{talk:"Let's talk",tag:"Web studio · Fully online, worldwide",f1:"starting price",f2:"languages, Greek + English",f3:"for your sample",scroll:"Scroll",best:"Most popular",payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal"},
- el:{talk:"Μιλήστε μαζί μου",tag:"Web studio · Online, παντού",f1:"τιμή εκκίνησης",f2:"γλώσσες, ελληνικά + αγγλικά",f3:"για το δείγμα σας",scroll:"Κύλιση",best:"Δημοφιλές",payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal"}};
+const X={en:{talk:"Let's talk",tag:"Web studio · Fully online, worldwide",f1:"starting price",f2:"languages, Greek + English",f3:"for your sample",scroll:"Scroll",best:"Most popular",payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal",bTag:"New · 3D product website",bMeta:"Bakery demo · made to show what a premium shop site can look like",bP:"The bread on this page is real 3D, not a photo. Visitors can turn it with a finger, and it spins as they scroll. They can switch between four loaves and the bread changes shape and colour in front of them.",b1:"Live 3D product you can touch and turn",b2:"Pick a product: sourdough, baguette, rye or olive",b3:"Menu with prices, opening hours, order button",b4:"Works on phones, loads fast",bFor:"Great for bakeries, cafés, shops and any business that sells a product.",bL:"See it live"},
+ el:{talk:"Μιλήστε μαζί μου",tag:"Web studio · Online, παντού",f1:"τιμή εκκίνησης",f2:"γλώσσες, ελληνικά + αγγλικά",f3:"για το δείγμα σας",scroll:"Κύλιση",best:"Δημοφιλές",payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal",bTag:"Νέο · 3D ιστοσελίδα προϊόντος",bMeta:"Δείγμα για φούρνο · για να δείτε πώς μπορεί να είναι μια premium σελίδα",bP:"Το ψωμί σε αυτή τη σελίδα είναι αληθινό 3D, όχι φωτογραφία. Οι επισκέπτες το γυρίζουν με το δάχτυλο και περιστρέφεται καθώς κάνουν κύλιση. Διαλέγουν ανάμεσα σε τέσσερα ψωμιά και αλλάζει σχήμα και χρώμα μπροστά τους.",b1:"Ζωντανό 3D προϊόν που αγγίζετε και γυρίζετε",b2:"Διαλέξτε προϊόν: προζύμι, μπαγκέτα, σίκαλη ή ελιάς",b3:"Μενού με τιμές, ωράριο, κουμπί παραγγελίας",b4:"Δουλεύει στο κινητό, φορτώνει γρήγορα",bFor:"Ιδανικό για φούρνους, καφέ, καταστήματα και κάθε επιχείρηση που πουλάει προϊόν.",bL:"Δείτε το ζωντανά"}};
 Object.assign(T.en,X.en);Object.assign(T.el,X.el);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="en";
