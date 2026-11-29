@@ -160,6 +160,28 @@ main,footer{position:relative;z-index:1}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.plan{transition:none}}
+
+/* pay */
+.pay .payin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,80px);align-items:center}
+.pay .eyebrow{color:var(--pink);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.paybtn{margin-top:22px;background:linear-gradient(90deg,#fff,#ffd6e6,#fff);background-size:200% 100%;animation:shine 3s linear infinite;box-shadow:0 0 30px rgba(255,61,129,.45)}
+@keyframes shine{to{background-position:-200% 0}}
+.qrwrap{position:relative;justify-self:center;width:min(78vw,360px);aspect-ratio:1116/1378;perspective:900px}
+.qrcard{position:relative;width:100%;height:100%;border-radius:28px;transform-style:preserve-3d;transition:transform .25s ease;animation:floaty 6s ease-in-out infinite}
+.qrcard::before{content:"";position:absolute;inset:-3px;border-radius:30px;background:conic-gradient(from var(--a,0deg),#ff3d81,#7a5cff,#33c3ff,#ffb36b,#ff3d81);animation:spin 4s linear infinite;filter:blur(1px)}
+.qrcard::after{content:"";position:absolute;inset:-30px;border-radius:50px;background:conic-gradient(from var(--a,0deg),rgba(255,61,129,.55),rgba(122,92,255,.4),rgba(51,195,255,.4),rgba(255,61,129,.55));filter:blur(40px);z-index:-1;animation:spin 4s linear infinite}
+.qrcard img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:26px}
+.qrcard .glare{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.35),rgba(255,255,255,0) 45%);mix-blend-mode:screen}
+.orbit{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;animation:spin 10s linear infinite}
+.orbit i{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px var(--c,#ff3d81)}
+.orbit i:nth-child(1){top:0;left:50%;--c:#ff3d81}.orbit i:nth-child(2){bottom:6%;left:8%;--c:#33c3ff;width:6px;height:6px}.orbit i:nth-child(3){top:40%;right:-1%;--c:#ffb36b;width:5px;height:5px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg;transform:rotate(360deg)}}
+.qrcard::before,.qrcard::after{animation-name:spinA}
+@keyframes spinA{to{--a:360deg}}
+@keyframes floaty{50%{translate:0 -10px}}
+@media(max-width:760px){.pay .payin{grid-template-columns:1fr}.qrwrap{order:-1}}
+@media (prefers-reduced-motion:reduce){.qrcard,.qrcard::before,.qrcard::after,.orbit,.paybtn{animation:none}}
 </style>
 </head>
 <body>
@@ -239,7 +261,13 @@ main,footer{position:relative;z-index:1}
   </div>
  </section>
 
- <section class="band contact" id="contact">
+<section class="band pay" id="pay"><div class="wrap payin">
+  <div class="paytxt"><p class="eyebrow">PayPal</p><h2 data-i="payT">Pay safely with PayPal</h2><p class="muted" data-i="payP">Scan the code or tap the button. Everything is online, no cash needed.</p>
+   <a class="pill w paybtn" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener"><span data-i="payB">Pay with PayPal</span></a></div>
+  <div class="qrwrap"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+   <a class="qrcard" id="qrcard" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener" aria-label="Pay with PayPal"><img src="paypal-qr.png" alt="PayPal QR code for Novaflare Web" width="560" height="691" loading="lazy"><span class="glare"></span></a></div>
+ </div></section>
+  <section class="band contact" id="contact">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
    <h2 data-i="cT">Let's make your website</h2>
@@ -277,8 +305,8 @@ const T={
   faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω μενού, φωτογραφίες και ωράριο."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε την αλλαγή στο WhatsApp και ενημερώνω την ιστοσελίδα."]]}
 };
 
-const X={en:{talk:"Let's talk",tag:"Web studio · Fully online, worldwide",f1:"starting price",f2:"languages, Greek + English",f3:"for your sample",scroll:"Scroll",best:"Most popular"},
- el:{talk:"Μιλήστε μαζί μου",tag:"Web studio · Online, παντού",f1:"τιμή εκκίνησης",f2:"γλώσσες, ελληνικά + αγγλικά",f3:"για το δείγμα σας",scroll:"Κύλιση",best:"Δημοφιλές"}};
+const X={en:{talk:"Let's talk",tag:"Web studio · Fully online, worldwide",f1:"starting price",f2:"languages, Greek + English",f3:"for your sample",scroll:"Scroll",best:"Most popular",payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal"},
+ el:{talk:"Μιλήστε μαζί μου",tag:"Web studio · Online, παντού",f1:"τιμή εκκίνησης",f2:"γλώσσες, ελληνικά + αγγλικά",f3:"για το δείγμα σας",scroll:"Κύλιση",best:"Δημοφιλές",payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal"}};
 Object.assign(T.en,X.en);Object.assign(T.el,X.el);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="en";
@@ -555,6 +583,14 @@ addEventListener("resize",size);
 document.addEventListener("visibilitychange",()=>{run=!document.hidden;if(run)requestAnimationFrame(frame)});
 size();requestAnimationFrame(frame);
 })();
+</script>
+<script>
+/* 3D tilt + moving glare on the PayPal card */
+(function(){const c=document.getElementById("qrcard");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const move=(x,y)=>{const r=c.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+ c.style.transform=`rotateY(${(px-.5)*22}deg) rotateX(${(.5-py)*22}deg) scale(1.03)`;c.style.setProperty("--gx",px*100+"%");c.style.setProperty("--gy",py*100+"%")};
+c.addEventListener("pointermove",e=>move(e.clientX,e.clientY));c.addEventListener("pointerleave",()=>{c.style.transform=""});
+let t=0;(function idle(){t+=.02;if(!c.matches(":hover")){c.style.setProperty("--gx",50+Math.sin(t)*40+"%");c.style.setProperty("--gy",30+Math.cos(t*.7)*20+"%")}requestAnimationFrame(idle)})();})();
 </script>
 </body>
 </html>
