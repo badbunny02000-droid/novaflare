@@ -150,6 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 /* cosmos: fixed space layer behind the page (stars, nebula, black hole, nova burst, touch sparks) */
 #cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 header{z-index:30}
 main,footer{position:relative;z-index:1}
 .curtain{opacity:.4}
@@ -163,6 +164,7 @@ main,footer{position:relative;z-index:1}
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <header>
  <nav class="nav" aria-label="Main">
@@ -493,6 +495,65 @@ const els=document.querySelectorAll("main section:not(.hero) h2, .plan, .shot, .
 if("IntersectionObserver"in window&&!calm){els.forEach(e=>e.classList.add("rv"));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  els.forEach(e=>io.observe(e))}
+})();
+</script>
+<script>
+/* FX layer (2D, on top of the 3D space): glowing finger trail with sparks, shooting stars,
+   and a nova blast (flash, light spikes, shockwave rings, flying sparks) wherever you tap. */
+(function(){
+const cv=document.getElementById("fx");if(!cv||!cv.getContext)return;
+const g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(calm){cv.style.display="none";return}
+let W=0,H=0,D=Math.min(devicePixelRatio||1,2),trail=[],sparks=[],shoots=[],blasts=[],run=true,last=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}
+function spark(x,y,n,sp,big){for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(.5,sp);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:rnd(.012,.03),s:big?rnd(1.5,3.2):rnd(.8,2),h:Math.random()})}if(sparks.length>400)sparks.splice(0,sparks.length-400)}
+function shoot(){const fromLeft=Math.random()<.35,x=fromLeft?rnd(-50,W*.4):rnd(W*.3,W+50),v=rnd(9,15);
+ shoots.push({x,y:rnd(-30,H*.5),vx:(fromLeft?1:-1)*v,vy:v*rnd(.35,.6),l:1,len:rnd(14,24),w:rnd(1.2,2.4)})}
+function frame(now){
+ const dt=Math.min(3,(now-last)/16.7||1);last=now;
+ g.clearRect(0,0,W,H);g.globalCompositeOperation="lighter";
+ // shooting stars
+ if(Math.random()<.018*dt&&shoots.length<4)shoot();
+ for(let i=shoots.length-1;i>=0;i--){const s=shoots[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=.011*dt;
+  const tx=s.x-s.vx*s.len,ty=s.y-s.vy*s.len,a=Math.max(0,s.l);
+  let gr=g.createLinearGradient(s.x,s.y,tx,ty);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.2,`rgba(255,180,220,${a*.6})`);gr.addColorStop(1,"rgba(120,150,255,0)");
+  g.strokeStyle=gr;g.lineWidth=s.w;g.lineCap="round";g.beginPath();g.moveTo(s.x,s.y);g.lineTo(tx,ty);g.stroke();
+  gr=g.createRadialGradient(s.x,s.y,0,s.x,s.y,8);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(s.x-8,s.y-8,16,16);
+  if(Math.random()<.4)sparks.push({x:s.x,y:s.y,vx:rnd(-.4,.4),vy:rnd(-.4,.4),l:.7,d:.03,s:rnd(.6,1.4),h:Math.random()});
+  if(s.l<=0||s.x<-300||s.x>W+300||s.y>H+300)shoots.splice(i,1)}
+ // finger trail: a glowing ribbon that fades
+ for(let i=trail.length-1;i>=0;i--){trail[i].l-=.045*dt;if(trail[i].l<=0)trail.splice(i,1)}
+ for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],l=b.l;
+  g.strokeStyle=`rgba(255,${120+i*4%100},${200},${l*.55})`;g.lineWidth=l*9;g.lineCap="round";g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+  g.strokeStyle=`rgba(255,255,255,${l*.8})`;g.lineWidth=l*2.2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+ if(trail.length){const t=trail[trail.length-1];const gr=g.createRadialGradient(t.x,t.y,0,t.x,t.y,26*t.l);gr.addColorStop(0,`rgba(255,240,250,${t.l*.8})`);gr.addColorStop(.3,`rgba(255,80,160,${t.l*.4})`);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(t.x-30,t.y-30,60,60)}
+ // nova blasts
+ for(let i=blasts.length-1;i>=0;i--){const b=blasts[i];b.k+=.016*dt;const k=b.k;if(k>=1){blasts.splice(i,1);continue}
+  const fl=Math.max(0,1-k*3);
+  if(fl>0){const gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,Math.max(W,H)*.6);gr.addColorStop(0,`rgba(255,245,250,${fl*.55})`);gr.addColorStop(.2,`rgba(255,70,150,${fl*.25})`);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  const core=40*(1-k)+6;let gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,core*2.5);gr.addColorStop(0,`rgba(255,255,255,${1-k})`);gr.addColorStop(.3,`rgba(255,150,210,${(1-k)*.7})`);gr.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=gr;g.fillRect(b.x-core*2.5,b.y-core*2.5,core*5,core*5);
+  const sp=(60+k*260)*(1-k*.4),a=(1-k)*.9;
+  for(let j=0;j<6;j++){const an=j*Math.PI/3+b.r,len=sp*(j%3===1?1:.7);gr=g.createLinearGradient(b.x,b.y,b.x+Math.cos(an)*len,b.y+Math.sin(an)*len);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(1,"rgba(255,255,255,0)");
+   g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x+Math.cos(an)*len,b.y+Math.sin(an)*len);g.stroke()}
+  for(let j=0;j<3;j++){const kk=Math.min(1,k*1.3+j*.07),rr=kk*Math.max(W,H)*.7;
+   g.strokeStyle=j===0?`rgba(255,220,240,${(1-kk)*.6})`:j===1?`rgba(255,90,170,${(1-kk)*.45})`:`rgba(120,170,255,${(1-kk)*.4})`;g.lineWidth=(1-kk)*12+1;g.beginPath();g.arc(b.x,b.y,rr,0,6.283);g.stroke()}}
+ // sparks
+ for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.965;p.vy=p.vy*.965+.02*dt;p.l-=p.d*dt;
+  if(p.l<=0){sparks.splice(i,1);continue}
+  const c=p.h<.4?"255,170,90":p.h<.75?"255,90,180":"140,180,255";
+  g.fillStyle=`rgba(${c},${p.l})`;g.beginPath();g.arc(p.x,p.y,p.s*p.l+.3,0,6.283);g.fill();
+  if(p.s>1.5){g.fillStyle=`rgba(255,255,255,${p.l*.8})`;g.beginPath();g.arc(p.x,p.y,p.s*p.l*.4,0,6.283);g.fill()}}
+ g.globalCompositeOperation="source-over";
+ if(run)requestAnimationFrame(frame)}
+let lastT=0;
+addEventListener("pointermove",e=>{trail.push({x:e.clientX,y:e.clientY,l:1});if(trail.length>28)trail.shift();
+ const now=performance.now();if(now-lastT>16){spark(e.clientX,e.clientY,3,2.2,false);lastT=now}},{passive:true});
+addEventListener("pointerdown",e=>{if(e.target.closest("a,button,summary,input,textarea,select")){spark(e.clientX,e.clientY,14,3,false);return}
+ blasts.push({x:e.clientX,y:e.clientY,k:0,r:rnd(0,1)});if(blasts.length>3)blasts.shift();spark(e.clientX,e.clientY,70,7,true)},{passive:true});
+addEventListener("resize",size);
+document.addEventListener("visibilitychange",()=>{run=!document.hidden;if(run)requestAnimationFrame(frame)});
+size();requestAnimationFrame(frame);
 })();
 </script>
 </body>
