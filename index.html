@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200;300;400;500;600&family=Unbounded:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, premium, confident; few words, lots of air.
    IDEA: a nova in a dark studio: the Novaflare star in polished chrome with a glowing pink core, the way a good site makes a shop shine.
@@ -182,6 +182,16 @@ main,footer{position:relative;z-index:1}
 @keyframes floaty{50%{translate:0 -10px}}
 @media(max-width:760px){.pay .payin{grid-template-columns:1fr}.qrwrap{order:-1}}
 @media (prefers-reduced-motion:reduce){.qrcard,.qrcard::before,.qrcard::after,.orbit,.paybtn{animation:none}}
+
+/* polish: space display font, gradient headings, glass cards */
+h1,h2{font-family:Unbounded,Commissioner,system-ui,sans-serif;font-weight:300;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 0%,#fff 35%,#ffc2da 55%,#b9a6ff 75%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hshine 9s ease-in-out infinite}
+h1{font-size:clamp(36px,6.2vw,92px);line-height:1.04}
+h2{font-size:clamp(30px,4.4vw,58px)}
+@keyframes hshine{50%{background-position:100% 0}}
+.plan:not(.main){background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.plan.main{box-shadow:0 0 0 1px #fff,0 30px 90px -30px rgba(255,61,129,.7)}
+.facts>div,.tag{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+@media (prefers-reduced-motion:reduce){h1,h2{animation:none}}
 </style>
 </head>
 <body>
@@ -193,7 +203,7 @@ main,footer{position:relative;z-index:1}
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3 10 10-3-7 8 7 8-10-3-3 10-3-10-10 3 7-8-7-8 10 3z" fill="#fff"/><circle cx="16" cy="16" r="4" fill="#ff3d81"/></svg>Novaflare</a>
   <div class="links"><a href="#how" data-i="nHow">How it works</a><a href="#work" data-i="nWork">Work</a><a href="#prices" data-i="nPrices">Prices</a><a href="#contact" data-i="nContact">Contact</a></div>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="el" aria-pressed="false">ΕΛ</button></div>
-  <a class="pill w navcta" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="talk">Let's talk</span></a>
+  <a class="pill w navcta" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="talk">Let's talk</span></a>
  </nav>
 </header>
 
@@ -208,7 +218,7 @@ main,footer{position:relative;z-index:1}
     <h1>Affordable Business Websites That Bring Customers to You.</h1>
     <p class="lead" data-i="lead">Simple, fast sites for tavernas, shops, garages and rooms to rent. In Greek and English, made for phones. Free sample first.</p>
     <div class="btns">
-     <a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span></a>
+     <a class="pill w" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="wa">Message me on Facebook</span><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span></a>
      <a class="pill o" href="#prices" data-i="seeP">See prices</a>
     </div>
    </div>
@@ -225,7 +235,7 @@ main,footer{position:relative;z-index:1}
   <div class="wrap">
    <h2 data-i="howT">From idea to open for business</h2>
    <div class="steps">
-    <div class="step"><span class="n">01</span><h3 data-i="s1t">Tell me about your shop</h3><p data-i="s1">Send your menu or services, a few photos and your hours on WhatsApp.</p></div>
+    <div class="step"><span class="n">01</span><h3 data-i="s1t">Tell me about your shop</h3><p data-i="s1">Send your menu or services, a few photos and your hours on Facebook.</p></div>
     <div class="step"><span class="n">02</span><h3 data-i="s2t">Get a free sample</h3><p data-i="s2">I design your site and send you a link to see it on your phone.</p></div>
     <div class="step"><span class="n">03</span><h3 data-i="s3t">Go live</h3><p data-i="s3">You like it, we put it online, and customers can find you and call you.</p></div>
    </div>
@@ -273,15 +283,15 @@ main,footer{position:relative;z-index:1}
    <h2 data-i="cT">Let's make your website</h2>
    <p data-i="cP">Send a message with your shop name. I usually reply the same day.</p>
    <div class="btns">
-    <a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a>
-    <a class="pill o" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener">Facebook</a>
+    <a class="pill w" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="wa">Message me on Facebook</span></a>
+    <a class="pill o" href="#pay"><span data-i="payB">Pay with PayPal</span></a>
     <a class="pill o" href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a>
    </div>
   </div>
  </section>
 </main>
 <footer><div class="wrap"><span>Novaflare Web · Fully online · Worldwide</span><span data-i="foot">Websites in Greek and English</span></div></footer>
-<div class="bar"><a class="pill w" href="https://wa.me/306949504738" target="_blank" rel="noopener"><span data-i="wa">Message me on WhatsApp</span></a></div>
+<div class="bar"><a class="pill w" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="wa">Message me on Facebook</span></a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
@@ -295,11 +305,11 @@ const ICON={
  fast:'<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
 };
 const T={
- en:{nHow:"How it works",nWork:"Work",nPrices:"Prices",nContact:"Contact",h1:"Websites that bring customers to your door.",lead:"Simple, fast sites for tavernas, shops, garages and rooms to rent. In Greek and English, made for phones. Free sample first.",wa:"Message me on WhatsApp",seeP:"See prices",cap:"Example designs",howT:"From idea to open for business",st1:"Step 1",st2:"Step 2",st3:"Step 3",s1t:"Tell me about your shop",s1:"Send your menu or services, a few photos and your hours on WhatsApp.",s2t:"Get a free sample",s2:"I design your site and send you a link to see it on your phone.",s3t:"Go live",s3:"You like it, we put it online, and customers can find you and call you.",fT:"What every site includes",wT:"Recent work",wTag:"Seafood taverna, Koropi · sample design made to show the owner",wP:"A one-page site with the menu, live \"open now\" hours, a big call button and a Greek/English switch.",wL:"View the site",pT:"Simple prices",pNote:"Pay when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.",cT:"Let's make your website",cP:"Send a message with your shop name. I usually reply the same day.",foot:"Websites in Greek and English",
+ en:{nHow:"How it works",nWork:"Work",nPrices:"Prices",nContact:"Contact",h1:"Websites that bring customers to your door.",lead:"Simple, fast sites for tavernas, shops, garages and rooms to rent. In Greek and English, made for phones. Free sample first.",wa:"Message me on Facebook",seeP:"See prices",cap:"Example designs",howT:"From idea to open for business",st1:"Step 1",st2:"Step 2",st3:"Step 3",s1t:"Tell me about your shop",s1:"Send your menu or services, a few photos and your hours on Facebook.",s2t:"Get a free sample",s2:"I design your site and send you a link to see it on your phone.",s3t:"Go live",s3:"You like it, we put it online, and customers can find you and call you.",fT:"What every site includes",wT:"Recent work",wTag:"Seafood taverna, Koropi · sample design made to show the owner",wP:"A one-page site with the menu, live \"open now\" hours, a big call button and a Greek/English switch.",wL:"View the site",pT:"Simple prices",pNote:"Pay when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.",cT:"Let's make your website",cP:"Send a message with your shop name. I usually reply the same day.",foot:"Websites in Greek and English",
   feats:[["lang","Greek and English","Locals and tourists both understand you."],["phone","Made for phones","Most customers look you up on their phone."],["call","Call and WhatsApp buttons","One tap and they are talking to you."],["map","Map and opening hours","With a live open or closed sign."],["menu","Menu, services or rooms","Easy to read, easy to change."],["fast","Fast to load","No waiting, even on slow mobile data."]],
   plans:[["Mini","20","","Your shop online",["One simple page","Hours and map","WhatsApp button"]],["Menu","30","","One page + menu",["Menu or services","Photos","Hours and map","Greek and English"]],["Business","70","","Up to 3 pages",["Everything in Menu","Photo gallery","Contact form","Google Maps setup"],1],["Pro","120","","Up to 5 pages",["Everything in Business","Rooms or booking info","Animations","1 month free updates"]]],
   faq:[["Do I pay for the sample?","No. The sample is free. You pay only if you want the site."],["How long does it take?","Usually a few days after I get your menu, photos and hours."],["Can I change things later?","Yes. Send the change on WhatsApp and I update the site."]]},
- el:{nHow:"Πώς δουλεύω",nWork:"Δουλειές",nPrices:"Τιμές",nContact:"Επικοινωνία",h1:"Ιστοσελίδες που φέρνουν πελάτες στην πόρτα σας.",lead:"Απλές, γρήγορες ιστοσελίδες για ταβέρνες, μαγαζιά, συνεργεία και ενοικιαζόμενα δωμάτια. Στα ελληνικά και αγγλικά, φτιαγμένες για κινητά. Δωρεάν δείγμα πρώτα.",wa:"Στείλτε μου στο WhatsApp",seeP:"Δείτε τιμές",cap:"Παραδείγματα σχεδίων",howT:"Από την ιδέα στο άνοιγμα",st1:"Βήμα 1",st2:"Βήμα 2",st3:"Βήμα 3",s1t:"Πείτε μου για το μαγαζί σας",s1:"Στείλτε μενού ή υπηρεσίες, λίγες φωτογραφίες και το ωράριο στο WhatsApp.",s2t:"Πάρτε δωρεάν δείγμα",s2:"Σχεδιάζω την ιστοσελίδα και σας στέλνω σύνδεσμο να τη δείτε στο κινητό.",s3t:"Βγαίνει online",s3:"Αν σας αρέσει, την ανεβάζουμε online και οι πελάτες σας βρίσκουν και σας καλούν.",fT:"Τι περιλαμβάνει κάθε ιστοσελίδα",wT:"Πρόσφατη δουλειά",wTag:"Ψαροταβέρνα, Κορωπί · δείγμα για τον ιδιοκτήτη",wP:"Ιστοσελίδα μίας σελίδας με μενού, ζωντανό ωράριο «ανοιχτά τώρα», μεγάλο κουμπί κλήσης και επιλογή ελληνικά/αγγλικά.",wL:"Δείτε την ιστοσελίδα",pT:"Απλές τιμές",pNote:"Πληρώνετε όταν σας αρέσει. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",cT:"Ας φτιάξουμε την ιστοσελίδα σας",cP:"Στείλτε μήνυμα με το όνομα του μαγαζιού σας. Συνήθως απαντώ την ίδια μέρα.",foot:"Ιστοσελίδες στα ελληνικά και αγγλικά",
+ el:{nHow:"Πώς δουλεύω",nWork:"Δουλειές",nPrices:"Τιμές",nContact:"Επικοινωνία",h1:"Ιστοσελίδες που φέρνουν πελάτες στην πόρτα σας.",lead:"Απλές, γρήγορες ιστοσελίδες για ταβέρνες, μαγαζιά, συνεργεία και ενοικιαζόμενα δωμάτια. Στα ελληνικά και αγγλικά, φτιαγμένες για κινητά. Δωρεάν δείγμα πρώτα.",wa:"Στείλτε μου στο Facebook",seeP:"Δείτε τιμές",cap:"Παραδείγματα σχεδίων",howT:"Από την ιδέα στο άνοιγμα",st1:"Βήμα 1",st2:"Βήμα 2",st3:"Βήμα 3",s1t:"Πείτε μου για το μαγαζί σας",s1:"Στείλτε μενού ή υπηρεσίες, λίγες φωτογραφίες και το ωράριο στο Facebook.",s2t:"Πάρτε δωρεάν δείγμα",s2:"Σχεδιάζω την ιστοσελίδα και σας στέλνω σύνδεσμο να τη δείτε στο κινητό.",s3t:"Βγαίνει online",s3:"Αν σας αρέσει, την ανεβάζουμε online και οι πελάτες σας βρίσκουν και σας καλούν.",fT:"Τι περιλαμβάνει κάθε ιστοσελίδα",wT:"Πρόσφατη δουλειά",wTag:"Ψαροταβέρνα, Κορωπί · δείγμα για τον ιδιοκτήτη",wP:"Ιστοσελίδα μίας σελίδας με μενού, ζωντανό ωράριο «ανοιχτά τώρα», μεγάλο κουμπί κλήσης και επιλογή ελληνικά/αγγλικά.",wL:"Δείτε την ιστοσελίδα",pT:"Απλές τιμές",pNote:"Πληρώνετε όταν σας αρέσει. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",cT:"Ας φτιάξουμε την ιστοσελίδα σας",cP:"Στείλτε μήνυμα με το όνομα του μαγαζιού σας. Συνήθως απαντώ την ίδια μέρα.",foot:"Ιστοσελίδες στα ελληνικά και αγγλικά",
   feats:[["lang","Ελληνικά και αγγλικά","Σας καταλαβαίνουν ντόπιοι και τουρίστες."],["phone","Φτιαγμένη για κινητά","Οι περισσότεροι πελάτες σας ψάχνουν από το κινητό."],["call","Κουμπιά κλήσης και WhatsApp","Ένα πάτημα και μιλάνε μαζί σας."],["map","Χάρτης και ωράριο","Με ζωντανή ένδειξη ανοιχτό ή κλειστό."],["menu","Μενού, υπηρεσίες ή δωμάτια","Εύκολο να διαβαστεί, εύκολο να αλλάξει."],["fast","Γρήγορη φόρτωση","Χωρίς αναμονή, ακόμα και με αργά δεδομένα."]],
   plans:[["Mini","20","","Το μαγαζί σας online",["Μία απλή σελίδα","Ωράριο και χάρτης","Κουμπί WhatsApp"]],["Μενού","30","","Μία σελίδα + μενού",["Μενού ή υπηρεσίες","Φωτογραφίες","Ωράριο και χάρτης","Ελληνικά και αγγλικά"]],["Επιχείρηση","70","","Έως 3 σελίδες",["Όλα του Μενού","Γκαλερί φωτογραφιών","Φόρμα επικοινωνίας","Ρύθμιση Google Maps"],1],["Pro","120","","Έως 5 σελίδες",["Όλα της Επιχείρησης","Δωμάτια ή κρατήσεις","Animations","1 μήνας δωρεάν αλλαγές"]]],
   faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω μενού, φωτογραφίες και ωράριο."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε την αλλαγή στο WhatsApp και ενημερώνω την ιστοσελίδα."]]}
