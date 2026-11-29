@@ -148,9 +148,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .bar{display:block}
  .scrollhint{display:none}
 }
+/* cosmos: fixed space layer behind the page (stars, nebula, black hole, nova burst, touch sparks) */
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+header{z-index:30}
+main,footer{position:relative;z-index:1}
+.curtain{opacity:.55}
+.plan{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.plan.plan:hover,.plan.plan:focus-within{transform:translateY(-8px);border-color:rgba(255,61,129,.6);box-shadow:0 30px 80px -30px rgba(255,61,129,.55),0 0 0 1px rgba(255,61,129,.25)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.plan{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+
 <header>
  <nav class="nav" aria-label="Main">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3 10 10-3-7 8 7 8-10-3-3 10-3-10-10 3 7-8-7-8 10 3z" fill="#fff"/><circle cx="16" cy="16" r="4" fill="#ff3d81"/></svg>Novaflare</a>
@@ -339,6 +351,143 @@ if(window.gsap&&!calm){
  gsap.from(".tag,.hero .lead,.hero .btns,.facts > div",{y:20,opacity:0,duration:.9,stagger:.08,ease:"power3.out",delay:.45});
 }
 }
+</script>
+<script>
+/* Cosmos: starfield with scroll parallax, nebula, a black hole with a glowing accretion disk behind the nova star,
+   a nova burst when the page opens, shooting stars and sparks that follow your finger. Plain canvas 2D, light on phones. */
+(function(){
+const cv=document.getElementById("cosmos");if(!cv||!cv.getContext)return;
+const g=cv.getContext("2d");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small=Math.min(innerWidth,innerHeight)<600;
+let W=0,H=0,D=Math.min(devicePixelRatio||1,small?1.5:2);
+let stars=[],disk=[],sparks=[],shoots=[],neb=null,sy=scrollY,t0=performance.now(),run=true;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function hole(){ // black hole sits behind the 3D nova star
+ let r=document.getElementById("ring");
+ if(!r||getComputedStyle(r).display==="none")r=document.getElementById("ringfb");
+ let x=W*.68,y=H*.42;
+ if(r&&getComputedStyle(r).display!=="none"){const b=r.getBoundingClientRect();if(b.width){x=b.left+b.width*.5;y=b.top+b.height*(r.id==="ring"?.45:.5)+sy}}
+ const R=Math.max(26,Math.min(W,H)*(small?.12:.085));
+ return{x,y,R};
+}
+function makeNebula(){
+ neb=document.createElement("canvas");neb.width=Math.ceil(W/2);neb.height=Math.ceil(H*1.6/2);
+ const n=neb.getContext("2d"),w=neb.width,h=neb.height;
+ const blob=(x,y,r,c)=>{const gr=n.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,"rgba(0,0,0,0)");n.fillStyle=gr;n.fillRect(0,0,w,h)};
+ blob(w*.8,h*.18,w*.55,"rgba(255,61,129,.16)");
+ blob(w*.15,h*.45,w*.6,"rgba(110,60,255,.13)");
+ blob(w*.6,h*.8,w*.5,"rgba(40,120,255,.10)");
+ blob(w*.3,h*.1,w*.35,"rgba(255,150,90,.06)");
+}
+function setup(){
+ W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);
+ const n=Math.round(W*H/(small?2600:2000));stars=[];
+ for(let i=0;i<n;i++){const z=Math.random();stars.push({x:Math.random()*W,y:Math.random()*H*3,z,r:z<.7?rnd(.3,.8):rnd(.8,1.7),tw:rnd(0,6.28),sp:rnd(.6,2.2),c:Math.random()<.12?(Math.random()<.5?"255,190,220":"180,200,255"):"255,255,255"})}
+ const m=small?380:620;disk=[];
+ for(let i=0;i<m;i++){const k=Math.pow(Math.random(),1.6);disk.push({a:rnd(0,6.283),k,r:1.55+k*2.1,s:(.9-k*.55)*rnd(.8,1.2),z:rnd(.5,1.6)})}
+ makeNebula();
+}
+function heat(k,dop){ // inner disk white-hot, outer pink/orange
+ const a=Math.min(1,.25+dop);
+ if(k<.18)return`rgba(255,250,240,${a})`;
+ if(k<.45)return`rgba(255,${190-k*120|0},${150-k*60|0},${a*.9})`;
+ return`rgba(255,${90-k*30|0},${140-k*20|0},${a*.75})`;
+}
+function drawHole(t,h){
+ const {x,y,R}=h,tilt=.27,rot=-.32,y0=y-sy*1;
+ if(y0<-R*6||y0>H+R*6)return;
+ const c=Math.cos(rot),s=Math.sin(rot);
+ // outer glow
+ let gr=g.createRadialGradient(x,y0,R*.8,x,y0,R*7);
+ gr.addColorStop(0,"rgba(255,90,150,.22)");gr.addColorStop(.35,"rgba(140,60,255,.08)");gr.addColorStop(1,"rgba(0,0,0,0)");
+ g.fillStyle=gr;g.fillRect(x-R*7,y0-R*7,R*14,R*14);
+ g.globalCompositeOperation="lighter";
+ const pts=[];
+ for(const p of disk){
+  if(!calm)p.a+=p.s*.012*(1/(p.r*p.r))*6;
+  const ex=Math.cos(p.a)*p.r*R,ey=Math.sin(p.a)*p.r*R*tilt;
+  const px=x+ex*c-ey*s,py=y0+ex*s+ey*c;
+  const dop=(Math.cos(p.a)*-.5+.5)*.9; // one side brighter (moving toward us)
+  pts.push([px,py,Math.sin(p.a),p,dop]);
+ }
+ // back half of the disk
+ for(const q of pts){if(q[2]<0){g.fillStyle=heat(q[3].k,q[4]*.7);g.fillRect(q[0],q[1],q[3].z,q[3].z)}}
+ // lensed light: far side of the disk bent over the top and under the bottom
+ for(let i=0;i<2;i++){
+  const rr=R*(1.28+i*.12);
+  g.strokeStyle=i?"rgba(255,140,190,.25)":"rgba(255,220,235,.55)";g.lineWidth=i?R*.18:R*.07;
+  g.beginPath();g.ellipse(x,y0,rr,rr*(i?.98:.95),rot,Math.PI*1.05,Math.PI*1.95);g.stroke();
+  g.beginPath();g.ellipse(x,y0,rr*.97,rr*.9,rot,Math.PI*.12,Math.PI*.88);g.globalAlpha=.45;g.stroke();g.globalAlpha=1;
+ }
+ g.globalCompositeOperation="source-over";
+ // event horizon shadow
+ gr=g.createRadialGradient(x,y0,0,x,y0,R*1.12);
+ gr.addColorStop(0,"#000");gr.addColorStop(.86,"#000");gr.addColorStop(1,"rgba(0,0,0,0)");
+ g.fillStyle=gr;g.beginPath();g.arc(x,y0,R*1.12,0,6.283);g.fill();
+ // photon ring
+ g.globalCompositeOperation="lighter";
+ const pulse=.75+Math.sin(t*1.7)*.12;
+ g.strokeStyle=`rgba(255,235,245,${.8*pulse})`;g.lineWidth=1.4;g.beginPath();g.arc(x,y0,R*1.02,0,6.283);g.stroke();
+ g.strokeStyle=`rgba(255,61,129,${.35*pulse})`;g.lineWidth=R*.12;g.beginPath();g.arc(x,y0,R*1.08,0,6.283);g.stroke();
+ // front half of the disk passes in front of the shadow
+ for(const q of pts){if(q[2]>=0){g.fillStyle=heat(q[3].k,q[4]);g.fillRect(q[0],q[1],q[3].z*1.1,q[3].z*1.1)}}
+ // bright inner band
+ g.strokeStyle="rgba(255,225,200,.35)";g.lineWidth=R*.08;g.beginPath();g.ellipse(x,y0,R*1.75,R*1.75*tilt,rot,0,Math.PI);g.stroke();
+ g.globalCompositeOperation="source-over";
+}
+function frame(now){
+ const t=Math.max(0,(now-t0)/1000);
+ try{
+ g.fillStyle="#000";g.fillRect(0,0,W,H);
+ if(neb)g.drawImage(neb,0,-sy*.15,W,H*1.6);
+ const h=hole();
+ // stars with parallax; stars near the hole get pulled into a ring (lensing)
+ for(const p of stars){
+  const yy=((p.y-sy*(.1+p.z*.5))%(H*3)+H*3)%(H*3);if(yy>H)continue;
+  let x=p.x,y=yy;
+  const dx=x-h.x,dy=y-(h.y-sy),d=Math.hypot(dx,dy),L=h.R*2.2;
+  if(d<L*1.6&&d>1){const f=1+(L*L*.35)/(d*d);x=h.x+dx*f;y=h.y-sy+dy*f}
+  const a=.35+.65*(.5+.5*Math.sin(t*p.sp+p.tw));
+  g.fillStyle=`rgba(${p.c},${a*(.4+p.z*.6)})`;
+  g.fillRect(x,y,p.r,p.r);
+ }
+ // shooting stars
+ if(!calm&&Math.random()<.008&&shoots.length<2)shoots.push({x:rnd(W*.1,W),y:rnd(0,H*.5),vx:-rnd(7,12),vy:rnd(2.5,4.5),l:1});
+ for(let i=shoots.length-1;i>=0;i--){const s=shoots[i];s.x+=s.vx;s.y+=s.vy;s.l-=.016;
+  const gr=g.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);gr.addColorStop(0,`rgba(255,255,255,${s.l})`);gr.addColorStop(1,"rgba(255,255,255,0)");
+  g.strokeStyle=gr;g.lineWidth=1.3;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*9,s.y-s.vy*9);g.stroke();
+  if(s.l<=0||s.x<-50||s.y>H+50)shoots.splice(i,1)}
+ drawHole(t,h);
+ // nova burst when the page opens
+ if(t<2.6&&!calm){const k=t/2.6,x=h.x,y=h.y-sy;
+  g.globalCompositeOperation="lighter";
+  const fl=Math.max(0,1-k*2.2);
+  if(fl>0){const gr=g.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.6);gr.addColorStop(0,`rgba(255,240,250,${fl})`);gr.addColorStop(.25,`rgba(255,61,129,${fl*.5})`);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  for(let i=0;i<3;i++){const rr=(k+i*.08)*Math.max(W,H)*.9;g.strokeStyle=`rgba(255,${120+i*50},${180+i*20},${(1-k)*(.5-i*.12)})`;g.lineWidth=(1-k)*14+1;g.beginPath();g.arc(x,y,rr,0,6.283);g.stroke()}
+  g.globalCompositeOperation="source-over"}
+ // finger / mouse sparks
+ g.globalCompositeOperation="lighter";
+ for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.l-=.02;
+  if(p.l<=0){sparks.splice(i,1);continue}
+  g.fillStyle=`rgba(255,${150+p.h*100|0},${200+p.h*55|0},${p.l})`;g.beginPath();g.arc(p.x,p.y,p.s*p.l+.3,0,6.283);g.fill()}
+ g.globalCompositeOperation="source-over";
+ }catch(e){}
+ if(run&&!calm)requestAnimationFrame(frame);
+}
+function spark(x,y,n){for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(.4,2.6);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,s:rnd(1,2.6),h:Math.random()})}if(sparks.length>220)sparks.splice(0,sparks.length-220)}
+addEventListener("pointermove",e=>spark(e.clientX,e.clientY,small?2:3),{passive:true});
+addEventListener("pointerdown",e=>spark(e.clientX,e.clientY,26),{passive:true});
+addEventListener("scroll",()=>{sy=scrollY;if(calm)requestAnimationFrame(frame)},{passive:true});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();if(calm)requestAnimationFrame(frame)},150)});
+document.addEventListener("visibilitychange",()=>{run=!document.hidden;if(run&&!calm)requestAnimationFrame(frame)});
+setup();requestAnimationFrame(frame);
+// reveal sections as they scroll in
+const els=document.querySelectorAll("main section:not(.hero) h2, .plan, .shot, .feat, details");
+if("IntersectionObserver"in window&&!calm){els.forEach(e=>e.classList.add("rv"));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ els.forEach(e=>io.observe(e))}
+})();
 </script>
 </body>
 </html>
