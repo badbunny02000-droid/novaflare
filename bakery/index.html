@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Crust Bakery – 3D product demo by Novaflare Web</title>
+<meta name="description" content="A 3D product website demo for a bakery, made by Novaflare Web. Turn the bread, pick a loaf, see the menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Commissioner:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Demo: a premium bakery product page. The loaf is drawn live in 3D (ray-marched in a shader), turns as you scroll or drag, and changes when you pick another bread. */
+:root{--bg:#120c07;--ink:#fbf3e6;--soft:#cdb79a;--line:rgba(255,230,200,.14);--gold:#e9a849;--crust:#9a5a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#120c07ee,#120c0700)}
+.nav{display:flex;align-items:center;gap:16px;padding:16px max(5vw,18px);max-width:1280px;margin:0 auto}
+.brand{font-family:Fraunces,serif;font-size:21px;font-weight:600;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd38a,#c47a2c 60%,#7a3f12)}
+.nav a.l{color:var(--soft);text-decoration:none;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1a0f05;font-weight:500;text-decoration:none;box-shadow:0 10px 40px -10px rgba(233,168,73,.7)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+/* hero */
+.hero{position:relative;height:200svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#bread{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.glowbg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(233,168,73,.22),rgba(0,0,0,0) 70%),radial-gradient(40% 30% at 50% 90%,rgba(120,60,20,.35),rgba(0,0,0,0))}
+.htxt{position:absolute;left:0;right:0;top:clamp(84px,13vh,140px);text-align:center;pointer-events:none;padding:0 18px}
+.htxt h1{font-size:clamp(44px,8.5vw,120px)}
+.htxt h1 em{font-style:italic;color:var(--gold)}
+.htxt p{color:var(--soft);margin:14px auto 0;max-width:34ch}
+.picker{position:absolute;left:50%;bottom:clamp(24px,6vh,56px);transform:translateX(-50%);display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(18,12,7,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.picker button{font:500 14px Commissioner,sans-serif;color:var(--soft);background:none;border:0;padding:10px 12px;white-space:nowrap;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:42px}
+.picker button i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.picker button[aria-pressed=true]{background:var(--ink);color:#1a0f05}
+.info{position:absolute;right:max(5vw,18px);bottom:clamp(100px,16vh,150px);text-align:right;max-width:240px}
+.info b{font-family:Fraunces,serif;font-size:30px;font-weight:300;display:block}
+.info span{color:var(--soft);font-size:14px}
+.hint{position:absolute;left:max(5vw,18px);bottom:clamp(100px,16vh,150px);color:var(--soft);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){.picker{gap:2px;bottom:44px}.picker button{font-size:13px;padding:10px 9px;gap:6px}.picker button i{width:10px;height:10px}.info{left:0;right:0;text-align:center;max-width:none;bottom:clamp(96px,14vh,130px)}.hint{display:none}.nav a.l{display:none}}
+section{padding:clamp(70px,10vw,130px) 0}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(36px,5.5vw,72px);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(160deg,rgba(255,220,170,.07),rgba(255,220,170,.01));transition:transform .4s,border-color .4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(233,168,73,.5)}
+.card .pic{height:150px;border-radius:16px;margin-bottom:18px;background:var(--p)}
+.card h3{font-size:26px}
+.card .pr{float:right;font-family:Fraunces,serif;font-size:22px;color:var(--gold)}
+.card p{color:var(--soft);margin:8px 0 0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.stats div{border-top:1px solid var(--line);padding-top:16px}.stats b{font-family:Fraunces,serif;font-size:clamp(34px,5vw,56px);font-weight:300;display:block;color:var(--gold)}
+.stats span{color:var(--soft);font-size:14px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.hours span{color:var(--soft)}
+@media(max-width:700px){.visit{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo{position:fixed;left:10px;bottom:8px;z-index:19;font-size:11px;color:#1a0f05;background:var(--ink);border-radius:999px;padding:5px 12px;opacity:.9}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="brand" href="#"><i></i>Golden Crust</a><a class="l" href="#menu">Menu</a><a class="l" href="#visit">Visit</a><a class="btn" href="#visit">Order today</a></nav></header>
+<div class="demo">Demo website by Novaflare Web</div>
+<main>
+ <div class="hero"><div class="stage">
+  <div class="glowbg"></div>
+  <canvas id="bread" aria-label="A 3D loaf of bread you can turn"></canvas>
+  <div class="htxt"><h1>Baked <em>slow.</em><br>Eaten fast.</h1><p>Real bread from a wood oven, every morning before sunrise.</p></div>
+  <div class="hint">Drag to turn the loaf</div>
+  <div class="info"><b id="iname">Sourdough</b><span id="idesc">48-hour rise, crackly crust, soft open crumb.</span></div>
+  <div class="picker" role="group" aria-label="Pick a bread">
+   <button aria-pressed="true" data-v="0" style="--c:#b8732f"><i></i>Sourdough</button>
+   <button aria-pressed="false" data-v="1" style="--c:#d8a050"><i></i>Baguette</button>
+   <button aria-pressed="false" data-v="2" style="--c:#5a3418"><i></i>Rye</button>
+   <button aria-pressed="false" data-v="3" style="--c:#6b6b2a"><i></i>Olive</button>
+  </div>
+ </div></div>
+
+ <section id="story"><div class="wrap">
+  <p class="eyebrow rv">Our bread</p>
+  <h2 class="rv">Four ingredients.<br>No shortcuts.</h2>
+  <p class="rv" style="color:var(--soft);max-width:56ch">Flour, water, salt and time. We stone-mill our flour and let every loaf rise for up to two days, so it tastes better and stays fresh longer.</p>
+  <div class="stats rv"><div><b>48h</b><span>slow rise</span></div><div><b>05:00</b><span>out of the oven</span></div><div><b>12</b><span>kinds of bread</span></div></div>
+ </div></section>
+
+ <section id="menu" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow rv">Menu</p><h2 class="rv">Fresh today</h2>
+  <div class="cards">
+   <div class="card rv"><div class="pic" style="--p:radial-gradient(circle at 40% 35%,#e3a35a,#9a5a22 55%,#4a2508)"></div><span class="pr">€4.50</span><h3>Sourdough</h3><p>Our classic round loaf.</p></div>
+   <div class="card rv"><div class="pic" style="--p:linear-gradient(100deg,#7a4214,#e0a85c 40%,#f0c27a 55%,#9a5a22)"></div><span class="pr">€1.80</span><h3>Baguette</h3><p>Thin, crisp, still warm.</p></div>
+   <div class="card rv"><div class="pic" style="--p:radial-gradient(circle at 40% 35%,#8a5a32,#4a2a12 60%,#1e0f05)"></div><span class="pr">€5.00</span><h3>Dark rye</h3><p>Dense, with caraway seeds.</p></div>
+   <div class="card rv"><div class="pic" style="--p:radial-gradient(circle at 40% 35%,#d6a25c,#8a5a22 55%,#3a2a08),radial-gradient(circle at 60% 60%,#2a2a10 3px,transparent 4px)"></div><span class="pr">€5.50</span><h3>Kalamata olive</h3><p>Full of Greek olives.</p></div>
+  </div>
+ </div></section>
+
+ <section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div><p class="eyebrow rv">Visit</p><h2 class="rv">Come early.<br>It goes fast.</h2><a class="btn rv" href="#" onclick="return false">Order for pick-up</a></div>
+  <div class="hours rv"><div>Mon – Fri<span>06:00 – 15:00</span></div><div>Saturday<span>06:00 – 14:00</span></div><div>Sunday<span>07:00 – 12:00</span></div></div>
+ </div></section>
+</main>
+<footer><div class="wrap"><span>Golden Crust Bakery is a made-up shop for this demo.</span><a href="../">Made by Novaflare Web ↗</a></div></footer>
+
+<script>
+(function(){
+/* ---------- 3D bread: ray marching in a fragment shader ---------- */
+const cv=document.getElementById("bread"),gl=cv.getContext("webgl",{antialias:false,premultipliedAlpha:false});
+const V=[{n:"Sourdough",d:"48-hour rise, crackly crust, soft open crumb.",s:[1.05,.62,.95],c:[.55,.31,.14],cut:0,seed:0},
+ {n:"Baguette",d:"Thin, crisp and golden. Baked three times a day.",s:[1.5,.32,.38],c:[.78,.48,.18],cut:1,seed:0},
+ {n:"Rye",d:"Dark and dense, dusted with flour, with caraway.",s:[1.0,.55,.85],c:[.3,.16,.07],cut:2,seed:.5},
+ {n:"Olive",d:"Packed with Kalamata olives and a little thyme.",s:[1.15,.55,.8],c:[.6,.36,.14],cut:0,seed:1}];
+if(!gl){cv.style.display="none";return}
+const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+const fs=`precision highp float;
+uniform vec2 R;uniform float T,YAW,PITCH,CUT,SEED;uniform vec3 S,C;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .5*n(p)+.25*n(p*2.03)+.125*n(p*4.01);}
+float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float scoreMask(vec3 p){ // where the cuts are on top
+ if(CUT<.5){vec2 q=p.xz;q*=rot(.6);return smoothstep(.07,.0,abs(q.x))*step(-.6,q.y)*step(q.y,.6)+smoothstep(.06,.0,abs(abs(q.y)-.32))*step(abs(q.x),.45)*.0;}
+ if(CUT<1.5){float q=fract((p.x+.15)/.62)-.5;float d=abs(q*.62-(p.z)*.55);return smoothstep(.05,.0,d)*step(abs(p.x),1.6);}
+ return 0.;}
+float map(vec3 p){
+ float d=ell(p,S);
+ d=smax(d,-(p.y+S.y*.45),.12); // flat bottom
+ float top=smoothstep(0.,.25,p.y);
+ d+=scoreMask(p)*.06*top;      // scored cuts on top
+ return d;}
+vec3 nor(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R)/min(R.x,R.y);
+ vec3 ro=vec3(0,.35,5.),rd=normalize(vec3(uv,-1.75));
+ ro.yz*=rot(PITCH);rd.yz*=rot(PITCH);
+ float t=0.,hit=0.;vec3 p;
+ for(int i=0;i<80;i++){p=ro+rd*t;p.xz*=rot(YAW);float d=map(p);if(d<.001){hit=1.;break;}t+=d*.9;if(t>8.)break;}
+ // ground shadow
+ vec3 col=vec3(0.);float a=0.;
+ float gy=-S.y*.45-.02;float tg=(gy-ro.y)/rd.y;
+ if(tg>0.){vec3 g=ro+rd*tg;g.xz*=rot(YAW);float sh=exp(-3.*length(g.xz/(S.xz*1.1)));a=sh*.75;col=vec3(0.);}
+ if(hit>.5){
+  vec3 nn=nor(p);
+  float bump=fbm(p*14.)-.5;nn=normalize(nn+vec3(bump*.35,bump*.2,bump*.35));
+  float top=smoothstep(-.05,.35,p.y/S.y);
+  float m=scoreMask(p)*smoothstep(0.,.25,p.y);
+  vec3 crust=C*(.6+.7*fbm(p*5.))*(.85+.3*n(p*40.));
+  crust=mix(crust*.55,crust*1.25,top);                 // darker at the bottom, golden on top
+  vec3 crumb=vec3(.95,.86,.68);
+  vec3 base=mix(crust,crumb*(.85+.3*n(p*30.)),m*.85);    // pale opened cuts
+  float flour=smoothstep(.68,.9,n(p*24.+3.))*smoothstep(.3,.9,n(p*5.))*top*(CUT>1.5?1.:.5);
+  base=mix(base,vec3(.96,.94,.9),flour);                  // flour dusting
+  if(SEED>.75){float o=smoothstep(.83,.88,n(p*7.+11.));base=mix(base,vec3(.12,.1,.05),o);}
+  if(SEED>.25&&SEED<.75){float o=smoothstep(.86,.9,n(p*20.+5.));base=mix(base,vec3(.35,.22,.1),o);}
+  vec3 L=normalize(vec3(-.5,.8,.6)),L2=normalize(vec3(.8,.2,-.6));
+  vec3 vdir=normalize(ro-p);
+  float dif=max(dot(nn,L),0.),rim=pow(1.-max(dot(nn,-rd),0.),3.);
+  float spec=pow(max(dot(reflect(-L,nn),-rd),0.),24.)*.25*(1.-m);
+  float sss=pow(max(dot(nn,L2),0.),2.)*.25;
+  col=base*(.18+1.05*dif*vec3(1.,.92,.8))+base*sss*vec3(1.,.6,.3)+rim*vec3(1.,.7,.4)*.35+spec;
+  col=pow(col,vec3(.9));a=1.;
+ }
+ gl_FragColor=vec4(col,a);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);gl.useProgram(P);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const ap=gl.getAttribLocation(P,"p");gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+const U={};["R","T","YAW","PITCH","CUT","SEED","S","C"].forEach(k=>U[k]=gl.getUniformLocation(P,k));
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+const small=innerWidth<700,RS=small?1:Math.min(devicePixelRatio||1,1.5);
+function size(){cv.width=Math.round(cv.clientWidth*RS);cv.height=Math.round(cv.clientHeight*RS);gl.viewport(0,0,cv.width,cv.height)}
+size();addEventListener("resize",size);
+let cur=0,s=[...V[0].s],c=[...V[0].c],yaw=.6,vy=0,drag=null,t0=performance.now();
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".picker button").forEach(btn=>btn.addEventListener("click",()=>{
+ cur=+btn.dataset.v;document.querySelectorAll(".picker button").forEach(x=>x.setAttribute("aria-pressed",x===btn));
+ document.getElementById("iname").textContent=V[cur].n;document.getElementById("idesc").textContent=V[cur].d;vy+=.25}));
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag!==null){vy=(e.clientX-drag)*.01;yaw+=vy;drag=e.clientX}});
+cv.addEventListener("pointerup",()=>{drag=null});
+function frame(now){
+ const T=(now-t0)/1000,v=V[cur],sc=Math.min(1,scrollY/innerHeight);
+ for(let i=0;i<3;i++){s[i]+=(v.s[i]-s[i])*.08;c[i]+=(v.c[i]-c[i])*.08}
+ if(drag===null){yaw+=vy+(calm?0:.004);vy*=.94}
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.YAW,yaw+sc*3.2);gl.uniform1f(U.PITCH,-.42-sc*.3+Math.sin(T*.6)*.02);
+ gl.uniform1f(U.CUT,v.cut);gl.uniform1f(U.SEED,v.seed);gl.uniform3fv(U.S,s);gl.uniform3fv(U.C,c);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
