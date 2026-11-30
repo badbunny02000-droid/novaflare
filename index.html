@@ -223,6 +223,18 @@ details p{color:var(--soft);margin:0;padding-bottom:18px}
 .bar .wa{background:#25d366;border-color:#25d366;color:#04210f}
 @media(max-width:760px){.bar{display:flex}footer{padding-bottom:84px}}
 .end{text-align:center}
+.show{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-top:44px;align-items:center}
+.shimg{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(236,79,143,.6)}
+.shimg img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.shimg:hover img{transform:scale(1.03)}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.feat li{display:flex;gap:10px}.feat li::before{content:"✦";color:var(--pink);font-size:12px;line-height:24px}
+.flav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.flav a{border-radius:18px;overflow:hidden;display:block}.flav img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.flav a:hover img{transform:scale(1.05)}
+@media(max-width:860px){.show{grid-template-columns:1fr}.flav{grid-template-columns:1fr 1fr}}
+.det{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0;max-width:900px}
+.det>span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#d8d8d4;background:#0b0b0c}
+.det a{color:#fff}
 .end .big{margin-bottom:30px}
 .end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--soft);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -233,7 +245,7 @@ footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--s
 <body>
 <header>
  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.2 11.8L31 16l-11.8 3.2L16 31l-3.2-11.8L1 16l11.8-3.2z" fill="#fff"/><circle cx="16" cy="16" r="3.4" fill="#ff3d81"/></svg><span>Novaflare</span></a>
- <nav class="mid"><a class="pill on" href="#work" data-i="nWork">Work</a><a class="pill" href="#check" data-i="nCheck">Free check</a><a class="pill" href="#prices" data-i="nPrices">Prices</a></nav>
+ <nav class="mid"><a class="pill on" href="#work" data-i="nWork">Work</a><a class="pill" href="#prices" data-i="nPrices">Prices</a><a class="pill" href="#contact" data-i="sContact">Contact</a><a class="pill" href="#check" data-i="nCheck">Free check</a></nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="el" aria-pressed="false">ΕΛ</button></div><a class="pill w msg" href="#contact"><span data-i="msg">Contact</span></a></div>
 </header>
 
@@ -259,6 +271,42 @@ footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--s
   </div>
  </div>
 
+
+
+
+
+ <section class="s" id="work"><div class="in">
+  <p class="eyebrow rv" data-i="wkE">Latest work</p>
+  <h2 class="big rv" data-i-html="wkH">A website that<br><em>sells</em> ice cream.</h2>
+  <div class="show rv">
+   <a class="shimg" href="gelato/" target="_blank" rel="noopener"><img src="new/img/gelato.jpg" alt="Solea gelato website made by Novaflare" loading="lazy"></a>
+   <div class="shtx">
+    <ul class="feat"><li data-i="gf1">The whole page changes colour with each flavour</li><li data-i="gf2">Swipe or tap to switch flavours</li><li data-i="gf3">Prices and an add-to-cart button</li><li data-i="gf4">Greek + English, made for phones</li></ul>
+    <div class="btns"><a class="pill w" href="gelato/" target="_blank" rel="noopener"><span data-i="live">See it live</span> ↗</a><a class="pill" href="#contact"><span data-i="want">I want one like this</span></a></div>
+   </div>
+  </div>
+  <div class="flav rv"><a href="gelato/" target="_blank" rel="noopener"><img src="new/img/gelato_dragon_s.jpg" alt="Dragon fruit flavour" loading="lazy"></a><a href="gelato/" target="_blank" rel="noopener"><img src="new/img/gelato_lime_s.jpg" alt="Lime flavour" loading="lazy"></a><a href="gelato/" target="_blank" rel="noopener"><img src="new/img/gelato_berry_s.jpg" alt="Blueberry flavour" loading="lazy"></a><a href="gelato/" target="_blank" rel="noopener"><img src="new/img/gelato_papaya_s.jpg" alt="Papaya flavour" loading="lazy"></a></div>
+ </div></section>
+
+ <section class="s" id="prices" style="padding-top:0"><div class="in">
+  <p class="eyebrow rv" data-i="prE">Prices</p>
+  <h2 class="big rv" data-i-html="prH">Simple prices.<br><em>Free</em> sample first.</h2>
+  <div class="plans" id="plans"></div>
+  <p class="note" data-i="pNote">Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
+ </div></section>
+
+ <section class="s end" id="contact" style="padding-top:0"><div class="in">
+  <p class="eyebrow rv" data-i="cE">Contact</p>
+  <h2 class="big rv" data-i-html="eH">Let's build<br><em>yours.</em></h2>
+  <p class="lead2" data-i="cP">Send a message with your shop name. I usually reply the same day.</p>
+  <div class="cgrid">
+   <a class="cbox" style="--c:#25d366" href="https://wa.me/306949504738?text=Hi%20Jack%2C%20I%20would%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.2z"/></svg></i><div><b>WhatsApp</b><span>+30 694 950 4738</span></div></a>
+   <a class="cbox" style="--c:#1877f2" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg></i><div><b>Facebook</b><span>Novaflare Web</span></div></a>
+   <a class="cbox" style="--c:#ea4335" href="mailto:ghumn50@gmail.com"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/></svg></i><div><b>Gmail</b><span class="em">ghumn50@gmail.com</span></div></a>
+  </div>
+  <div class="det rv"><span><b>Jack</b> · Novaflare Web</span><span data-i="dt1">Fully online · worldwide</span><span data-i="dt2">Greek + English</span><span data-i="dt3">Reply the same day</span><span><span data-i="dt4">Payment: PayPal, after you approve your sample</span> · <a href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">PayPal ↗</a></span></div>
+ </div></section>
+
  <section class="s" id="ba"><div class="in">
   <p class="eyebrow rv" data-i="baE">Before / After</p>
   <h2 class="big rv" data-i-html="baH">Same business.<br><em>New</em> first impression.</h2>
@@ -280,6 +328,21 @@ footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--s
   <p class="baN rv" data-i="baN">Drag the line. An old website loses customers before they read a word. Yours can look like this.</p>
  </div></section>
 
+ <section class="s" id="check" style="padding-top:0"><div class="in">
+  <p class="eyebrow rv" data-i="stE">How it works</p>
+  <h2 class="big rv" data-i-html="stH">Three steps.<br><em>Zero</em> risk.</h2>
+  <div class="steps">
+   <div class="step rv"><b>01</b><h3 data-i="s1t">Send your website</h3><p data-i="s1p">Type your link below, or send your shop name if you don't have a site yet.</p></div>
+   <div class="step rv"><b>02</b><h3 data-i="s2t">Get a free sample</h3><p data-i="s2p">I redesign your homepage and send you a private link to see it on your phone.</p></div>
+   <div class="step rv"><b>03</b><h3 data-i="s3t">Pay only if you love it</h3><p data-i="s3p">Happy? Pay safely with PayPal and your new site goes live. Not happy? You pay nothing.</p></div>
+  </div>
+  <form class="ckbox rv" id="chk">
+   <div><h3 data-i="ckT">Free website check</h3><p data-i="ckP">I open your site on a phone and send you what to fix: speed, phone layout, Google and looks. Free, no strings.</p></div>
+   <div class="ckrow"><input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" aria-label="Your website"><button class="pill wa" type="submit" data-v="wa">WhatsApp ↗</button><button class="pill w" type="submit" data-v="em">Email ↗</button></div>
+   <div class="chips"><span class="chip"><i>✓</i> <span data-i="g1">Free</span></span><span class="chip"><i>✓</i> <span data-i="g2">No card needed</span></span><span class="chip"><i>✓</i> <span data-i="g3">Greek + English</span></span><span class="chip"><i>✓</i> <span data-i="g4">Reply the same day</span></span></div>
+  </form>
+ </div></section>
+
  <div class="deck" id="deck"><div class="st">
   <div class="dtop"><span>✦</span><div data-i="dTop">Made with real 3D,<br>not stock photos</div></div>
   <h2 data-i-html="dH">Websites people<br><em>stop</em> scrolling<br>for.</h2>
@@ -298,51 +361,12 @@ footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--s
   </div>
  </div></div>
 
- <section class="s" id="work"><div class="in">
-  <p class="eyebrow rv" data-i="wkE">Recent work</p>
-  <h2 class="big rv" data-i-html="wkH">Real 3D. <em>Live</em> demos.</h2>
-  <div class="work">
-   <a class="wk wide rv" href="gelato/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="new/img/gelato.jpg" alt="Solea gelato demo with a pink dragon fruit ice cream"></div><div class="tx"><small data-i="k3t">Gelato shop · colour per flavour</small><h3>Solea Gelato</h3><p data-i="k3p">Switch flavours and the whole page changes colour. Prices and a cart built in.</p><span class="pill go"><span data-i="live">See it live</span> ↗</span></div></a>
-   <a class="wk rv" href="coffee/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="new/img/coffee_latte.jpg" alt="Maison Noir coffee demo with a 3D latte cup"></div><div class="tx"><small data-i="k2t">Coffee shop · 3D product</small><h3>Maison Noir</h3><p data-i="k2p">Gold dots turn into a cup. Three coffees with prices and an order menu.</p><span class="pill go"><span data-i="live">See it live</span> ↗</span></div></a>
-  </div>
- </div></section>
-
- <section class="s" id="check" style="padding-top:0"><div class="in">
-  <p class="eyebrow rv" data-i="stE">How it works</p>
-  <h2 class="big rv" data-i-html="stH">Three steps.<br><em>Zero</em> risk.</h2>
-  <div class="steps">
-   <div class="step rv"><b>01</b><h3 data-i="s1t">Send your website</h3><p data-i="s1p">Type your link below, or send your shop name if you don't have a site yet.</p></div>
-   <div class="step rv"><b>02</b><h3 data-i="s2t">Get a free sample</h3><p data-i="s2p">I redesign your homepage and send you a private link to see it on your phone.</p></div>
-   <div class="step rv"><b>03</b><h3 data-i="s3t">Pay only if you love it</h3><p data-i="s3p">Happy? Pay safely with PayPal and your new site goes live. Not happy? You pay nothing.</p></div>
-  </div>
-  <form class="ckbox rv" id="chk">
-   <div><h3 data-i="ckT">Free website check</h3><p data-i="ckP">I open your site on a phone and send you what to fix: speed, phone layout, Google and looks. Free, no strings.</p></div>
-   <div class="ckrow"><input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" aria-label="Your website"><button class="pill wa" type="submit" data-v="wa">WhatsApp ↗</button><button class="pill w" type="submit" data-v="em">Email ↗</button></div>
-   <div class="chips"><span class="chip"><i>✓</i> <span data-i="g1">Free</span></span><span class="chip"><i>✓</i> <span data-i="g2">No card needed</span></span><span class="chip"><i>✓</i> <span data-i="g3">Greek + English</span></span><span class="chip"><i>✓</i> <span data-i="g4">Reply the same day</span></span></div>
-  </form>
- </div></section>
-
- <section class="s" id="prices" style="padding-top:0"><div class="in">
-  <p class="eyebrow rv" data-i="prE">Prices</p>
-  <h2 class="big rv" data-i-html="prH">Simple prices.<br><em>Free</em> sample first.</h2>
-  <div class="plans" id="plans"></div>
-  <p class="note" data-i="pNote">Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
-  <div class="faq" id="faq"></div>
- </div></section>
-
- <section class="s end" id="contact" style="padding-top:0"><div class="in">
-  <h2 class="big rv" data-i-html="eH">Let's build<br><em>yours.</em></h2>
-  <p class="lead2" data-i="cP">Send a message with your shop name. I usually reply the same day.</p>
-  <div class="cgrid">
-   <a class="cbox" style="--c:#1877f2" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg></i><div><b>Facebook</b><span data-i="cFb">Message me · fastest reply</span></div></a>
-   <a class="cbox" style="--c:#25d366" href="https://wa.me/306949504738?text=Hi%20Jack%2C%20I%20would%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.2z"/></svg></i><div><b>WhatsApp</b><span data-i="cWa">Tap to chat with me</span></div></a>
-   
-   <a class="cbox" style="--c:#ea4335" href="mailto:ghumn50@gmail.com"><i><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/></svg></i><div><b>Gmail</b><span class="em">ghumn50@gmail.com</span></div></a>
-  </div>
-  <p class="paynote"><span data-i="cPay">Payment: PayPal, only after you approve your sample.</span> <a href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">PayPal ↗</a></p>
+ <section class="s" id="faqs" style="padding-top:0"><div class="in">
+  <p class="eyebrow rv" data-i="fqE">Questions</p>
+  <div class="faq" id="faq" style="margin-top:0"></div>
  </div></section>
 </main>
-<footer><span>Novaflare Web · <span data-i="foot">Fully online · Worldwide</span></span><a href="classic/" data-i="old">Classic site ↗</a></footer>
+<footer><span>Novaflare Web · <span data-i="foot">Fully online · Worldwide</span></span><a href="#contact">WhatsApp · Facebook · Gmail</a></footer>
 
 <script>
 (function(){
@@ -353,18 +377,18 @@ en:{nWork:"Work",nPrices:"Prices",nCheck:"Free check",ckBtn:"Free website check"
  dTop:"Made with real 3D,<br>not stock photos",dH:"Websites people<br><em>stop</em> scrolling<br>for.",dL:"Real 3D, sharp on every phone, made to sell. Watches, phones, books, perfume, coffee, ice cream — your product can be next.",dR:"Make your business the one people remember.",
  sHome:"Home",sContact:"Contact",wH:"Your next website<br>starts here",wP:"Tell me about your business. I send you a free sample.",send:"Send",
  type:["A shop page for my watches…","A 3D website for my perfume brand…","A menu for my taverna in Greek and English…","A shop page with prices for my products…","A luxury site for my hotel rooms…"],
- wkE:"Recent work",wkH:"Real 3D. <em>Live</em> demos.",k2t:"Coffee shop · 3D product",k2p:"Gold dots turn into a cup. Three coffees with prices and an order menu.",k3t:"Gelato shop · colour per flavour",k3p:"Switch flavours and the whole page changes colour. Prices and a cart built in.",live:"See it live",
+ wkE:"Latest work",wkH:"A website that<br><em>sells</em> ice cream.",gf1:"The whole page changes colour with each flavour",gf2:"Swipe or tap to switch flavours",gf3:"Prices and an add-to-cart button",gf4:"Greek + English, made for phones",want:"I want one like this",cE:"Contact",dt1:"Fully online · worldwide",dt2:"Greek + English",dt3:"Reply the same day",dt4:"Payment: PayPal, after you approve your sample",fqE:"Questions",k3t:"Gelato shop · colour per flavour",k3p:"Switch flavours and the whole page changes colour. Prices and a cart built in.",live:"See it live",
  prE:"Prices",prH:"Simple prices.<br><em>Free</em> sample first.",once:"one-time",pick:"Choose",best:"Most popular",
  plans:[["Start","30","Your business online",["One page","Hours and map","Message button"]],["Menu","50","Page + menu",["Menu or services with prices","Photos","Greek and English"]],["Shop","60","Show your products",["Product list with prices","Order button","Greek and English"]],["Business","70","Up to 3 pages",["Everything in Shop","Photo gallery","Contact form","Google Maps setup"],1],["3D Premium","120","Like our demos",["Real 3D product or scene","Animations","Up to 5 pages","1 month free changes"]]],
- payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal",sf1:"Buyer protection",sf2:"Card or PayPal balance",sf3:"Pay after the sample",pNote:"Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.",cP:"Send a message with your shop name. I usually reply the same day.",cFb:"Message me · fastest reply",cWa:"Tap to chat with me",cPp:"Pay safely online",cPay:"Payment: PayPal, only after you approve your sample.",faq:[["Do I pay for the sample?","No. The sample is free. You pay only if you want the site."],["How long does it take?","Usually a few days after I get your logo, photos and texts."],["How do I pay?","Online with PayPal, with your card or PayPal balance. No cash, no meeting needed."],["Can I change things later?","Yes. Send me the change on Facebook or WhatsApp and I update the site."]],eH:"Let's build<br><em>yours.</em>",fb:"Message me on Facebook",foot:"Fully online · Worldwide",old:"Classic site ↗"},
+ payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal",sf1:"Buyer protection",sf2:"Card or PayPal balance",sf3:"Pay after the sample",pNote:"Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.",cP:"Send a message with your shop name. I usually reply the same day.",cFb:"Message me · fastest reply",cWa:"Tap to chat with me",cPp:"Pay safely online",cPay:"Payment: PayPal, only after you approve your sample.",faq:[["Do I pay for the sample?","No. The sample is free. You pay only if you want the site."],["How long does it take?","Usually a few days after I get your logo, photos and texts."],["How do I pay?","Online with PayPal, with your card or PayPal balance. No cash, no meeting needed."],["Can I change things later?","Yes. Send me the change on Facebook or WhatsApp and I update the site."]],eH:"Let's build<br><em>yours.</em>",fb:"Message me on Facebook",foot:"Fully online · Worldwide"},
 el:{nWork:"Δουλειές",nPrices:"Τιμές",nCheck:"Δωρεάν έλεγχος",ckBtn:"Δωρεάν έλεγχος ιστοσελίδας",seeBA:"Πριν / Μετά",h1:"Η παλιά σας ιστοσελίδα,<br>ξαναφτιαγμένη να δείχνει <em>ακριβή.</em>",h1p:"Μοντέρνα, γρήγορη και φτιαγμένη για κινητά, στα ελληνικά και αγγλικά. Δωρεάν δείγμα πρώτα. Πληρώνετε μόνο αν σας αρέσει.",baE:"Πριν / Μετά",baH:"Ίδια επιχείρηση.<br><em>Νέα</em> πρώτη εντύπωση.",before:"Πριν",after:"Μετά",baN:"Σύρετε τη γραμμή. Μια παλιά ιστοσελίδα χάνει πελάτες πριν διαβάσουν μια λέξη. Η δική σας μπορεί να δείχνει έτσι.",stE:"Πώς δουλεύω",stH:"Τρία βήματα.<br><em>Μηδέν</em> ρίσκο.",s1t:"Στείλτε την ιστοσελίδα σας",s1p:"Γράψτε τον σύνδεσμό σας παρακάτω, ή το όνομα του μαγαζιού αν δεν έχετε ιστοσελίδα.",s2t:"Πάρτε δωρεάν δείγμα",s2p:"Ξανασχεδιάζω την αρχική σας σελίδα και σας στέλνω ιδιωτικό σύνδεσμο να τη δείτε στο κινητό.",s3t:"Πληρώνετε μόνο αν σας αρέσει",s3p:"Σας αρέσει; Πληρώνετε με ασφάλεια μέσω PayPal και η νέα σελίδα βγαίνει online. Δεν σας αρέσει; Δεν πληρώνετε τίποτα.",ckT:"Δωρεάν έλεγχος ιστοσελίδας",ckP:"Ανοίγω τη σελίδα σας στο κινητό και σας στέλνω τι να διορθώσετε: ταχύτητα, εμφάνιση σε κινητό, Google και σχέδιο. Δωρεάν, χωρίς δέσμευση.",ckPh:"ηιστοσελιδασας.gr",ckMsg:"Γεια σας Jack, μπορείτε να ελέγξετε την ιστοσελίδα μου: ",ckNo:"Γεια σας Jack, θέλω δωρεάν έλεγχο ιστοσελίδας.",g1:"Δωρεάν",g2:"Χωρίς κάρτα",g3:"Ελληνικά + Αγγλικά",g4:"Απάντηση την ίδια μέρα",msg:"Επικοινωνία",c1a:"3D ιστοσελίδες",c1b:"που πουλάνε",c2a:"Ελληνικά + Αγγλικά",c2b:"φτιαγμένες για κινητά",c3a:"Πλήρως online",c3b:"πληρωμή με PayPal",free:"Δωρεάν δείγμα",ch1:"Γρήγορες",ch2:"Ελληνικά + Αγγλικά",ch3:"Από €30",tag:"Ιστοσελίδες που δείχνουν ακριβές. Τιμές που δεν είναι.",tagS:"Novaflare Web · 2026",
  dTop:"Φτιαγμένο με αληθινό 3D,<br>όχι έτοιμες φωτογραφίες",dH:"Ιστοσελίδες που<br>κάνουν τον κόσμο<br>να <em>σταματήσει.</em>",dL:"Αληθινό 3D, καθαρό σε κάθε κινητό, φτιαγμένο για να πουλάει. Ρολόγια, κινητά, βιβλία, αρώματα, καφές, παγωτό — το δικό σας προϊόν είναι το επόμενο.",dR:"Κάντε την επιχείρησή σας αυτή που θυμούνται.",
  sHome:"Αρχική",sContact:"Επικοινωνία",wH:"Η επόμενη ιστοσελίδα σας<br>ξεκινά εδώ",wP:"Πείτε μου για την επιχείρησή σας. Σας στέλνω δωρεάν δείγμα.",send:"Αποστολή",
  type:["Μια σελίδα για τα ρολόγια μου…","Μια 3D ιστοσελίδα για τα αρώματά μου…","Ένα μενού για την ταβέρνα μου στα ελληνικά και αγγλικά…","Μια σελίδα με τα προϊόντα και τις τιμές μου…","Μια πολυτελή σελίδα για τα δωμάτιά μου…"],
- wkE:"Πρόσφατη δουλειά",wkH:"Αληθινό 3D. <em>Live</em> demo.",k2t:"Καφέ · 3D προϊόν",k2p:"Χρυσές κουκκίδες γίνονται φλιτζάνι. Τρεις καφέδες με τιμές και μενού παραγγελίας.",k3t:"Παγωτατζίδικο · χρώμα ανά γεύση",k3p:"Αλλάζετε γεύση και όλη η σελίδα αλλάζει χρώμα. Με τιμές και καλάθι.",live:"Δείτε το live",
+ wkE:"Τελευταία δουλειά",wkH:"Μια ιστοσελίδα που<br><em>πουλάει</em> παγωτό.",gf1:"Όλη η σελίδα αλλάζει χρώμα σε κάθε γεύση",gf2:"Σύρετε ή πατήστε για να αλλάξετε γεύση",gf3:"Τιμές και κουμπί για καλάθι",gf4:"Ελληνικά + Αγγλικά, φτιαγμένη για κινητά",want:"Θέλω μία τέτοια",cE:"Επικοινωνία",dt1:"Πλήρως online · παντού",dt2:"Ελληνικά + Αγγλικά",dt3:"Απάντηση την ίδια μέρα",dt4:"Πληρωμή: PayPal, αφού εγκρίνετε το δείγμα",fqE:"Ερωτήσεις",k3t:"Παγωτατζίδικο · χρώμα ανά γεύση",k3p:"Αλλάζετε γεύση και όλη η σελίδα αλλάζει χρώμα. Με τιμές και καλάθι.",live:"Δείτε το live",
  prE:"Τιμές",prH:"Απλές τιμές.<br><em>Δωρεάν</em> δείγμα πρώτα.",once:"εφάπαξ",pick:"Επιλογή",best:"Το πιο δημοφιλές",
  plans:[["Start","30","Η επιχείρησή σας online",["Μία σελίδα","Ωράριο και χάρτης","Κουμπί μηνύματος"]],["Μενού","50","Σελίδα + μενού",["Μενού ή υπηρεσίες με τιμές","Φωτογραφίες","Ελληνικά και αγγλικά"]],["Κατάστημα","60","Δείξτε τα προϊόντα σας",["Λίστα προϊόντων με τιμές","Κουμπί παραγγελίας","Ελληνικά και αγγλικά"]],["Business","70","Έως 3 σελίδες",["Όλα του Κατάστημα","Γκαλερί φωτογραφιών","Φόρμα επικοινωνίας","Ρύθμιση Google Maps"],1],["3D Premium","120","Σαν τα demo μας",["Αληθινό 3D προϊόν ή σκηνή","Κινούμενα εφέ","Έως 5 σελίδες","1 μήνας δωρεάν αλλαγές"]]],
- payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα γίνονται online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal",sf1:"Προστασία αγοραστή",sf2:"Κάρτα ή υπόλοιπο PayPal",sf3:"Πληρωμή μετά το δείγμα",pNote:"Πληρώνετε μόνο όταν σας αρέσει η ιστοσελίδα. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",cP:"Στείλτε μήνυμα με το όνομα του μαγαζιού σας. Συνήθως απαντώ την ίδια μέρα.",cFb:"Στείλτε μου · πιο γρήγορη απάντηση",cWa:"Πατήστε για συνομιλία",cPp:"Ασφαλής πληρωμή online",cPay:"Πληρωμή: PayPal, μόνο αφού εγκρίνετε το δείγμα σας.",faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω λογότυπο, φωτογραφίες και κείμενα."],["Πώς πληρώνω;","Online με PayPal, με κάρτα ή υπόλοιπο PayPal. Χωρίς μετρητά και χωρίς συνάντηση."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε μου την αλλαγή στο Facebook ή στο WhatsApp και ενημερώνω την ιστοσελίδα."]],eH:"Ας φτιάξουμε<br><em>τη δική σας.</em>",fb:"Στείλτε μου στο Facebook",foot:"Πλήρως online · Παντού",old:"Κλασική σελίδα ↗"}};
+ payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα γίνονται online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal",sf1:"Προστασία αγοραστή",sf2:"Κάρτα ή υπόλοιπο PayPal",sf3:"Πληρωμή μετά το δείγμα",pNote:"Πληρώνετε μόνο όταν σας αρέσει η ιστοσελίδα. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",cP:"Στείλτε μήνυμα με το όνομα του μαγαζιού σας. Συνήθως απαντώ την ίδια μέρα.",cFb:"Στείλτε μου · πιο γρήγορη απάντηση",cWa:"Πατήστε για συνομιλία",cPp:"Ασφαλής πληρωμή online",cPay:"Πληρωμή: PayPal, μόνο αφού εγκρίνετε το δείγμα σας.",faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω λογότυπο, φωτογραφίες και κείμενα."],["Πώς πληρώνω;","Online με PayPal, με κάρτα ή υπόλοιπο PayPal. Χωρίς μετρητά και χωρίς συνάντηση."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε μου την αλλαγή στο Facebook ή στο WhatsApp και ενημερώνω την ιστοσελίδα."]],eH:"Ας φτιάξουμε<br><em>τη δική σας.</em>",fb:"Στείλτε μου στο Facebook",foot:"Πλήρως online · Παντού"}};
 let lang="en";try{lang=localStorage.getItem("ows-lang")||(navigator.language||"").startsWith("el")&&"el"||"en"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(){const t=T[lang];document.documentElement.lang=lang;
