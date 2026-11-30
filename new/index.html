@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novaflare Web – 3D websites that look expensive</title>
+<meta name="description" content="Novaflare Web makes 3D websites in Greek and English that look expensive and sell. Free sample first, from €30, fully online, pay with PayPal.">
+<meta property="og:title" content="Novaflare Web – 3D websites that look expensive">
+<meta property="og:description" content="Real 3D websites in Greek and English. Free sample first. From €30.">
+<meta property="og:image" content="https://badbunny02000-droid.github.io/novaflare/new/img/coffee_latte.jpg">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Novaflare v2: giant wordmark with HD cards popping out, a card deck flying over a big headline, and a curved 3D wall of our own 3D work. */
+:root{--bg:#050505;--ink:#f4f4f2;--soft:#9b9b98;--line:rgba(255,255,255,.12);--pink:#ff3d81;--glass:rgba(20,20,22,.62)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;margin:0;font-weight:500;letter-spacing:-.02em;line-height:1}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font:500 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,border-color .3s;cursor:pointer;background:none;color:var(--ink)}
+.pill:hover{border-color:#fff}
+.pill{min-width:max-content;flex-shrink:0}.pill>*{min-width:auto}
+.pill.w{background:#fff;color:#000;border-color:#fff}
+.pill.w:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;padding:16px max(4vw,16px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:linear-gradient(#050505e6,#05050500)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px Unbounded,sans-serif;letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+.mid{display:flex;gap:6px;justify-self:center}
+.mid a{min-height:34px;padding:0 14px;font-size:10px}
+.mid a.on{background:#fff;color:#000;border-color:#fff}
+.right{display:flex;gap:8px;justify-self:end;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 11px Inter,sans-serif;background:none;border:0;color:var(--soft);padding:7px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:760px){header{grid-template-columns:1fr auto}.mid{display:none}.right .msg{display:none}.logo span{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:96px max(4vw,16px) 28px;display:flex;flex-direction:column;overflow:hidden}
+.cols{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:20px;font-size:11px;line-height:1.35;color:var(--soft);max-width:1400px;width:100%;margin:0 auto}
+.cols b{display:block;color:var(--ink);font-weight:500}
+.word{position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin:18px auto;width:100%;max-width:1500px}
+.word h1{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(46px,12.2vw,220px);line-height:.86;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:clamp(1.5px,.32vw,5px) #fff;text-align:center;position:relative;z-index:2;pointer-events:none;user-select:none}
+.word h1 .l2{display:inline}
+@media(max-width:760px){.word h1{font-size:23vw}.word h1 .l2{display:block}.cols{grid-template-columns:1fr 1fr}.cols .c3{display:none}.cols .cta{grid-column:1/-1;justify-self:start}}
+.card{position:absolute;border-radius:clamp(12px,1.6vw,26px);overflow:hidden;box-shadow:0 30px 70px -20px #000,0 0 0 1px rgba(255,255,255,.08);background:#111;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.pop img{animation:pop .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+.slot{z-index:1}
+.slot.front{z-index:3}
+.s0{width:clamp(130px,19vw,330px);aspect-ratio:1/1;left:8%;top:-4%}
+.s1{width:clamp(70px,8vw,140px);aspect-ratio:1/1;left:44%;top:6%}
+.s2{width:clamp(80px,10vw,180px);aspect-ratio:4/3;right:20%;top:10%}
+.s3{width:clamp(150px,24vw,420px);aspect-ratio:16/10;left:3%;bottom:-10%}
+.s4{width:clamp(90px,12vw,210px);aspect-ratio:3/4;right:6%;bottom:-6%}
+@media(max-width:760px){.s0{left:4%;top:2%}.s1{left:62%;top:4%}.s2{right:4%;top:40%}.s3{left:-6%;bottom:2%;width:56vw}.s4{right:2%;bottom:-2%;width:30vw}}
+.foot{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;max-width:1400px;width:100%;margin:0 auto;position:relative;z-index:4}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11px;color:#d8d8d4;background:rgba(5,5,5,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip i{font-style:normal;color:var(--pink)}
+.tagline{font:500 clamp(16px,1.6vw,22px)/1.2 Unbounded,sans-serif;max-width:17ch;text-align:right}
+.tagline small{display:block;font:400 11px Inter,sans-serif;color:var(--soft);margin-top:10px;letter-spacing:.06em}
+@media(max-width:760px){.foot{grid-template-columns:1fr}.tagline{text-align:left}}
+/* deck */
+.deck{position:relative;height:280svh}
+.deck .st{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px}
+.deck h2{position:absolute;left:max(4vw,16px);top:50%;transform:translateY(-55%);font-weight:500;font-size:clamp(44px,9.4vw,170px);line-height:.95;z-index:1}
+.deck h2 em{font-family:"Unbounded";font-weight:300;font-style:italic}
+.dcard{position:absolute;left:50%;top:50%;width:clamp(160px,24vw,420px);aspect-ratio:4/5;margin:calc(clamp(160px,24vw,420px)*-.625) 0 0 calc(clamp(160px,24vw,420px)*-.5);border-radius:clamp(14px,1.8vw,28px);overflow:hidden;box-shadow:-30px 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);z-index:2;will-change:transform}
+.dcard img{width:100%;height:100%;object-fit:cover}
+.dfoot{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:28px;display:flex;justify-content:space-between;gap:24px;font-size:12px;color:var(--soft);z-index:3}
+.dfoot p{margin:0;max-width:30ch}
+.dtop{position:absolute;left:max(4vw,16px);top:96px;display:flex;align-items:center;gap:12px;font-size:11px;color:var(--soft);z-index:3}
+.dtop span{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+/* wall */
+.wall{position:relative;height:300svh}
+.wall .st{position:sticky;top:0;height:100svh;overflow:hidden;perspective:var(--P,900px)}
+.cyl{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 70% at 50% 50%,rgba(5,5,5,0),rgba(5,5,5,.5) 72%,rgba(5,5,5,.92) 100%)}
+.panel::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(5,5,5,.82),rgba(5,5,5,0));pointer-events:none}
+.panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90vw);text-align:center;z-index:5}
+.panel h2{font-size:clamp(28px,4vw,52px);line-height:1.05;text-shadow:0 6px 30px #000}
+.panel p{color:#cfcfcb;margin:12px 0 22px;font-size:13px;text-shadow:0 2px 14px #000}
+.ask{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left}
+.ask>span{flex:1;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask>span::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px;color:#fff}
+@keyframes blink{50%{opacity:0}}
+.panel .chips{justify-content:center;margin-top:14px}
+.side{position:absolute;left:max(4vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:5}
+.side a{display:flex;align-items:center;gap:10px;font-size:11px;color:#cfcfcb;text-decoration:none}
+.side a i{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-style:normal;font-size:14px}
+@media(max-width:760px){.side{display:none}}
+/* sections */
+section.s{scroll-margin-top:64px;padding:clamp(90px,11vw,160px) max(4vw,16px)}
+.in{max-width:1400px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin-bottom:18px}
+.big{font-size:clamp(38px,6.4vw,104px);font-weight:500;line-height:.98}
+.big em{font-weight:300;font-style:italic}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.wk{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#0c0c0d;text-decoration:none;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.wk:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.35)}
+.wk .im{aspect-ratio:16/10;overflow:hidden}
+.wk .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.wk:hover .im img{transform:scale(1.06)}
+.wk .tx{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wk small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.wk h3{font-size:22px;font-weight:500}
+.wk p{margin:0;color:var(--soft);font-size:14px;flex:1}
+.wk .go{margin-top:10px;align-self:flex-start}
+@media(max-width:900px){.work{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:50px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,#111113,#0a0a0b);position:relative}
+.plan.top{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 30px 80px -30px rgba(255,61,129,.5)}
+.plan .badge{position:absolute;top:-11px;left:20px;background:var(--pink);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:600}
+.plan h3{font-size:15px;font-weight:500;letter-spacing:.02em}
+.plan .pr{font:500 clamp(40px,3.6vw,56px)/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.plan .pr small{font:400 11px Inter,sans-serif;color:var(--soft);letter-spacing:.06em;margin-left:6px}
+.plan .sub{color:var(--soft);font-size:13px;margin:0}
+.plan ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:8px;font-size:13px;flex:1}
+.plan li{display:flex;gap:8px}.plan li::before{content:"✦";color:var(--pink);font-size:10px;line-height:20px}
+.plan .pill{justify-content:center;margin-top:8px}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.plans{grid-template-columns:1fr}}
+.pay{margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#0b0b0c}
+.pay img{width:96px;height:96px;border-radius:12px;background:#fff;padding:6px}
+.pay div{flex:1;min-width:200px}
+.pay b{font:500 18px Unbounded,sans-serif;display:block;margin-bottom:4px}
+.pay p{margin:0;color:var(--soft);font-size:13px}
+.end{text-align:center}
+.end .big{margin-bottom:30px}
+.end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--soft);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card.pop img{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.2 11.8L31 16l-11.8 3.2L16 31l-3.2-11.8L1 16l11.8-3.2z" fill="#fff"/><circle cx="16" cy="16" r="3.4" fill="#ff3d81"/></svg><span>Novaflare</span></a>
+ <nav class="mid"><a class="pill on" href="#work" data-i="nWork">Work</a><a class="pill" href="#prices" data-i="nPrices">Prices</a></nav>
+ <div class="right"><div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="el" aria-pressed="false">ΕΛ</button></div><a class="pill w msg" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="msg">Message me</span> ↗</a></div>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="cols">
+   <div><b data-i="c1a">3D websites</b><span data-i="c1b">that sell</span></div>
+   <div><b data-i="c2a">Greek + English</b><span data-i="c2b">made for phones</span></div>
+   <div class="c3"><b data-i="c3a">Fully online</b><span data-i="c3b">pay with PayPal</span></div>
+   <a class="pill w cta" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="free">Get a free sample</span> ↗</a>
+  </div>
+  <div class="word" id="word">
+   <h1>NOVA<span class="l2">FLARE</span></h1>
+   <div class="card slot s0"><img alt="" src="img/coffee_latte.jpg"></div>
+   <div class="card slot s1 front"><img alt="" src="img/space_nova_s.jpg"></div>
+   <div class="card slot s2"><img alt="" src="img/bread_olive_s.jpg"></div>
+   <div class="card slot s3 front"><img alt="" src="img/earth_moon.jpg"></div>
+   <div class="card slot s4"><img alt="" src="img/coffee_espresso_s.jpg"></div>
+  </div>
+  <div class="foot">
+   <div class="chips"><span class="chip"><i>✦</i> 3D</span><span class="chip" data-i="ch1">Fast</span><span class="chip" data-i="ch2">Greek + English</span><span class="chip" data-i="ch3">From €30</span></div>
+   <div class="tagline"><span data-i="tag">Websites that look expensive. Prices that don't.</span><small data-i="tagS">Novaflare Web · 2026</small></div>
+  </div>
+ </div>
+
+ <div class="deck" id="deck"><div class="st">
+  <div class="dtop"><span>✦</span><div data-i="dTop">Made with real 3D,<br>not stock photos</div></div>
+  <h2 data-i-html="dH">Websites people<br><em>stop</em> scrolling<br>for.</h2>
+  <div class="dfoot"><p data-i="dL">Real 3D, sharp on every phone, made to sell. Bread, coffee, machines, space — your product can be next.</p><p data-i="dR" style="text-align:right">Make your business the one people remember.</p></div>
+ </div></div>
+
+ <div class="wall" id="wall"><div class="st">
+  <div class="cyl" id="cyl"></div>
+  <div class="shade"></div>
+  <div class="side"><a href="#"><i>⌂</i><span data-i="sHome">Home</span></a><a href="#work"><i>✦</i><span data-i="nWork">Work</span></a><a href="#prices"><i>€</i><span data-i="nPrices">Prices</span></a><a href="#contact"><i>✉</i><span data-i="sContact">Contact</span></a></div>
+  <div class="panel">
+   <h2 data-i-html="wH">Your next website<br>starts here</h2>
+   <p data-i="wP">Tell me about your business. I send you a free sample.</p>
+   <a class="ask" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener" style="text-decoration:none"><span id="typing"></span><b class="pill w" style="min-height:38px"><span data-i="send">Send</span> ↗</b></a>
+   <div class="chips"><span class="chip">3D</span><span class="chip" data-i="ch2">Greek + English</span><span class="chip" data-i="ch1">Fast</span><span class="chip" data-i="ch3">From €30</span></div>
+  </div>
+ </div></div>
+
+ <section class="s" id="work"><div class="in">
+  <p class="eyebrow rv" data-i="wkE">Recent work</p>
+  <h2 class="big rv" data-i-html="wkH">Real 3D. <em>Live</em> demos.</h2>
+  <div class="work">
+   <a class="wk rv" href="../bakery/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/bread_sourdough.jpg" alt="Maison Doré bakery demo with a 3D loaf of bread"></div><div class="tx"><small data-i="k1t">Bakery · 3D product</small><h3>Maison Doré</h3><p data-i="k1p">Real 3D bread you turn with a finger. Four breads, a menu with prices, black and gold.</p><span class="pill go"><span data-i="live">See it live</span> ↗</span></div></a>
+   <a class="wk rv" href="../coffee/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/coffee_latte.jpg" alt="Maison Noir coffee demo with a 3D latte cup"></div><div class="tx"><small data-i="k2t">Coffee shop · 3D product</small><h3>Maison Noir</h3><p data-i="k2p">Gold dots turn into a cup. Three coffees with prices and an order menu.</p><span class="pill go"><span data-i="live">See it live</span> ↗</span></div></a>
+   <a class="wk rv" href="../terraforge/" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="img/earth_planet.jpg" alt="Terraforge machinery demo with a 3D Earth"></div><div class="tx"><small data-i="k3t">Heavy machinery · scroll zoom</small><h3>Terraforge</h3><p data-i="k3p">Scroll from the ground out to space. Machines with buy and rent prices.</p><span class="pill go"><span data-i="live">See it live</span> ↗</span></div></a>
+  </div>
+ </div></section>
+
+ <section class="s" id="prices" style="padding-top:0"><div class="in">
+  <p class="eyebrow rv" data-i="prE">Prices</p>
+  <h2 class="big rv" data-i-html="prH">Simple prices.<br><em>Free</em> sample first.</h2>
+  <div class="plans" id="plans"></div>
+  <div class="pay rv"><img src="../paypal-qr.png" alt="PayPal QR code" loading="lazy"><div><b data-i="payT">Pay safely with PayPal</b><p data-i="payP">One-time price. You pay only if you like your sample. Scan the code or tap the button.</p></div><a class="pill w" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener"><span data-i="payB">Pay with PayPal</span> ↗</a></div>
+ </div></section>
+
+ <section class="s end" id="contact" style="padding-top:0"><div class="in">
+  <h2 class="big rv" data-i-html="eH">Let's build<br><em>yours.</em></h2>
+  <div class="row rv"><a class="pill w" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><span data-i="fb">Message me on Facebook</span> ↗</a><a class="pill" href="mailto:ghumn50@gmail.com">Email ↗</a></div>
+ </div></section>
+</main>
+<footer><span>Novaflare Web · <span data-i="foot">Fully online · Worldwide</span></span><a href="../" data-i="old">Classic site ↗</a></footer>
+
+<script>
+(function(){
+const FB="https://www.facebook.com/share/1E2DaHHVJi/";
+const IMG=["coffee_latte","space_nova","bread_olive","earth_moon","coffee_espresso","space_blackhole","bread_baguette","coffee_cappuccino","space_galaxy","bread_sourdough","earth_planet","space_planet","bread_rye"];
+const T={
+en:{nWork:"Work",nPrices:"Prices",msg:"Message me",c1a:"3D websites",c1b:"that sell",c2a:"Greek + English",c2b:"made for phones",c3a:"Fully online",c3b:"pay with PayPal",free:"Get a free sample",ch1:"Fast",ch2:"Greek + English",ch3:"From €30",tag:"Websites that look expensive. Prices that don't.",tagS:"Novaflare Web · 2026",
+ dTop:"Made with real 3D,<br>not stock photos",dH:"Websites people<br><em>stop</em> scrolling<br>for.",dL:"Real 3D, sharp on every phone, made to sell. Bread, coffee, machines, space — your product can be next.",dR:"Make your business the one people remember.",
+ sHome:"Home",sContact:"Contact",wH:"Your next website<br>starts here",wP:"Tell me about your business. I send you a free sample.",send:"Send",
+ type:["A 3D website for my bakery…","A menu for my taverna in Greek and English…","A shop page with prices for my products…","A luxury site for my hotel rooms…"],
+ wkE:"Recent work",wkH:"Real 3D. <em>Live</em> demos.",k1t:"Bakery · 3D product",k1p:"Real 3D bread you turn with a finger. Four breads, a menu with prices, black and gold.",k2t:"Coffee shop · 3D product",k2p:"Gold dots turn into a cup. Three coffees with prices and an order menu.",k3t:"Heavy machinery · scroll zoom",k3p:"Scroll from the ground out to space. Machines with buy and rent prices.",live:"See it live",
+ prE:"Prices",prH:"Simple prices.<br><em>Free</em> sample first.",once:"one-time",pick:"Choose",best:"Most popular",
+ plans:[["Start","30","Your business online",["One page","Hours and map","Message button"]],["Menu","50","Page + menu",["Menu or services with prices","Photos","Greek and English"]],["Shop","60","Show your products",["Product list with prices","Order button","Greek and English"]],["Business","70","Up to 3 pages",["Everything in Shop","Photo gallery","Contact form","Google Maps setup"],1],["3D Premium","120","Like our demos",["Real 3D product or scene","Animations","Up to 5 pages","1 month free changes"]]],
+ payT:"Pay safely with PayPal",payP:"One-time price. You pay only if you like your sample. Scan the code or tap the button.",payB:"Pay with PayPal",eH:"Let's build<br><em>yours.</em>",fb:"Message me on Facebook",foot:"Fully online · Worldwide",old:"Classic site ↗"},
+el:{nWork:"Δουλειές",nPrices:"Τιμές",msg:"Στείλτε μου",c1a:"3D ιστοσελίδες",c1b:"που πουλάνε",c2a:"Ελληνικά + Αγγλικά",c2b:"φτιαγμένες για κινητά",c3a:"Πλήρως online",c3b:"πληρωμή με PayPal",free:"Δωρεάν δείγμα",ch1:"Γρήγορες",ch2:"Ελληνικά + Αγγλικά",ch3:"Από €30",tag:"Ιστοσελίδες που δείχνουν ακριβές. Τιμές που δεν είναι.",tagS:"Novaflare Web · 2026",
+ dTop:"Φτιαγμένο με αληθινό 3D,<br>όχι έτοιμες φωτογραφίες",dH:"Ιστοσελίδες που<br>κάνουν τον κόσμο<br>να <em>σταματήσει.</em>",dL:"Αληθινό 3D, καθαρό σε κάθε κινητό, φτιαγμένο για να πουλάει. Ψωμί, καφές, μηχανήματα, διάστημα — το δικό σας προϊόν είναι το επόμενο.",dR:"Κάντε την επιχείρησή σας αυτή που θυμούνται.",
+ sHome:"Αρχική",sContact:"Επικοινωνία",wH:"Η επόμενη ιστοσελίδα σας<br>ξεκινά εδώ",wP:"Πείτε μου για την επιχείρησή σας. Σας στέλνω δωρεάν δείγμα.",send:"Αποστολή",
+ type:["Μια 3D ιστοσελίδα για το φούρνο μου…","Ένα μενού για την ταβέρνα μου στα ελληνικά και αγγλικά…","Μια σελίδα με τα προϊόντα και τις τιμές μου…","Μια πολυτελή σελίδα για τα δωμάτιά μου…"],
+ wkE:"Πρόσφατη δουλειά",wkH:"Αληθινό 3D. <em>Live</em> demo.",k1t:"Φούρνος · 3D προϊόν",k1p:"Αληθινό 3D ψωμί που γυρίζει με το δάχτυλο. Τέσσερα ψωμιά, μενού με τιμές, μαύρο και χρυσό.",k2t:"Καφέ · 3D προϊόν",k2p:"Χρυσές κουκκίδες γίνονται φλιτζάνι. Τρεις καφέδες με τιμές και μενού παραγγελίας.",k3t:"Μηχανήματα · zoom με κύλιση",k3p:"Κύλιση από το έδαφος μέχρι το διάστημα. Μηχανήματα με τιμές αγοράς και ενοικίασης.",live:"Δείτε το live",
+ prE:"Τιμές",prH:"Απλές τιμές.<br><em>Δωρεάν</em> δείγμα πρώτα.",once:"εφάπαξ",pick:"Επιλογή",best:"Το πιο δημοφιλές",
+ plans:[["Start","30","Η επιχείρησή σας online",["Μία σελίδα","Ωράριο και χάρτης","Κουμπί μηνύματος"]],["Μενού","50","Σελίδα + μενού",["Μενού ή υπηρεσίες με τιμές","Φωτογραφίες","Ελληνικά και αγγλικά"]],["Κατάστημα","60","Δείξτε τα προϊόντα σας",["Λίστα προϊόντων με τιμές","Κουμπί παραγγελίας","Ελληνικά και αγγλικά"]],["Business","70","Έως 3 σελίδες",["Όλα του Κατάστημα","Γκαλερί φωτογραφιών","Φόρμα επικοινωνίας","Ρύθμιση Google Maps"],1],["3D Premium","120","Σαν τα demo μας",["Αληθινό 3D προϊόν ή σκηνή","Κινούμενα εφέ","Έως 5 σελίδες","1 μήνας δωρεάν αλλαγές"]]],
+ payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Εφάπαξ τιμή. Πληρώνετε μόνο αν σας αρέσει το δείγμα. Σκανάρετε τον κωδικό ή πατήστε το κουμπί.",payB:"Πληρωμή με PayPal",eH:"Ας φτιάξουμε<br><em>τη δική σας.</em>",fb:"Στείλτε μου στο Facebook",foot:"Πλήρως online · Παντού",old:"Κλασική σελίδα ↗"}};
+let lang="en";try{lang=localStorage.getItem("ows-lang")||(navigator.language||"").startsWith("el")&&"el"||"en"}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});
+ document.querySelectorAll("[data-i-html]").forEach(e=>{const k=e.dataset.iHtml;if(t[k]!=null)e.innerHTML=t[k]});
+ document.querySelector(".dtop div").innerHTML=t.dTop;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ document.getElementById("plans").innerHTML=t.plans.map(p=>`<div class="plan${p[4]?" top":""}">${p[4]?`<span class="badge">${esc(t.best)}</span>`:""}<h3>${esc(p[0])}</h3><div class="pr">€${esc(p[1])}<small>${esc(t.once)}</small></div><p class="sub">${esc(p[2])}</p><ul>${p[3].map(f=>`<li>${esc(f)}</li>`).join("")}</ul><a class="pill${p[4]?" w":""}" href="${FB}" target="_blank" rel="noopener">${esc(t.pick)} ↗</a></div>`).join("");
+ tIdx=0;tPos=0}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("ows-lang",lang)}catch(e){}render()}));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* typing text in the wall box */
+const ty=document.getElementById("typing");let tIdx=0,tPos=0,tDel=false;
+setInterval(()=>{const arr=T[lang].type,s=arr[tIdx%arr.length];
+ if(!tDel){tPos++;if(tPos>s.length+18)tDel=true}else{tPos-=2;if(tPos<=0){tDel=false;tIdx++;tPos=0}}
+ ty.textContent=s.slice(0,Math.max(0,Math.min(tPos,s.length)))},70);
+render();
+
+/* hero cards: swap pictures with a pop, float, follow finger/mouse */
+const slots=[...document.querySelectorAll(".slot")];let k=5;
+if(!calm)setInterval(()=>{const sl=slots[(k*3)%slots.length],img=sl.querySelector("img"),n=IMG[k%IMG.length],big=sl.classList.contains("s0")||sl.classList.contains("s3");
+ const ni=new Image();ni.onload=()=>{img.src=ni.src;sl.classList.remove("pop");void sl.offsetWidth;sl.classList.add("pop")};ni.src="img/"+n+(big?"":"_s")+".jpg";k++},1500);
+let mx=0,my=0,tx=0,ty2=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-40)/60))}},{passive:true});
+
+/* deck: cards fly across the headline in a 3D arc as you scroll */
+const deck=document.getElementById("deck"),dst=deck.querySelector(".st"),DN=9,dcs=[];
+for(let i=0;i<DN;i++){const d=document.createElement("div");d.className="dcard";d.innerHTML=`<img alt="" loading="lazy" src="img/${IMG[(i+3)%IMG.length]}_s.jpg">`;dst.appendChild(d);dcs.push(d)}
+
+/* wall: a curved 3D wall of our work, seen from inside */
+const wall=document.getElementById("wall"),wst=wall.querySelector(".st"),cyl=document.getElementById("cyl"),COLS=16,ROWS=5,tiles=[];
+let tw,th,Rr;
+function buildWall(){cyl.innerHTML="";tiles.length=0;
+ tw=Math.max(160,Math.min(320,innerWidth*(innerWidth<760?.46:.22)));th=tw*.625;
+ Rr=(tw*1.08*COLS)/(2*Math.PI);wst.style.setProperty("--P",Rr+"px");
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t=document.createElement("div");t.className="tile";t.style.width=tw+"px";t.style.height=th+"px";
+  const a=(c+(r%2)*.5)*360/COLS,y=(r-2)*th*1.12,tilt=(2-r)*7;
+  t.innerHTML=`<img alt="" loading="lazy" src="img/${IMG[(c*2+r*5)%IMG.length]}_s.jpg">`;
+  t._a=a;t._base=`translate(-50%,-50%) rotateY(${a}deg) translateY(${y}px) translateZ(${-Rr}px) rotateX(${tilt}deg)`;t.style.transform=t._base;cyl.appendChild(t);tiles.push(t)}}
+buildWall();let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(buildWall,200)});
+let drag=null,spin=0,vs=0;
+wst.addEventListener("pointerdown",e=>{drag=e.clientX},{passive:true});
+addEventListener("pointermove",e=>{if(drag!==null){vs=(e.clientX-drag)*.15;spin+=vs;drag=e.clientX}},{passive:true});
+addEventListener("pointerup",()=>{drag=null},{passive:true});
+
+const prog=el=>{const r=el.getBoundingClientRect(),tot=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/tot))};
+const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>-50&&r.top<innerHeight+50};
+let t0=performance.now();
+function frame(now){requestAnimationFrame(frame);const T2=(now-t0)/1000;
+ tx+=(mx-tx)*.06;ty2+=(my-ty2)*.06;
+ // hero float
+ if(scrollY<innerHeight*1.2)slots.forEach((s,i)=>{const f=calm?0:Math.sin(T2*.8+i*1.7)*6,d=(i%2?1:-1)*(10+i*4);s.style.transform=`translate3d(${tx*d}px,${ty2*d+f-scrollY*(.05+i*.04)}px,0) rotate(${(i%2?1:-1)*(2+i)+tx*4}deg)`});
+ // deck
+ if(vis(deck)){const p=prog(deck),W=innerWidth,H=innerHeight;
+  dcs.forEach((d,i)=>{const q=Math.min(1,Math.max(0,p*1.9-i*.1));const e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+   const x=(1-e)*W*.95-e*W*.15+(i-DN/2)*W*.012,y=Math.sin(e*Math.PI)*-H*.06+(i-DN/2)*H*.006,z=-i*30,ry=-38+e*16,rz2=(1-e)*10-4;
+   d.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) rotateZ(${rz2}deg)`;d.style.opacity=q<=0?0:1})}
+ // wall
+ if(vis(wall)){const p=prog(wall);if(drag===null){spin+=vs;vs*=.93}
+  const th2=(calm?0:T2*2.2)+p*140+spin;
+  cyl.style.transform=`translateZ(${Rr}px) rotateX(${(p-.5)*-6}deg) rotateY(${th2}deg)`;
+  tiles.forEach(t=>{let a=((t._a+th2)%360+540)%360-180;t.style.visibility=Math.abs(a)>76?"hidden":"visible"})}}
+requestAnimationFrame(frame);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
