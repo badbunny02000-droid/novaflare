@@ -182,16 +182,15 @@ float scoreMask(vec3 p){
  if(CUT<.5){vec2 q=p.xz;q*=rot(.6);return smoothstep(.07,.0,abs(q.x))*step(-.6,q.y)*step(q.y,.6);}
  if(CUT<1.5){float q=fract((p.x+.15)/.62)-.5;float d=abs(q*.62-(p.z)*.55);return smoothstep(.05,.0,d)*step(abs(p.x),1.6);}
  return 0.;}
-float map(vec3 p){
+float mapc(vec3 p){          // cheap shape (no crust relief): used for normals, shadows and occlusion
  float d=ell(p,S);
  d=smax(d,-(p.y+S.y*.45),.12);
  float top=smoothstep(0.,.25,p.y);
- d+=scoreMask(p)*.06*top;
- d-=(fbm(p*6.)-.5)*.012;            // real crust relief, not only a fake normal
- return d;}
-vec3 nor(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-float ao(vec3 p,vec3 nn){float o=0.,s=1.;for(int i=1;i<=4;i++){float hh=.03+.08*float(i);o+=(hh-map(p+nn*hh))*s;s*=.62;}return clamp(1.-1.7*o,0.,1.);}
-float sshadow(vec3 p,vec3 l){float r=1.,t=.05;for(int i=0;i<14;i++){float hh=map(p+l*t);r=min(r,7.*hh/t);t+=clamp(hh,.03,.35);if(r<.02||t>3.)break;}return clamp(r,0.,1.);}
+ return d+scoreMask(p)*.06*top;}
+float map(vec3 p){return mapc(p)-(.6*n(p*6.)+.4*n(p*12.7)-.5)*.014;}   // real crust relief
+vec3 nor(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(mapc(p+e.xyy)-mapc(p-e.xyy),mapc(p+e.yxy)-mapc(p-e.yxy),mapc(p+e.yyx)-mapc(p-e.yyx)));}
+float ao(vec3 p,vec3 nn){float o=0.,s=1.;for(int i=1;i<=3;i++){float hh=.04+.1*float(i);o+=(hh-mapc(p+nn*hh))*s;s*=.6;}return clamp(1.-1.7*o,0.,1.);}
+float sshadow(vec3 p,vec3 l){float r=1.,t=.05;for(int i=0;i<10;i++){float hh=mapc(p+l*t);r=min(r,7.*hh/t);t+=clamp(hh,.04,.4);if(r<.02||t>3.)break;}return clamp(r,0.,1.);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 shade(vec3 p,vec3 rdo){
   vec3 nn=nor(p);
@@ -223,9 +222,9 @@ void main(){
  ro.yz*=rot(PITCH);rd.yz*=rot(PITCH);
  float pa=1./(min(R.x,R.y)*1.75);
  float t=0.,hit=0.,mind=1e9;vec3 p,pc=vec3(0.);
- for(int i=0;i<90;i++){p=ro+rd*t;p.xz*=rot(YAW);float d=map(p);
+ for(int i=0;i<72;i++){p=ro+rd*t;p.xz*=rot(YAW);float d=map(p);
   float rr=d/t;if(rr<mind){mind=rr;pc=p;}
-  if(d<.0006*t){hit=1.;break;}t+=d*.85;if(t>8.)break;}
+  if(d<.0008*t){hit=1.;break;}t+=d*.9;if(t>8.)break;}
  vec3 col=vec3(0.);float a=0.;
  float gy=-S.y*.45-.02;float tg=(gy-ro.y)/rd.y;
  if(tg>0.){vec3 g=ro+rd*tg;g.xz*=rot(YAW);float sh=exp(-2.6*length(g.xz/(S.xz*1.15)));a=sh*.82;}
@@ -240,12 +239,12 @@ const ap=gl.getAttribLocation(P,"p");gl.enableVertexAttribArray(ap);gl.vertexAtt
 const U={};["R","T","YAW","PITCH","CUT","SEED","S","C"].forEach(k=>U[k]=gl.getUniformLocation(P,k));
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 /* automatic sharpness: starts sharp, lowers itself if the phone is slow, rises again if it is fast */
-const dpr=devicePixelRatio||1;let qmax=Math.min(dpr,2.25),q=Math.min(dpr,innerWidth<700?1.5:2),ema=16,lastUp=0,lastChange=0,fc=0,last=performance.now();
+const dpr=devicePixelRatio||1;let qmax=Math.min(dpr,3),q=Math.min(dpr,2.75),ema=16,lastUp=0,lastChange=0,fc=0,last=performance.now();
 function size(){cv.width=Math.max(2,Math.round(cv.clientWidth*q));cv.height=Math.max(2,Math.round(cv.clientHeight*q));gl.viewport(0,0,cv.width,cv.height)}
 size();addEventListener("resize",size);
 function tune(now,dt){ema=ema*.9+dt*.1;if(++fc%24)return;
- if(ema>27&&q>.6){q=Math.max(.6,q*.86);if(now-lastUp<5000)qmax=q;lastChange=now;size()}
- else if(ema<19&&q<qmax-.05&&now-lastChange>3500){q=Math.min(qmax,q*1.12);lastUp=lastChange=now;size()}}
+ if(ema>34&&q>.85){q=Math.max(.85,q*.9);if(now-lastUp<5000)qmax=q;lastChange=now;size()}
+ else if(ema<24&&q<qmax-.05&&now-lastChange>3500){q=Math.min(qmax,q*1.12);lastUp=lastChange=now;size()}}
 let cur=0,s=[...V[0].s],c=[...V[0].c],yaw=.6,vy=0,drag=null,t0=performance.now(),vis=true;
 new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:"20% 0px"}).observe(stage);
 const nb=document.querySelectorAll(".picker button");
