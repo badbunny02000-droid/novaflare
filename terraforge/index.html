@@ -58,6 +58,15 @@ h2.h{font-size:clamp(44px,8vw,112px);margin-bottom:26px}
 .unit h3{font-size:clamp(34px,4.4vw,52px);margin:10px 0 16px}
 .unit dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px;color:var(--soft)}
 .unit dt{letter-spacing:.06em}.unit dd{margin:0;color:var(--ink);font-weight:500}
+.price{margin:22px 0 6px;padding-top:18px;border-top:1px dashed var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price b{font:700 clamp(36px,5vw,50px)/1 "Barlow Condensed",sans-serif;color:var(--y);letter-spacing:.01em}
+.price small{display:block;color:var(--soft);font:500 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin-bottom:4px}
+.price em{font-style:normal;color:var(--soft);font-size:13px;text-align:right}.price em strong{color:var(--ink);font-weight:500}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts a{flex:1;text-align:center;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:13px 6px;min-height:46px;display:flex;align-items:center;justify-content:center}
+.acts .b{background:var(--y);color:#111}.acts .r{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}.acts a:hover{filter:brightness(1.15)}
+.tag{position:absolute;right:16px;top:16px;background:#111;border:1px solid var(--y);color:var(--y);font:600 11px "Barlow Condensed",sans-serif;letter-spacing:.2em;padding:4px 9px;text-transform:uppercase}
+.note{color:var(--soft);font-size:13px;margin-top:18px}
 .cta{background:var(--y);color:#111;padding:clamp(50px,8vw,100px) 0}
 .cta h2{font-size:clamp(46px,9vw,130px)}
 .cta .btn{background:#111;color:var(--y);margin-top:26px}
@@ -93,11 +102,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
  <section id="fleet" style="padding-top:0"><div class="wrap">
   <p class="eyebrow rv">The fleet</p><h2 class="h rv">Pick your <span style="color:var(--y)">machine</span></h2>
+  <p class="note rv">Prices exclude VAT and delivery. Used machines from €38,000. Financing available. (Demo prices.)</p>
   <div class="fleet">
-   <div class="unit rv"><small>01</small><h3>Excavator X320</h3><dl><dt>Weight</dt><dd>22 t</dd><dt>Power</dt><dd>168 kW</dd><dt>Dig depth</dt><dd>6.7 m</dd></dl></div>
-   <div class="unit rv"><small>02</small><h3>Loader L90</h3><dl><dt>Weight</dt><dd>18 t</dd><dt>Power</dt><dd>140 kW</dd><dt>Bucket</dt><dd>3.4 m³</dd></dl></div>
-   <div class="unit rv"><small>03</small><h3>Dozer D8R</h3><dl><dt>Weight</dt><dd>39 t</dd><dt>Power</dt><dd>231 kW</dd><dt>Blade</dt><dd>4.3 m</dd></dl></div>
-   <div class="unit rv"><small>04</small><h3>Haul truck H240</h3><dl><dt>Payload</dt><dd>240 t</dd><dt>Power</dt><dd>2,610 kW</dd><dt>Speed</dt><dd>64 km/h</dd></dl></div>
+   <div class="unit rv"><span class="tag">Best seller</span><small>01</small><h3>Excavator X320</h3><dl><dt>Weight</dt><dd>22 t</dd><dt>Power</dt><dd>168 kW</dd><dt>Dig depth</dt><dd>6.7 m</dd></dl>
+    <div class="price"><div><small>Buy new</small><b>€185,000</b></div><em>or rent<br><strong>€650</strong> / day</em></div>
+    <div class="acts"><a class="b" href="#quote">Buy now</a><a class="r" href="#quote">Rent</a></div></div>
+   <div class="unit rv"><span class="tag">In stock</span><small>02</small><h3>Loader L90</h3><dl><dt>Weight</dt><dd>18 t</dd><dt>Power</dt><dd>140 kW</dd><dt>Bucket</dt><dd>3.4 m³</dd></dl>
+    <div class="price"><div><small>Buy new</small><b>€142,000</b></div><em>or rent<br><strong>€480</strong> / day</em></div>
+    <div class="acts"><a class="b" href="#quote">Buy now</a><a class="r" href="#quote">Rent</a></div></div>
+   <div class="unit rv"><span class="tag">In stock</span><small>03</small><h3>Dozer D8R</h3><dl><dt>Weight</dt><dd>39 t</dd><dt>Power</dt><dd>231 kW</dd><dt>Blade</dt><dd>4.3 m</dd></dl>
+    <div class="price"><div><small>Buy new</small><b>€298,000</b></div><em>or rent<br><strong>€890</strong> / day</em></div>
+    <div class="acts"><a class="b" href="#quote">Buy now</a><a class="r" href="#quote">Rent</a></div></div>
+   <div class="unit rv"><span class="tag">Order only</span><small>04</small><h3>Haul truck H240</h3><dl><dt>Payload</dt><dd>240 t</dd><dt>Power</dt><dd>2,610 kW</dd><dt>Speed</dt><dd>64 km/h</dd></dl>
+    <div class="price"><div><small>Buy new</small><b>€2,400,000</b></div><em>or rent<br><strong>€6,500</strong> / day</em></div>
+    <div class="acts"><a class="b" href="#quote">Buy now</a><a class="r" href="#quote">Rent</a></div></div>
   </div>
  </div></section>
 
