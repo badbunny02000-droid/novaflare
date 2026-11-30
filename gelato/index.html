@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solea Gelato – product website demo by Novaflare Web</title>
+<meta name="description" content="A bright product website demo for a gelato shop, made by Novaflare Web. Switch flavours, see prices, add to cart.">
+<meta name="theme-color" content="#ec4f8f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cone_dragon.webp">
+<style>
+/* Demo: gelato shop. Each flavour has its own colour; the background, the giant word, the cone and the fruit all change together. */
+:root{--bg:#ec4f8f;--deep:#b8285f;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background-color .9s cubic-bezier(.6,0,.2,1);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 13px Inter,sans-serif;letter-spacing:.02em;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;cursor:pointer;white-space:nowrap;transition:transform .2s,background .3s,color .3s}
+.pill:hover{transform:translateY(-2px)}.pill:active{transform:scale(.97)}
+.pill.w{background:#fff;color:var(--deep);border-color:#fff}
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px max(4vw,16px)}
+.logo{font:italic 400 30px "DM Serif Display",serif;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:13px}
+nav a:first-child{background:#fff;color:var(--deep)}
+.cart{justify-self:end;position:relative;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;border:0;cursor:pointer}
+.cart svg{width:20px;height:20px}
+.cart b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#111;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cart b.on{transform:scale(1)}
+@media(max-width:760px){nav{display:none}header{grid-template-columns:1fr auto}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y}
+.word{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font:400 clamp(120px,25vw,440px)/.8 "DM Serif Display",serif;letter-spacing:-.02em;color:var(--deep);opacity:.55;white-space:nowrap;display:flex;pointer-events:none;user-select:none;transition:color .9s}
+.word span{display:inline-block;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .5s}
+.word.out span{transform:translateY(-40%);opacity:0}
+.word.pre span{transform:translateY(40%);opacity:0;transition:none}
+.stage{position:absolute;inset:0;pointer-events:none}
+.cone{position:absolute;left:50%;top:52%;height:min(74svh,700px);width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 40px 50px rgba(0,0,0,.28));transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .8s;will-change:transform}
+.cone.left{transform:translate(-50%,-50%) translateX(-60vw) rotate(-28deg);opacity:0}
+.cone.right{transform:translate(-50%,-50%) translateX(60vw) rotate(28deg);opacity:0;transition:none}
+.bob{position:absolute;inset:0;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.fr{position:absolute;width:var(--w);transform:translate(-50%,-50%);will-change:transform;transition:opacity .4s}
+.fr img{width:100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22));transform:rotate(var(--r)) scale(var(--sc,1));transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.fr.far img{filter:blur(3px) drop-shadow(0 10px 12px rgba(0,0,0,.15))}
+.fr.hide img{transform:rotate(calc(var(--r) + 90deg)) scale(0)}
+.info{position:absolute;left:max(4vw,16px);bottom:clamp(24px,6vh,60px);max-width:340px;z-index:5}
+.info small{font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.info h1{font:400 clamp(38px,4.6vw,64px)/1 "DM Serif Display",serif;margin:8px 0 10px}
+.info p{margin:0 0 18px;opacity:.92;font-size:15px}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.price{font:400 34px/1 "DM Serif Display",serif}
+.price small{font:500 12px Inter,sans-serif;letter-spacing:.04em;opacity:.8;margin-left:4px}
+.arr{position:absolute;top:52%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,transform .2s}
+.arr:hover{background:#fff;color:var(--deep)}.arr:active{transform:translateY(-50%) scale(.94)}
+.arr svg{width:22px;height:22px}
+.prev{left:max(4vw,16px)}.next{right:max(4vw,16px)}
+.dots{position:absolute;right:max(4vw,16px);bottom:clamp(24px,6vh,60px);display:flex;align-items:center;gap:14px;z-index:5;font-weight:600;font-size:13px;letter-spacing:.1em}
+.dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5);transition:width .4s,background .4s;cursor:pointer}
+.dots i.on{width:28px;background:#fff}
+@media(max-width:760px){
+ .word{top:40%;font-size:31vw}
+ .cone{top:41%;height:52svh}
+ .info{right:16px;max-width:none;bottom:22px}
+ .info h1{font-size:40px}.info p{font-size:14px;margin-bottom:14px}
+ .arr{top:41%;width:46px;height:46px}
+ .dots{top:84px;bottom:auto;right:16px}
+}
+/* menu */
+section{padding:clamp(80px,10vw,140px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.eb{font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
+h2{font:400 clamp(44px,7vw,96px)/.95 "DM Serif Display",serif;margin:0 0 40px}
+h2 em{font-style:italic}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mc{border-radius:28px;padding:22px 22px 24px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mc:hover{transform:translateY(-6px)}
+.mc .im{width:100%;height:240px;display:grid;place-items:center;margin-bottom:8px}
+.mc .im img{height:240px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 20px rgba(0,0,0,.25));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.mc:hover .im img{transform:rotate(-6deg) scale(1.05)}
+.mc h3{font:400 28px/1 "DM Serif Display",serif;margin:0}
+.mc p{margin:0;opacity:.9;font-size:14px}
+.mc .row{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px}
+.mc .row b{font:400 26px "DM Serif Display",serif}
+.mc .pill{min-height:40px;padding:0 16px;background:#fff;color:var(--c);border-color:#fff}
+@media(max-width:1000px){.menu{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.menu{grid-template-columns:1fr}.mc .im{height:220px}.mc .im img{height:220px}}
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.hours div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+footer{padding:28px max(4vw,16px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.9;border-top:1px solid rgba(255,255,255,.3)}
+.demo{position:fixed;left:12px;bottom:10px;z-index:40;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#111;background:#fff;padding:6px 12px;border-radius:999px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,220%);opacity:0;background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:14px;z-index:50;transition:transform .45s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){.demo{position:absolute;bottom:auto;top:78px;left:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#">Solea</a>
+ <nav><a href="#">Flavours</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+ <button class="cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
+</header>
+<div class="demo">Demo by Novaflare Web</div>
+<main>
+ <div class="hero" id="hero">
+  <div class="word" id="word" aria-hidden="true"></div>
+  <div class="stage" id="stage"><div class="bob"><img class="cone" id="coneA" alt=""><img class="cone right" id="coneB" alt=""></div></div>
+  <button class="arr prev" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arr next" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="info"><small id="num">Flavour 01 / 04</small><h1 id="name">Dragon Fruit</h1><p id="desc"></p>
+   <div class="buy"><span class="price" id="price">€4.50<small>/ scoop</small></span><button class="pill w" id="add">Add to cart</button></div></div>
+  <div class="dots" id="dots"></div>
+ </div>
+
+ <section id="menu"><div class="in">
+  <p class="eb rv">Made fresh every morning</p>
+  <h2 class="rv">Real fruit.<br><em>Nothing fake.</em></h2>
+  <div class="menu" id="menuGrid"></div>
+ </div></section>
+
+ <section id="visit" style="padding-top:0"><div class="in visit">
+  <div><p class="eb rv">Visit</p><h2 class="rv" style="margin-bottom:10px">Come by<br><em>for a scoop.</em></h2><p class="rv" style="opacity:.9;max-width:36ch">Old Town, by the harbour. Cones, cups and take-home tubs of every flavour.</p>
+   <div class="cta rv"><a class="pill w" href="#" onclick="return false">Order for pick-up</a><a class="pill" href="#" onclick="return false">Message us</a></div></div>
+  <div class="hours rv"><div><span>Monday – Friday</span><span>11:00 – 23:00</span></div><div><span>Saturday</span><span>10:00 – 00:00</span></div><div><span>Sunday</span><span>10:00 – 23:00</span></div></div>
+ </div></section>
+</main>
+<footer><span>Solea is a made-up shop for this demo.</span><a href="../">Made by Novaflare Web ↗</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const F=[
+ {name:"Dragon Fruit",word:"DRAGON",bg:"#ec4f8f",deep:"#b3245b",price:"4.50",desc:"Exotic pink sorbet with real dragon fruit and a squeeze of lime.",img:"cone_dragon",fr:["dragon_a","dragon_b","leaf_a","dragon_b","leaf_b","dragon_a"]},
+ {name:"Lime & Basil",word:"LIME",bg:"#86c13a",deep:"#4f7f17",price:"4.20",desc:"Sharp, fresh and green. Squeezed limes with a touch of basil.",img:"cone_lime",fr:["lime_a","lime_b","leaf_b","lime_a","leaf_a","lime_b"]},
+ {name:"Blueberry",word:"BERRY",bg:"#4a86ec",deep:"#2453b5",price:"4.80",desc:"Creamy gelato rippled with wild blueberries picked at their sweetest.",img:"cone_berry",fr:["berry_a","berry_b","leaf_a","berry_b","berry_a","leaf_b"]},
+ {name:"Papaya",word:"PAPAYA",bg:"#f57a26",deep:"#bb4f08",price:"4.60",desc:"Sunny, smooth and tropical. Ripe papaya with a hint of vanilla.",img:"cone_papaya",fr:["papaya_a","papaya_b","leaf_b","papaya_a","leaf_a","papaya_b"]}];
+const SLOTS=[{x:14,y:24,w:1,r:-18},{x:84,y:22,w:.75,r:24,far:1},{x:20,y:66,w:.7,r:38,far:1},{x:79,y:64,w:1.05,r:-28},{x:66,y:34,w:.45,r:14},{x:33,y:40,w:.5,r:-44}];
+const MS=[{x:10,y:22},{x:88,y:18},{x:12,y:58},{x:88,y:56},{x:72,y:30},{x:26,y:30}];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id),root=document.documentElement;
+F.forEach(f=>{[f.img,...new Set(f.fr)].forEach(n=>{const i=new Image();i.src="img/"+n+".webp"})});
+// fruit
+const stage=$("stage"),frs=SLOTS.map((s,i)=>{const d=document.createElement("div");d.className="fr"+(s.far?" far":"");d.style.setProperty("--r",s.r+"deg");d.innerHTML='<img alt="">';stage.appendChild(d);return d});
+function place(){const m=innerWidth<760,base=m?Math.min(110,innerWidth*.26):Math.min(180,innerWidth*.11);
+ frs.forEach((d,i)=>{const s=m?MS[i]:SLOTS[i];d.style.left=s.x+"%";d.style.top=s.y+"%";d.style.setProperty("--w",base*SLOTS[i].w+"px")})}
+place();addEventListener("resize",place);
+// dots + menu
+const dots=$("dots");dots.innerHTML='<span id="cnt">01 / 04</span>'+F.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+dots.querySelectorAll("i").forEach(d=>d.addEventListener("click",()=>{go(+d.dataset.i);hold()}));
+$("menuGrid").innerHTML=F.map((f,i)=>`<div class="mc rv" style="--c:${f.bg}"><div class="im"><img loading="lazy" src="img/${f.img}.webp" alt="${f.name} gelato in a waffle cone"></div><h3>${f.name}</h3><p>${f.desc}</p><div class="row"><b>€${f.price}</b><button class="pill" data-add="${i}">Add to cart</button></div></div>`).join("");
+let cur=-1,front=$("coneA"),back=$("coneB"),busy=false;
+function setWord(t){const w=$("word");w.innerHTML=[...t].map((c,i)=>`<span style="transition-delay:${i*40}ms">${c}</span>`).join("")}
+function go(n,dir){n=(n+F.length)%F.length;if(n===cur||busy)return;const f=F[n],first=cur<0;dir=dir||(n>cur?1:-1);
+ root.style.setProperty("--bg",f.bg);root.style.setProperty("--deep",f.deep);document.querySelector('meta[name=theme-color]').content=f.bg;
+ $("num").textContent=`Flavour 0${n+1} / 0${F.length}`;$("cnt").textContent=`0${n+1} / 0${F.length}`;$("name").textContent=f.name;$("desc").textContent=f.desc;
+ $("price").innerHTML=`€${f.price}<small>/ scoop</small>`;
+ dots.querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===n));
+ const w=$("word");
+ if(first){setWord(f.word);front.src="img/"+f.img+".webp";front.classList.remove("right","left");frs.forEach((d,i)=>{d.querySelector("img").src="img/"+f.fr[i]+".webp"});cur=n;return}
+ busy=true;w.classList.add("out");
+ back.src="img/"+f.img+".webp";back.className="cone "+(dir>0?"right":"left");back.style.transition="none";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{back.style.transition="";back.classList.remove("right","left");front.classList.add(dir>0?"left":"right")}));
+ frs.forEach((d,i)=>{setTimeout(()=>{d.classList.add("hide");setTimeout(()=>{d.querySelector("img").src="img/"+f.fr[i]+".webp";d.classList.remove("hide")},380)},i*60)});
+ setTimeout(()=>{setWord(f.word);w.classList.remove("out");w.classList.add("pre");requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("pre")))},420);
+ setTimeout(()=>{const t=front;front=back;back=t;busy=false},1000);cur=n}
+go(0);
+$("next").onclick=()=>{go(cur+1,1);hold()};$("prev").onclick=()=>{go(cur-1,-1);hold()};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(cur+1,1);hold()}if(e.key==="ArrowLeft"){go(cur-1,-1);hold()}});
+let sx=null;const hero=$("hero");
+hero.addEventListener("pointerdown",e=>{if(!e.target.closest("button"))sx=e.clientX});
+hero.addEventListener("pointerup",e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>50){go(cur+(dx<0?1:-1),dx<0?1:-1);hold()}sx=null}});
+let auto=0,held=0;function hold(){held=performance.now()}
+setInterval(()=>{if(calm||document.hidden||scrollY>innerHeight*.5)return;if(performance.now()-held>9000)go(cur+1,1)},5500);
+// cart
+let count=0;const toast=$("toast");let tt;
+function add(i){count++;const c=$("count");c.textContent=count;c.classList.add("on");toast.textContent=`Added ${F[i].name} · €${F[i].price}`;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800)}
+$("add").onclick=()=>add(cur);document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(+b.dataset.add));
+// parallax + float
+let mx=0,my=0,tx=0,ty=0,t0=performance.now();
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/50));my=Math.max(-.5,Math.min(.5,(e.beta-45)/50))}},{passive:true});
+(function loop(now){requestAnimationFrame(loop);if(scrollY>innerHeight)return;tx+=(mx-tx)*.06;ty+=(my-ty)*.06;const T=(now-t0)/1000;
+ frs.forEach((d,i)=>{const k=(SLOTS[i].far?.5:1.3)*(i%2?1:-1),f=calm?0:Math.sin(T*.9+i*1.3)*10;d.style.transform=`translate(-50%,-50%) translate3d(${tx*40*k}px,${ty*30*k+f}px,0) rotate(${calm?0:Math.sin(T*.5+i)*6}deg)`});
+ stage.firstElementChild.style.translate=`${tx*-14}px ${ty*-10}px`})(t0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
