@@ -240,9 +240,50 @@ details p{color:var(--soft);margin:0;padding-bottom:18px}
 footer{border-top:1px solid var(--line);padding:26px max(4vw,16px);color:var(--soft);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card.pop img{animation:none}}
+
+/* ===== light theme + floating objects ===== */
+:root{--bg:#f6f4f0;--ink:#121212;--soft:#6b6a66;--line:rgba(0,0,0,.1);--glass:rgba(255,255,255,.75)}
+body::after{opacity:.035;mix-blend-mode:multiply}
+.pill:hover{border-color:#121212}
+.pill.w{background:#121212;color:#fff;border-color:#121212}
+.pill.w:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+header{background:linear-gradient(rgba(246,244,240,.95),rgba(246,244,240,0))}
+.logo svg path{fill:#121212}
+.mid a.on{background:#121212;color:#fff;border-color:#121212}
+.lang button[aria-pressed=true]{background:#121212;color:#fff}
+.word .wm{-webkit-text-stroke-color:#121212}
+.card{box-shadow:0 30px 60px -25px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.06)}
+.chip{color:#3a3a38;background:rgba(255,255,255,.75)}
+.lead h1 em{color:#121212}.lead p{color:#555}
+.cmp{box-shadow:0 40px 80px -40px rgba(0,0,0,.35)}
+.step{background:#fff;box-shadow:0 20px 50px -34px rgba(0,0,0,.25)}
+.ckbox{background:linear-gradient(135deg,#ffe4ef,#fff 62%);box-shadow:0 30px 80px -42px rgba(255,61,129,.5)}
+.ckbox p{color:#555}
+.ckrow input{background:#fff;color:#121212}
+.dcard{box-shadow:-24px 34px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06)}
+.tile{box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.shade{background:radial-gradient(75% 70% at 50% 50%,rgba(246,244,240,0),rgba(246,244,240,.55) 72%,rgba(246,244,240,.96) 100%)}
+.panel::before{background:radial-gradient(closest-side,rgba(246,244,240,.92),rgba(246,244,240,0))}
+.panel h2{text-shadow:none}.panel p{color:#444;text-shadow:none}
+.ask>span::after{color:#121212}
+.side a{color:#444}.side a i{background:#121212;color:#fff}
+.wk{background:#fff}.wk:hover{border-color:rgba(0,0,0,.25)}
+.plan{background:#fff;box-shadow:0 20px 50px -36px rgba(0,0,0,.3)}
+.plan.main{background:#121212;color:#fff;border-color:#121212;box-shadow:0 30px 80px -30px rgba(255,61,129,.55)}
+.plan.main .pr small{color:#aaa}.plan.main .sub,.plan.main li{color:#d0d0cc}.plan.main li{border-color:rgba(255,255,255,.14)}
+.plan.main .badge{background:var(--pink);color:#fff}
+.plan.main .pill{background:#fff;color:#121212;border-color:#fff}
+.cbox{background:#fff;box-shadow:0 20px 50px -36px rgba(0,0,0,.3)}.cbox:hover{background:#fff}
+.det>span{color:#333;background:#fff}.det a,.paynote a{color:#121212}
+.floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;left:0;top:0;will-change:transform}
+.fl img{width:100%;display:block;filter:drop-shadow(0 16px 18px rgba(0,0,0,.2))}
+.fl.far img{filter:blur(2.2px) drop-shadow(0 10px 12px rgba(0,0,0,.12));opacity:.85}
+main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
 <header>
  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.2 11.8L31 16l-11.8 3.2L16 31l-3.2-11.8L1 16l11.8-3.2z" fill="#fff"/><circle cx="16" cy="16" r="3.4" fill="#ff3d81"/></svg><span>Novaflare</span></a>
  <nav class="mid"><a class="pill on" href="#work" data-i="nWork">Work</a><a class="pill" href="#prices" data-i="nPrices">Prices</a><a class="pill" href="#contact" data-i="sContact">Contact</a><a class="pill" href="#check" data-i="nCheck">Free check</a></nav>
@@ -475,6 +516,22 @@ if(qc&&!calm){const mv=(x,y)=>{const r=qc.getBoundingClientRect(),px=(x-r.left)/
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 })();
+
+/* floating objects: they drift past as you scroll and follow the finger a little */
+(function(){const box=document.getElementById("floaters");if(!box)return;
+ const L=[["bean1",6,44,.6],["leaf_a",93,64,.8],["cup",90,120,1],["bean2",13,36,.35,1],["scissors",4,130,.9],["lime",95,68,.5],["bread",8,108,.7],["watch",92,118,1.1],["bean3",87,34,.32,1],["dryer",5,118,.8],["berry",14,42,.5],["cone",94,86,.9],["leaf_b",3,56,.42,1],["swatch",90,108,.75],["baguette",9,128,.6],["bean4",96,38,.4],["cup2",6,100,.85],["dragon",91,64,.55],["watch2",4,108,.7]];
+ const els=L.map((o,i)=>{const d=document.createElement("div");d.className="fl"+(o[4]?" far":"");d.innerHTML=`<img alt="" decoding="async" src="new/float/${o[0]}.webp">`;box.appendChild(d);return d});
+ let W,H,mob;function sz(){W=innerWidth;H=innerHeight;mob=W<760;els.forEach((d,i)=>{const o=L[i],k=mob?.55:.8;d.style.width=o[2]*k+"px";d.style.display=mob&&i%2?"none":""})}
+ sz();addEventListener("resize",sz);
+ let mx=0,my=0,tx=0,ty=0;addEventListener("pointermove",e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches,t0=performance.now();
+ (function f(now){requestAnimationFrame(f);if(document.hidden)return;const T=still?0:(now-t0)/1000,sc=scrollY;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+  const span=H*1.6,pad=H*.3;
+  els.forEach((d,i)=>{if(d.style.display==="none")return;const o=L[i],dep=o[3];
+   const inset=(i%3)*.009;let x=o[1]<50?W*(mob?.0:.012+inset):W*(mob?1:.988-inset);
+   let y=((i/L.length)*span-sc*dep*.6-T*6*dep)%span;if(y<0)y+=span;y-=pad;
+   const w=d.offsetWidth||o[2];
+   d.style.transform=`translate3d(${x-w/2+tx*40*dep}px,${y+ty*30*dep+Math.sin(T*.6+i)*8}px,0) rotate(${Math.sin(T*.25+i*1.7)*14+i*23}deg)`})})(t0)})();
 </script>
 </body>
 </html>
