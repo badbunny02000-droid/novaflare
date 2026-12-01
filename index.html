@@ -297,7 +297,7 @@ main,footer{position:relative;z-index:1}
 .aur i:nth-child(3){background:#ffb86b;left:15vmax;bottom:-30vmax;animation-duration:27s;animation-delay:-11s;opacity:.3}
 @keyframes aur{to{transform:translate3d(9vmax,6vmax,0) scale(1.15)}}
 .hero>*:not(.aur){position:relative;z-index:1}
-.fxw{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-50deg);filter:blur(6px);animation:fxw .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*70ms)}
+.fxw{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-50deg);filter:blur(6px);animation:fxw .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*100ms)}
 @keyframes fxw{to{opacity:1;transform:none;filter:none}}
 .plan{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
 .plan.tl{transition:transform .05s linear}
@@ -313,7 +313,7 @@ main,footer{position:relative;z-index:1}
 
 /* fx3 */
 .lead h1 em{background:linear-gradient(90deg,#ff3d81,#7c5cff,#ff9f43,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;animation:gtx 6s linear infinite}
-.lead h1 em .fxw{background:linear-gradient(90deg,#ff3d81,#7c5cff,#ff9f43,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxw .8s cubic-bezier(.2,.8,.2,1) forwards,gtx 6s linear infinite;animation-delay:calc(var(--n)*70ms),0s}
+.lead h1 em .fxw{background:linear-gradient(90deg,#ff3d81,#7c5cff,#ff9f43,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxw .6s cubic-bezier(.2,.8,.2,1) forwards,gtx 6s linear infinite;animation-delay:calc(var(--n)*100ms),0s}
 @keyframes gtx{to{background-position:300% 0}}
 .lead p{background:linear-gradient(110deg,#555 35%,#000 50%,#555 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shy 4.5s linear infinite}
 @keyframes shy{0%{background-position:150% 0}100%{background-position:-50% 0}}
