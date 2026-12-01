@@ -288,6 +288,20 @@ main,footer{position:relative;z-index:1}
 .payq p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#555}
 .payq a.pqb{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#0070e0;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 @media(max-width:520px){.payq{flex-direction:column;text-align:center;gap:14px}.payq img{width:170px}}
+
+/* fx */
+.aur{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aur i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.38;will-change:transform;animation:aur 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:#ff3d81;left:-18vmax;top:-14vmax}
+.aur i:nth-child(2){background:#7c5cff;right:-20vmax;top:10vmax;animation-duration:23s;animation-delay:-6s}
+.aur i:nth-child(3){background:#ffb86b;left:15vmax;bottom:-30vmax;animation-duration:27s;animation-delay:-11s;opacity:.3}
+@keyframes aur{to{transform:translate3d(9vmax,6vmax,0) scale(1.15)}}
+.hero>*:not(.aur){position:relative;z-index:1}
+.fxw{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-50deg);filter:blur(6px);animation:fxw .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*70ms)}
+@keyframes fxw{to{opacity:1;transform:none;filter:none}}
+.plan{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.plan.tl{transition:transform .05s linear}
+@media(prefers-reduced-motion:reduce){.aur i,.fxw{animation:none;opacity:.3}.fxw{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
@@ -300,6 +314,7 @@ main,footer{position:relative;z-index:1}
 
 <main>
  <div class="hero">
+ <div class="aur"><i></i><i></i><i></i></div>
   <div class="cols">
    <div><b data-i="c1a">3D websites</b><span data-i="c1b">that sell</span></div>
    <div><b data-i="c2a">Greek + English</b><span data-i="c2b">made for phones</span></div>
@@ -441,7 +456,7 @@ el:{nWork:"Δουλειές",nPrices:"Τιμές",nCheck:"Δωρεάν έλεγ�
  payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα γίνονται online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal",sf1:"Προστασία αγοραστή",sf2:"Κάρτα ή υπόλοιπο PayPal",sf3:"Πληρωμή μετά το δείγμα",pNote:"Πληρώνετε μόνο όταν σας αρέσει η ιστοσελίδα. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",cP:"Στείλτε μήνυμα με το όνομα του μαγαζιού σας. Συνήθως απαντώ την ίδια μέρα.",cFb:"Στείλτε μου · πιο γρήγορη απάντηση",cWa:"Πατήστε για συνομιλία",cPp:"Ασφαλής πληρωμή online",cPay:"Πληρωμή: PayPal, μόνο αφού εγκρίνετε το δείγμα σας.",faq:[["Πληρώνω για το δείγμα;","Όχι. Το δείγμα είναι δωρεάν. Πληρώνετε μόνο αν θέλετε την ιστοσελίδα."],["Πόσο χρόνο παίρνει;","Συνήθως λίγες μέρες αφού λάβω λογότυπο, φωτογραφίες και κείμενα."],["Πώς πληρώνω;","Online με PayPal, με κάρτα ή υπόλοιπο PayPal. Χωρίς μετρητά και χωρίς συνάντηση."],["Μπορώ να αλλάξω πράγματα αργότερα;","Ναι. Στείλτε μου την αλλαγή στο Facebook ή στο WhatsApp και ενημερώνω την ιστοσελίδα."]],eH:"Ας φτιάξουμε<br><em>τη δική σας.</em>",fb:"Στείλτε μου στο Facebook",foot:"Πλήρως online · Παντού"}};
 let lang="en";try{lang=localStorage.getItem("ows-lang")||(navigator.language||"").startsWith("el")&&"el"||"en"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function render(){const t=T[lang];document.documentElement.lang=lang;
+function render(){setTimeout(()=>window.fxHead&&fxHead(),0);const t=T[lang];document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});
  document.querySelectorAll("[data-i-html]").forEach(e=>{const k=e.dataset.iHtml;if(t[k]!=null)e.innerHTML=t[k]});
  document.querySelector(".dtop div").innerHTML=t.dTop;
@@ -541,6 +556,20 @@ document.querySelectorAll(".rv").forEach(e=>io.observe(e));
    let y=((i/L.length)*span-sc*dep*.6-T*6*dep)%span;if(y<0)y+=span;y-=pad;
    const w=d.offsetWidth||o[2];
    d.style.transform=`translate3d(${x-w/2+tx*40*dep}px,${y+ty*30*dep+Math.sin(T*.6+i)*8}px,0) rotate(${Math.sin(T*.25+i*1.7)*14+i*23}deg)`})})(t0)})();
+
+/* fx js */
+(function(){
+function fxHead(){const h=document.querySelector(".lead h1");if(!h)return;let n=0;
+ (function w(node){[...node.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p))}else{const sp=document.createElement("span");sp.className="fxw";sp.style.setProperty("--n",n++);sp.textContent=p;f.appendChild(sp)}});c.replaceWith(f)}
+  else if(c.nodeType===1)w(c)})})(h)}
+window.fxHead=fxHead;fxHead();
+const pl=document.getElementById("plans");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+pl.addEventListener("pointermove",e=>{const c=e.target.closest(".plan");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`});
+const off=e=>{const c=e.target.closest&&e.target.closest(".plan");if(c){c.classList.remove("tl");c.style.transform=""}};
+pl.addEventListener("pointerout",off);pl.addEventListener("pointerup",off);pl.addEventListener("pointercancel",off)}
+})();
 </script>
 </body>
 </html>
