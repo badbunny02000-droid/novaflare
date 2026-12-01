@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Novaflare Web · Websites that look expensive</title>
+<meta name="description" content="Novaflare Web rebuilds old business websites so they look expensive. Free sample first. Greek + English, from €30, pay with PayPal.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0710;--ink:#f4f1f6;--soft:#a79fb3;--line:rgba(255,255,255,.14);--pink:#ff3d81;--vio:#8a4dff;--card:rgba(255,255,255,.05);--navc:#a79fb3;--pbg:#ff3d81;--pfg:#fff;--vh:100svh;--sx:0px;--ty:0px}
+html[data-theme=light]{--bg:#f6f3ee;--ink:#15111a;--soft:#6e6776;--line:rgba(0,0,0,.14);--card:rgba(0,0,0,.04);--navc:#6e6776}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.sf{font-family:Newsreader,Georgia,serif}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 18px 10px}
+.logo{font-size:22px;color:var(--pink);margin-right:auto}
+.sm{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:36px;padding:0 13px;font:600 12px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:99px;background:var(--pbg);color:var(--pfg);font-size:16px;border:0;cursor:pointer;transition:background .35s,color .35s,transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+/* hero */
+.hero{position:relative;height:var(--vh);min-height:560px}
+.lay{position:absolute;inset:0;overflow:hidden;z-index:1}
+.lay.a{background:var(--bg);transition:background .4s}
+.lay.b{background:var(--pink);clip-path:inset(0 0 0 100%);transition:clip-path .85s cubic-bezier(.65,0,.35,1)}
+.f2 .lay.b{clip-path:inset(0 0 0 0)}
+.word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);white-space:nowrap;margin:0;font-size:min(48vw,38vh);color:var(--pink);pointer-events:none}
+.lay.b .word{color:#16101c;font-size:min(40vw,38vh);transform:translate(calc(-50% + 14vw),-50%);transition:transform .85s cubic-bezier(.65,0,.35,1)}
+.f2 .lay.b .word{transform:translate(-50%,-50%)}
+.lay.a .word{transition:transform .85s cubic-bezier(.65,0,.35,1)}
+.f2 .lay.a .word{transform:translate(calc(-50% - 9vw),-50%)}
+.hc{position:absolute;left:20px;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:430px;font-size:clamp(17px,4.4vw,22px);line-height:1.35;color:var(--ink)}
+.lay.b .hc{color:#16101c}
+.badge{position:absolute;left:18px;top:96px;width:86px;height:86px;display:grid;place-items:center;background:#6f55c8;color:#ffd5e5;font-size:22px;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 24%,93% 25%,87% 41%,100% 50%,87% 59%,93% 75%,77% 76%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 76%,7% 75%,13% 59%,0 50%,13% 41%,7% 25%,23% 24%,25% 7%,41% 14%);z-index:3;text-align:center;line-height:1;transform:rotate(-8deg)}
+.cta{position:absolute;right:18px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3}
+.hit{position:absolute;left:5vw;right:5vw;top:24%;height:44%;z-index:3;background:none;border:0;cursor:pointer}
+.hint{position:absolute;left:20px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3;font-size:12px;color:var(--navc);letter-spacing:.14em;text-transform:uppercase}
+/* section 1 */
+.why{position:relative;height:var(--vh);min-height:560px;overflow:hidden}
+.out{position:absolute;left:20px;top:11%;z-index:1;margin:0;font-size:min(15vw,17vh);color:transparent;-webkit-text-stroke:1.5px var(--ink);text-stroke:1.5px var(--ink)}
+.out span{display:block}
+.sol{position:absolute;right:18px;bottom:22%;z-index:3;margin:0;text-align:right;font-size:min(14vw,15vh);color:var(--pink)}
+.sol span{display:block}
+.why .cp{position:absolute;left:20px;bottom:calc(30px + env(safe-area-inset-bottom));right:20px;z-index:1;max-width:520px;font-size:clamp(17px,4.4vw,22px);color:var(--ink)}
+.fl{position:absolute;z-index:1;width:68px;height:90px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,var(--pink),var(--vio));box-shadow:0 14px 30px rgba(0,0,0,.35);will-change:transform}
+.fl::before{content:"";position:absolute;left:8px;right:8px;top:10px;height:8px;border-radius:4px;background:rgba(255,255,255,.7)}
+.fl::after{content:"";position:absolute;left:8px;right:22px;top:26px;height:34px;border-radius:6px;background:rgba(255,255,255,.28)}
+/* phone */
+.ph{position:fixed;left:50%;top:50%;z-index:2;width:calc(var(--phh) * .49);height:var(--phh);--phh:min(56svh,560px);transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--ty))) rotateZ(var(--rz,0deg)) rotateY(var(--ry,-15deg)) rotateX(var(--rx,0deg));transform-style:preserve-3d;pointer-events:none;transition:none;will-change:transform}
+.ph.sl{transition:transform .43s cubic-bezier(.55,0,1,.45)}
+.ph.si{transition:transform .45s cubic-bezier(0,.55,.45,1)}
+.pw{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2;perspective:1300px;pointer-events:none}
+.face{position:absolute;inset:0;border-radius:14% / 6.6%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#0c0a10;border:3px solid #34303c;box-shadow:inset 0 0 0 4px #000,0 40px 80px rgba(0,0,0,.45);padding:5%}
+.back{transform:rotateY(180deg) translateZ(14px);background:linear-gradient(150deg,var(--pink),var(--vio));display:grid;place-items:center;color:#fff;font-size:min(14vw,60px)}
+.edge{position:absolute;inset:0;border-radius:14% / 6.6%;background:#26222c;border:2px solid #3a3544}
+.screen{position:relative;width:100%;height:100%;border-radius:10% / 4.8%;overflow:hidden;background:#fff;color:#16101c}
+.screen::before{content:"";position:absolute;left:50%;top:2.2%;width:26%;height:2.4%;transform:translateX(-50%);background:#000;border-radius:99px;z-index:3}
+.sin{position:absolute;left:0;right:0;top:0;transition:none;will-change:transform}
+.mk{padding:12% 9% 6%;background:linear-gradient(180deg,#ffe3ee,#fff)}
+.mk b{display:block;font:400 clamp(26px,5.2svh,44px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.mk p{margin:8px 0 12px;font-size:clamp(9px,1.5svh,12px);color:#6b5a66}
+.mk i{display:inline-block;background:var(--pink);color:#fff;font:600 clamp(9px,1.5svh,12px) Inter,sans-serif;font-style:normal;padding:7px 14px;border-radius:99px}
+.mk2{height:clamp(120px,26svh,230px);margin:0 9%;border-radius:14px;background:linear-gradient(140deg,var(--pink),var(--vio))}
+.mk3{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 9%}
+.mk3 span{height:clamp(54px,11svh,96px);border-radius:10px;background:#f1e8f4}
+.mk3 span:nth-child(2){background:#ffe3ee}
+.mk4{padding:12px 9% 40px}
+.mk4 em{display:block;font:400 clamp(24px,4.6svh,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;font-style:normal;color:var(--vio)}
+.mk4 p{margin:6px 0 0;font-size:clamp(9px,1.5svh,12px);color:#6b5a66}
+/* sections below */
+.sec{position:relative;padding:92px 18px 36px;max-width:1180px;margin:0 auto}
+.eb{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+h2.an{font-size:clamp(44px,12vw,92px);margin:0 0 22px}
+h2.an em{font-style:normal;color:var(--pink)}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--pink)}
+.card h3{margin:0;font-size:24px}
+.card .pr{font:400 54px/1 Anton,Impact,sans-serif;color:var(--ink);margin:4px 0}
+.card .pr small{font:500 12px Inter,sans-serif;color:var(--soft);margin-left:6px;text-transform:none}
+.card .sub{margin:0 0 6px;color:var(--soft);font-size:14px}
+.card ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;font-size:14px}
+.card li{display:flex;gap:8px}.card li::before{content:"✦";color:var(--pink);font-size:11px;line-height:22px}
+.card .pill{margin-top:auto;min-height:42px;font-size:14px}
+.card.main{background:linear-gradient(160deg,rgba(255,61,129,.22),rgba(138,77,255,.2));border-color:transparent}
+.card.main::before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:2px;background:conic-gradient(from var(--a,0deg),var(--pink),var(--vio),#ffd24d,var(--pink));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.tag{position:absolute;top:-12px;left:18px;background:var(--pink);color:#fff;font:600 11px Inter,sans-serif;padding:4px 11px;border-radius:99px;letter-spacing:.08em;text-transform:uppercase}
+.pnote{color:var(--soft);font-size:14px;margin:18px 0 0}
+.pay{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:22px}
+.pay img{width:132px;height:auto;border-radius:12px;background:#fff;display:block}
+.pay h3{margin:0 0 6px;font-size:30px}
+.pay p{margin:0 0 14px;color:var(--soft)}
+.sfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sfs span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--soft)}
+.chk{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:24px}
+.chk form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chk input{flex:1 1 220px;min-height:48px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 20px;font:500 16px Inter,sans-serif}
+.chk input:focus{outline:0;border-color:var(--pink)}
+.chk p{margin:0;color:var(--soft)}
+.ft{padding:30px 18px calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px}
+.ft a{color:var(--pink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:14px 18px 8px;-webkit-overflow-scrolling:touch}
+ .card{flex:0 0 78%;scroll-snap-align:center}
+ .pay{grid-template-columns:1fr;justify-items:start}
+}
+@media(min-width:900px){.out{left:5vw}.sol{right:5vw}.hc,.why .cp{left:5vw}.cta{right:5vw}.badge{left:5vw}.hint{left:5vw}.logo{margin-left:3vw}}
+@media(prefers-reduced-motion:reduce){.card.main::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="nav">
+  <a class="logo an" href="#">Novaflare</a>
+  <button class="sm" id="lg" aria-label="Language">EN | ΕΛ</button>
+  <button class="sm" id="th" aria-label="Theme">☾ / ☀</button>
+  <a class="pill an" id="navck" href="#check" style="min-height:36px;padding:0 16px;font-size:13px" data-i="nck">Free check</a>
+</div>
+
+<div class="pw"><div class="ph" id="ph">
+  <div class="edge" style="transform:translateZ(-3px)"></div><div class="edge" style="transform:translateZ(-6px)"></div><div class="edge" style="transform:translateZ(-9px)"></div><div class="edge" style="transform:translateZ(-12px)"></div>
+  <div class="face front"><div class="screen"><div class="sin" id="sin">
+    <div class="mk"><b>Your shop.<br>New look.</b><p data-i="mk1">Open now · Athens</p><i data-i="mk2">Order now</i></div>
+    <div class="mk2"></div>
+    <div class="mk3"><span></span><span></span><span></span><span></span></div>
+    <div class="mk4"><em>From €30</em><p data-i="mk3">Made for phones</p></div>
+  </div></div></div>
+  <div class="face back an">Nova<br>flare</div>
+</div></div>
+
+<header class="hero" id="hero">
+  <div class="lay a"><h1 class="word an">NOVA</h1><p class="hc sf" data-i="hA">Old website? We rebuild it to look expensive. Free sample first. You pay only if you love it.</p></div>
+  <div class="lay b"><h1 class="word an">FLARE</h1><p class="hc sf" data-i="hB">No website yet? Get one made for phones, in Greek and English. From €30, paid with PayPal.</p></div>
+  <div class="badge an" data-i="bdg">NEW<br>€30</div>
+  <button class="hit" id="hit" aria-label="Switch"></button>
+  <span class="hint" id="hint">Novaflare Web · 2026</span>
+  <a class="pill an cta" id="cta" href="#check" data-i="ck">Free website check</a>
+</header>
+
+<section class="why" id="why">
+  <h2 class="out an"><span data-i="o1">Old site.</span><span data-i="o2">Lost</span><span data-i="o3">clients.</span></h2>
+  <h2 class="sol an"><span data-i="s1">New look.</span><span data-i="s2">More sales.</span></h2>
+  <p class="cp sf" data-i="wc">Your customers decide in three seconds, on a phone. We make those seconds count.</p>
+  <i class="fl" data-r="12" style="left:60%;top:12%"></i>
+  <i class="fl" data-r="-20" style="left:16%;top:62%;width:54px;height:72px"></i>
+  <i class="fl" data-r="30" style="left:78%;top:58%;width:48px;height:64px"></i>
+</section>
+
+<section class="sec" id="prices">
+  <div class="eb rv" data-i="pe">Prices</div>
+  <h2 class="an rv" data-i="ph2" data-h="1">Simple prices.<br><em>No surprises.</em></h2>
+  <div class="plans rv" id="plans"></div>
+  <p class="pnote rv" data-i="pn">Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
+</section>
+
+<section class="sec" id="pay">
+  <div class="pay rv">
+    <img src="../paypal-qr.png" alt="PayPal QR code" width="132" height="163" loading="lazy">
+    <div>
+      <h3 class="an" data-i="payT">Pay safely with PayPal</h3>
+      <p data-i="payP">Scan the code or tap the button. Everything is online, no cash needed.</p>
+      <a class="pill an" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener" data-i="payB">Pay with PayPal</a>
+      <div class="sfs"><span data-i="sf1">Buyer protection</span><span data-i="sf2">Card or PayPal balance</span><span data-i="sf3">Pay after the sample</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check" style="padding-top:36px">
+  <div class="chk rv">
+    <h3 class="an" style="font-size:36px;margin:0 0 8px" data-i="ckT">Free website check</h3>
+    <p data-i="ckP">I open your site on a phone and send you what to fix. Free, no strings.</p>
+    <form id="ckf"><input id="cku" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" aria-label="Website"><button class="pill an" type="submit" data-i="send">Send</button></form>
+    <div class="sfs"><a class="pill ghost" style="min-height:40px;font-size:14px" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener" data-i="fb">Message me on Facebook</a></div>
+  </div>
+</section>
+<footer class="ft"><span data-i="foot">Fully online · Worldwide</span> · <a href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a> · <a href="../">Novaflare Web</a></footer>
+
+<script>
+(function(){
+var T={en:{nck:"Free check",ck:"Free website check",hA:"Old website? We rebuild it to look expensive. Free sample first. You pay only if you love it.",hB:"No website yet? Get one made for phones, in Greek and English. From €30, paid with PayPal.",bdg:"NEW<br>€30",o1:"Old site.",o2:"Lost",o3:"clients.",s1:"New look.",s2:"More sales.",wc:"Your customers decide in three seconds, on a phone. We make those seconds count.",mk1:"Open now · Athens",mk2:"Order now",mk3:"Made for phones",pe:"Prices",ph2:"Simple prices.<br><em>No surprises.</em>",pn:"Pay only when you like the site. Optional updates after: €5/month. A domain name like yourshop.gr is extra.",payT:"Pay safely with PayPal",payP:"Scan the code or tap the button. Everything is online, no cash needed.",payB:"Pay with PayPal",sf1:"Buyer protection",sf2:"Card or PayPal balance",sf3:"Pay after the sample",ckT:"Free website check",ckP:"I open your site on a phone and send you what to fix: speed, phone layout, Google and looks. Free, no strings.",send:"Send",fb:"Message me on Facebook",foot:"Fully online · Worldwide",best:"Most popular",once:"one time",pick:"Choose",
+plans:[["Start","30","Your business online",["One page","Hours and map","Message button"]],["Menu","50","Page + menu",["Menu or services with prices","Photos","Greek and English"]],["Shop","60","Show your products",["Product list with prices","Order button","Greek and English"]],["Business","70","Up to 3 pages",["Everything in Shop","Photo gallery","Contact form","Google Maps setup"],1],["3D Premium","120","Like our demos",["Real 3D product or scene","Animations","Up to 5 pages","1 month free changes"]]]},
+el:{nck:"Δωρεάν έλεγχος",ck:"Δωρεάν έλεγχος ιστοσελίδας",hA:"Παλιά ιστοσελίδα; Την ξαναφτιάχνουμε να δείχνει ακριβή. Δωρεάν δείγμα πρώτα. Πληρώνετε μόνο αν σας αρέσει.",hB:"Δεν έχετε ιστοσελίδα; Φτιάξτε μία για κινητά, στα ελληνικά και αγγλικά. Από €30, πληρωμή με PayPal.",bdg:"ΝΕΟ<br>€30",o1:"Παλιά σελίδα.",o2:"Χαμένοι",o3:"πελάτες.",s1:"Νέο look.",s2:"Περισσότερες πωλήσεις.",wc:"Οι πελάτες σας αποφασίζουν σε τρία δευτερόλεπτα, στο κινητό. Τα κάνουμε να μετράνε.",mk1:"Ανοιχτά τώρα · Αθήνα",mk2:"Παραγγελία",mk3:"Φτιαγμένο για κινητά",pe:"Τιμές",ph2:"Απλές τιμές.<br><em>Χωρίς εκπλήξεις.</em>",pn:"Πληρώνετε μόνο όταν σας αρέσει η ιστοσελίδα. Προαιρετικές αλλαγές μετά: 5€/μήνα. Το όνομα (π.χ. tomagazimou.gr) χρεώνεται ξεχωριστά.",payT:"Πληρώστε με ασφάλεια μέσω PayPal",payP:"Σκανάρετε τον κωδικό ή πατήστε το κουμπί. Όλα γίνονται online, χωρίς μετρητά.",payB:"Πληρωμή με PayPal",sf1:"Προστασία αγοραστή",sf2:"Κάρτα ή υπόλοιπο PayPal",sf3:"Πληρωμή μετά το δείγμα",ckT:"Δωρεάν έλεγχος ιστοσελίδας",ckP:"Ανοίγω τη σελίδα σας στο κινητό και σας στέλνω τι να διορθώσετε: ταχύτητα, κινητό, Google και σχέδιο. Δωρεάν, χωρίς δέσμευση.",send:"Αποστολή",fb:"Στείλτε μου στο Facebook",foot:"Πλήρως online · Παντού",best:"Δημοφιλές",once:"εφάπαξ",pick:"Επιλογή",
+plans:[["Start","30","Η επιχείρησή σας online",["Μία σελίδα","Ωράριο και χάρτης","Κουμπί μηνύματος"]],["Μενού","50","Σελίδα + μενού",["Μενού ή υπηρεσίες με τιμές","Φωτογραφίες","Ελληνικά και αγγλικά"]],["Κατάστημα","60","Δείξτε τα προϊόντα σας",["Λίστα προϊόντων με τιμές","Κουμπί παραγγελίας","Ελληνικά και αγγλικά"]],["Business","70","Έως 3 σελίδες",["Όλα του Κατάστημα","Γκαλερί φωτογραφιών","Φόρμα επικοινωνίας","Ρύθμιση Google Maps"],1],["3D Premium","120","Σαν τα demo μας",["Αληθινό 3D προϊόν ή σκηνή","Κινούμενα εφέ","Έως 5 σελίδες","1 μήνας δωρεάν αλλαγές"]]]}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var lang="en";try{lang=localStorage.getItem("nf3l")||"en"}catch(e){}
+var q=new URLSearchParams(location.search);
+var th=q.get("theme")||"dark";try{if(!q.get("theme"))th=localStorage.getItem("nf3t")||"dark"}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var t=T[lang];document.documentElement.lang=lang;
+ $$("[data-i]").forEach(function(e){var v=t[e.getAttribute("data-i")];if(v!=null)e.innerHTML=v});
+ $("#plans").innerHTML=t.plans.map(function(p){return '<div class="card'+(p[4]?" main":"")+'">'+(p[4]?'<span class="tag">'+esc(t.best)+'</span>':"")+'<h3 class="an">'+esc(p[0])+'</h3><div class="pr">€'+esc(p[1])+'<small>'+esc(t.once)+'</small></div><p class="sub">'+esc(p[2])+'</p><ul>'+p[3].map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul><a class="pill an'+(p[4]?"":" ghost")+'" href="#check">'+esc(t.pick)+'</a></div>'}).join("");
+}
+function setTheme(x){th=x;document.documentElement.setAttribute("data-theme",x);try{localStorage.setItem("nf3t",x)}catch(e){}}
+setTheme(th);render();
+$("#lg").onclick=function(){lang=lang==="en"?"el":"en";try{localStorage.setItem("nf3l",lang)}catch(e){}render()};
+$("#th").onclick=function(){setTheme(th==="dark"?"light":"dark")};
+$("#ckf").onsubmit=function(e){e.preventDefault();var u=$("#cku").value.trim();location.href="mailto:ghumn50@gmail.com?subject="+encodeURIComponent("Free website check")+"&body="+encodeURIComponent((lang==="en"?"Hi Jack, please check my website: ":"Γεια σας Jack, μπορείτε να ελέγξετε την ιστοσελίδα μου: ")+u)};
+/* viewport height */
+var VH=innerHeight;function sz(){VH=innerHeight;document.documentElement.style.setProperty("--vh",VH+"px")}sz();addEventListener("resize",sz);
+/* flavour switch */
+var hero=$("#hero"),ph=$("#ph"),f2=false,busy=false,timer;
+function sw(){
+ if(busy||scrollY>VH*.25)return;busy=true;clearTimeout(timer);
+ var out=-(innerWidth*.5+ph.offsetWidth*.8);
+ ph.classList.add("sl");ph.classList.remove("si");sx(out);
+ setTimeout(function(){hero.classList.toggle("f2");f2=!f2;
+  var root=document.documentElement.style;
+  setTimeout(function(){root.setProperty("--navc",f2?"#3a1730":"");root.setProperty("--pbg",f2?"#16101c":"");root.setProperty("--pfg",f2?"#ff3d81":"")},300);
+ },230);
+ setTimeout(function(){ph.classList.remove("sl");sx(-out);void ph.offsetWidth;ph.classList.add("si");sx(0)},900-460+0);
+ setTimeout(function(){ph.classList.remove("si");busy=false;auto()},1350);
+}
+var curSX=0;function sx(v){curSX=v;ph.style.setProperty("--sx",v+"px")}
+function auto(){clearTimeout(timer);if(reduce)return;timer=setTimeout(function(){if(!document.hidden)sw();else auto()},4000)}
+$("#hit").onclick=sw;auto();
+/* scroll pose */
+var fls=$$(".fl"),why=$("#why"),sin=$("#sin"),cur=0,tgt=0;
+function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+function pose(){
+ tgt=scrollY;cur+=(tgt-cur)*(reduce?1:.18);if(Math.abs(tgt-cur)<.3)cur=tgt;
+ var sc=cur/VH,t=performance.now()/1000;
+ var idle=reduce?0:Math.sin(t*.9)*6;
+ ph.style.setProperty("--ry",(-16+Math.min(sc,1.2)*78)+"deg");
+ ph.style.setProperty("--rz",(-6*(1-ss(0,.9,sc))+(reduce?0:Math.sin(t*.6)*1.2))+"deg");
+ ph.style.setProperty("--rx",(reduce?0:Math.sin(t*.5)*2)+"deg");
+ ph.style.setProperty("--ty",(idle-Math.max(0,cur-VH))+"px");
+ sin.style.transform="translateY("+(-Math.min(sc,1.2)*(sin.offsetHeight-ph.offsetHeight*.8)*.8)+"px)";
+ var wr=why.offsetTop;
+ fls.forEach(function(f,i){var d=cur-wr;var r=+f.dataset.r;f.style.transform="translateY("+(-d*.5)+"px) rotate("+(r+d*.04*(i%2?1:-1))+"deg)"});
+ requestAnimationFrame(pose);
+}
+requestAnimationFrame(pose);
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+$$(".rv").forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
