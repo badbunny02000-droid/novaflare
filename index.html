@@ -310,6 +310,23 @@ main,footer{position:relative;z-index:1}
 .pill{transition:transform .2s ease}
 .cglow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,129,.16),transparent 65%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
 @media(prefers-reduced-motion:reduce){.pill.cta::after{animation:none;display:none}.cglow{display:none}}
+
+/* fx3 */
+.lead h1 em{background:linear-gradient(90deg,#ff3d81,#7c5cff,#ff9f43,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;animation:gtx 6s linear infinite}
+.lead h1 em .fxw{background:linear-gradient(90deg,#ff3d81,#7c5cff,#ff9f43,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxw .8s cubic-bezier(.2,.8,.2,1) forwards,gtx 6s linear infinite;animation-delay:calc(var(--n)*70ms),0s}
+@keyframes gtx{to{background-position:300% 0}}
+.lead p{background:linear-gradient(110deg,#555 35%,#000 50%,#555 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shy 4.5s linear infinite}
+@keyframes shy{0%{background-position:150% 0}100%{background-position:-50% 0}}
+.pill.cta{isolation:isolate}
+.pill.cta::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background:conic-gradient(from var(--a,0deg),#ff3d81,#7c5cff,#ffb86b,#ff3d81);animation:sb 3s linear infinite}
+.pill.cta{box-shadow:inset 0 0 0 2px transparent}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes sb{to{--a:360deg}}
+.plan,.step,.ckbox{position:relative}
+.plan::after,.step::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,61,129,.16),transparent 70%)}
+.plan:hover::after,.step:hover::after,.plan.tl::after{opacity:1}
+.parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media(prefers-reduced-motion:reduce){.lead h1 em,.lead p,.pill.cta::before{animation:none}}
 </style>
 </head>
 <body>
@@ -589,6 +606,24 @@ addEventListener("pointermove",mv,{passive:true});addEventListener("touchmove",e
 document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".pill");
  document.querySelectorAll(".pill.mg").forEach(p=>{if(p!==b){p.classList.remove("mg");p.style.transform=""}});
  if(!b)return;const r=b.getBoundingClientRect();b.classList.add("mg");b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+})();
+
+/* fx3 js */
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".plan,.step");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
+const hero=document.querySelector(".hero");if(!hero)return;
+const cv=document.createElement("canvas");cv.className="parts";hero.insertBefore(cv,hero.firstChild.nextSibling);
+const x=cv.getContext("2d");let W,H,P=[],run=true;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(46,W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6}))}
+size();addEventListener("resize",size);
+new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)tick()}).observe(hero);
+function tick(){if(!run)return;x.clearRect(0,0,W,H);
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle="rgba(124,92,255,.55)";x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()}
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=dx*dx+dy*dy;if(d<9000){x.strokeStyle=`rgba(255,61,129,${.22*(1-d/9000)})`;x.lineWidth=.8;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+ requestAnimationFrame(tick)}
+tick();
 })();
 </script>
 </body>
