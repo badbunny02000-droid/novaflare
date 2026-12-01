@@ -302,6 +302,14 @@ main,footer{position:relative;z-index:1}
 .plan{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
 .plan.tl{transition:transform .05s linear}
 @media(prefers-reduced-motion:reduce){.aur i,.fxw{animation:none;opacity:.3}.fxw{opacity:1;filter:none;transform:none}}
+
+/* fx2 */
+.pill{position:relative;overflow:hidden}
+.pill.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shn 3.6s ease-in-out infinite}
+@keyframes shn{0%,55%{left:-60%}100%{left:130%}}
+.pill{transition:transform .2s ease}
+.cglow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,129,.16),transparent 65%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
+@media(prefers-reduced-motion:reduce){.pill.cta::after{animation:none;display:none}.cglow{display:none}}
 </style>
 </head>
 <body>
@@ -569,6 +577,18 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 pl.addEventListener("pointermove",e=>{const c=e.target.closest(".plan");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`});
 const off=e=>{const c=e.target.closest&&e.target.closest(".plan");if(c){c.classList.remove("tl");c.style.transform=""}};
 pl.addEventListener("pointerout",off);pl.addEventListener("pointerup",off);pl.addEventListener("pointercancel",off)}
+})();
+
+/* fx2 js */
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const g=document.createElement("div");g.className="cglow";document.body.appendChild(g);
+let hide;
+function mv(e){g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;g.style.opacity=1;clearTimeout(hide);hide=setTimeout(()=>g.style.opacity=0,1500)}
+addEventListener("pointermove",mv,{passive:true});addEventListener("touchmove",e=>mv(e.touches[0]),{passive:true});
+document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".pill");
+ document.querySelectorAll(".pill.mg").forEach(p=>{if(p!==b){p.classList.remove("mg");p.style.transform=""}});
+ if(!b)return;const r=b.getBoundingClientRect();b.classList.add("mg");b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
 })();
 </script>
 </body>
