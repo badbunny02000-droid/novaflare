@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fleur Studio · Demo by Novaflare Web</title>
+<link rel="icon" href="../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140a10;--ink:#fbeff2;--soft:#c7a9b4;--rose:#ff6f9f;--rose2:#ff9dc0;--gold:#f3c677;--line:rgba(255,255,255,.16);--vh:100svh;--sc:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.pf{font-family:"Playfair Display",Georgia,serif}.cg{font-family:"Cormorant Garamond",Georgia,serif}
+.nav{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 18px 10px}
+.nav a.lg{font-size:24px;font-weight:800;color:var(--rose2)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--rose);color:#2a0716;font:600 15px Inter,sans-serif;border:0;cursor:pointer;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}.pill.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sm{min-height:36px;padding:0 15px;font-size:13px}
+/* sections */
+.s{position:relative;height:var(--vh);min-height:560px;overflow:hidden}
+.big{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);margin:0;font-size:min(25vw,34vh);font-weight:800;color:transparent;-webkit-text-stroke:1.5px rgba(255,157,192,.55);white-space:nowrap;z-index:1;letter-spacing:.02em}
+.cp{position:absolute;left:20px;right:20px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:3;max-width:480px;font-size:clamp(20px,5vw,28px);line-height:1.2;font-style:italic}
+.cta{position:absolute;right:18px;bottom:calc(28px + env(safe-area-inset-bottom));z-index:3}
+.o{position:absolute;left:20px;top:12%;z-index:1;margin:0;font-size:min(13vw,15vh);font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--ink);line-height:1}
+.o span{display:block}
+.so{position:absolute;right:18px;bottom:24%;z-index:3;margin:0;text-align:right;font-size:min(12vw,13vh);font-weight:800;color:var(--rose);line-height:1}
+.so span{display:block}
+/* 3D flower */
+.fw{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;place-items:center;perspective:1000px}
+.fl{--fs:min(74vw,46vh);position:relative;width:var(--fs);height:var(--fs);transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--rx,58deg)) rotateZ(var(--rz,0deg)) scale(var(--sc2,1));will-change:transform}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.p{position:absolute;left:50%;bottom:50%;width:calc(var(--fs)*var(--w));height:calc(var(--fs)*var(--l));margin-left:calc(var(--fs)*var(--w)/-2);transform-origin:50% 100%;border-radius:50% 50% 46% 46%/78% 78% 22% 22%;background:radial-gradient(120% 90% at 50% 100%,var(--c1),var(--c2) 55%,var(--c3));box-shadow:inset 0 -14px 24px rgba(120,0,50,.35),inset 0 10px 18px rgba(255,255,255,.28);transform:rotateZ(var(--a)) rotateX(var(--t));backface-visibility:visible}
+.p::after{content:"";position:absolute;left:48%;top:12%;width:4%;height:70%;border-radius:4px;background:linear-gradient(rgba(255,255,255,.3),transparent)}
+.r1{--w:.2;--l:.5;--c1:#c93d74;--c2:#ff6f9f;--c3:#ffd0e0}
+.r2{--w:.23;--l:.44;--c1:#d9487f;--c2:#ff82ac;--c3:#ffe0ec}
+.r3{--w:.2;--l:.36;--c1:#e0558b;--c2:#ff98bb;--c3:#fff0f5}
+.r4{--w:.15;--l:.26;--c1:#f0a35e;--c2:#ffc78a;--c3:#fff1d6}
+.core{position:absolute;left:50%;top:50%;width:calc(var(--fs)*.14);height:calc(var(--fs)*.14);margin:calc(var(--fs)*-.07) 0 0 calc(var(--fs)*-.07);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c2,#f3c677 45%,#a96a1c);box-shadow:0 0 30px rgba(243,198,119,.6);transform:translateZ(18px)}
+.shadow{position:absolute;left:50%;top:78%;width:60%;height:10%;margin-left:-30%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);transform:translateZ(-40px)}
+/* below */
+.sec{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 18px 30px;background:var(--bg)}
+.sec h2{font-size:clamp(44px,12vw,86px);margin:0 0 20px;line-height:1}
+.sec h2 em{color:var(--rose)}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(255,255,255,.04)}
+.card h3{margin:0;font-size:26px}.card b{display:block;font:800 48px/1.1 "Playfair Display",serif;color:var(--rose2);margin:6px 0}
+.card p{margin:0;color:var(--soft)}
+.fn{border:1px solid var(--gold);border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(243,198,119,.12),rgba(255,111,159,.1));display:grid;gap:14px}
+.fn h3{margin:0;font-size:34px}.fn p{margin:0;color:var(--soft)}
+.fn .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fn img{width:120px;border-radius:12px;background:#fff}
+.ft{padding:30px 18px calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px;background:var(--bg);position:relative;z-index:1}
+.ft a{color:var(--rose2)}
+@media(max-width:800px){.pr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:6px 18px}.card{flex:0 0 76%;scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="nav"><a class="lg pf" href="#">Fleur</a><div style="display:flex;gap:8px"><a class="pill g sm" href="../">← Gallery</a><a class="pill sm" href="#site">Get a site like this</a></div></div>
+
+<div class="fw"><div class="fl" id="fl"><div class="shadow"></div></div></div>
+
+<header class="s" id="s0">
+  <h1 class="big pf">FLEUR</h1>
+  <p class="cp cg">Fresh flowers, made into art. Delivered to your door.</p>
+  <a class="pill cta" href="#prices">Shop bouquets</a>
+</header>
+<section class="s" id="s1">
+  <h2 class="o pf"><span>Grown</span><span>slowly.</span><span>Cut fresh.</span></h2>
+  <h2 class="so pf"><span>Love</span><span>in bloom.</span></h2>
+  <p class="cp cg">Every petal picked by hand, wrapped the same morning.</p>
+</section>
+<section class="sec" id="prices">
+  <h2 class="pf">Bouquets<br><em>from €25</em></h2>
+  <div class="pr">
+    <div class="card"><h3 class="pf">Petite</h3><b>€25</b><p>7 stems, hand-tied</p></div>
+    <div class="card"><h3 class="pf">Classic</h3><b>€45</b><p>15 stems, wrapped, with card</p></div>
+    <div class="card"><h3 class="pf">Grand</h3><b>€80</b><p>30 stems, vase included</p></div>
+  </div>
+</section>
+<section class="sec" id="site" style="padding-top:20px">
+  <div class="fn">
+    <h3 class="pf">Want a website like this?</h3>
+    <p>This is a demo made by <b>Novaflare Web</b>. A page like this for your shop starts at <b>€30</b>. Free sample first. Pay only if you love it.</p>
+    <div class="row"><a class="pill" href="../../#prices">See prices</a><a class="pill g" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">Pay with PayPal</a><a class="pill g" href="../../#check">Free website check</a></div>
+    <img src="../../../paypal-qr.png" alt="PayPal QR code" width="120" loading="lazy">
+  </div>
+</section>
+<div class="ft">Demo · <a href="../../">Novaflare Web</a> · <a href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a></div>
+
+<script>
+(function(){
+var fl=document.getElementById("fl");
+var rings=[{n:10,t:-72,c:"r1"},{n:9,t:-56,c:"r2",o:18},{n:8,t:-38,c:"r3",o:9},{n:6,t:-18,c:"r4",o:20}];
+rings.forEach(function(r){var d=document.createElement("div");d.className="ring";for(var i=0;i<r.n;i++){var p=document.createElement("i");p.className="p "+r.c;p.style.setProperty("--a",(i*360/r.n+(r.o||0))+"deg");p.style.setProperty("--t",r.t+"deg");d.appendChild(p)}fl.insertBefore(d,fl.firstChild)});
+var c=document.createElement("div");c.className="core";fl.appendChild(c);
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function sz(){document.documentElement.style.setProperty("--vh",innerHeight+"px")}sz();addEventListener("resize",sz);
+function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+var cur=0;
+function tick(t){
+ cur+=(scrollY-cur)*(reduce?1:.16);var VH=innerHeight,sc=cur/VH,s=t/1000;
+ var tilt=58-ss(0,1,sc)*42;                 /* flower opens to face you */
+ fl.style.setProperty("--rx",(tilt+(reduce?0:Math.sin(s*.6)*3))+"deg");
+ fl.style.setProperty("--rz",(sc*160+(reduce?0:s*6))+"deg");
+ fl.style.setProperty("--sc2",1+ss(0,1,sc)*.12);
+ fl.style.setProperty("--ty",(-Math.max(0,cur-VH))+"px");
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
