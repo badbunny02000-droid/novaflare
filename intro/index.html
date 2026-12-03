@@ -6,9 +6,15 @@
 <title>Novaflare Web — Websites that win customers</title>
 <meta name="description" content="Modern websites for shops, cafes and small businesses. Free sample first, from €30, pay with PayPal.">
 <link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Novaflare Web — Professional websites from €30">
+<meta property="og:description" content="Modern websites for shops, cafés and salons. Free sample first, pay only when you love it. Pay safely with PayPal.">
+<meta property="og:image" content="https://badbunny02000-droid.github.io/novaflare/cover.png">
+<meta property="og:url" content="https://badbunny02000-droid.github.io/novaflare/intro/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2b8bf2;--blue2:#1f78dc;--ink:#14161c;--mute:#7b7f8a;--line:#e6e7ea;--ease:cubic-bezier(.2,.8,.2,1);
 --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif}
@@ -129,6 +135,55 @@ h1{margin:26px 0 0;font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spaci
 .cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:60px clamp(16px,4vw,64px) 22px;font-size:13.5px;color:var(--mute)}
 
+
+/* REELS SECTION */
+.rm{position:relative;background:#F5F8EF;height:calc(var(--ru,1px)*1000);overflow:hidden;margin-top:6px;font-family:Inter,var(--sans)}
+.rm .abs{position:absolute}
+.rm-badge{left:50%;transform:translateX(-50%);top:calc(var(--ru)*35);height:calc(var(--ru)*37);padding:0 calc(var(--ru)*18);display:flex;align-items:center;border-radius:99px;background:#DAE7C7;color:#08482D;font-weight:500;font-size:calc(var(--ru)*16.6);white-space:nowrap}
+.rm h2{left:0;right:0;top:calc(var(--ru)*96);margin:0;text-align:center;font:700 calc(var(--ru)*88)/calc(var(--ru)*92) "Inter Tight",var(--sans);letter-spacing:-.035em;color:#101410}
+.rm h2 span{display:block}.rm h2 span+span{letter-spacing:-.022em}
+.rm-sub{left:50%;transform:translateX(-50%);top:calc(var(--ru)*314);width:calc(var(--ru)*560);margin:0;text-align:center;color:#5E5E61;font-size:calc(var(--ru)*20.8);line-height:calc(var(--ru)*32)}
+.rail{left:0;right:0;top:calc(var(--ru)*397);height:calc(var(--ru)*420);cursor:grab;touch-action:pan-y}
+.rail.drag{cursor:grabbing}
+.rcard{position:absolute;top:0;left:0;will-change:transform,clip-path;background:#cfe0bf}
+.rcard canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.rcard canvas.ok{opacity:1}
+.rcard i{position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.rcard i:after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.rm-btnwrap{left:calc(var(--ru)*601);top:calc(var(--ru)*821);width:calc(var(--ru)*240);height:calc(var(--ru)*74);border:1.5px dashed #08482D;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.rm-btn{width:calc(100% - var(--ru)*18);height:calc(var(--ru)*58);border-radius:99px;background:#08482D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:calc(var(--ru)*17)}
+.rm-btn:hover{background:#0b5c3a}
+.rm-notes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rm-notes text{font-family:Caveat,cursive;font-weight:600;fill:#08482D}
+.rm-notes path{fill:none;stroke:#08482D;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rm .e{opacity:0}
+.rm.go .e{animation:rmIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+.rm.go h2 .e{animation-name:rmBlur}
+@keyframes rmIn{from{opacity:0;transform:var(--tf0,translateY(20px))}to{opacity:1;transform:var(--tf1,none)}}
+@keyframes rmBlur{from{opacity:0;filter:blur(10px);transform:translateY(24px)}to{opacity:1;filter:none;transform:none}}
+.rm-badge.e{--tf0:translateX(-50%) scale(.8);--tf1:translateX(-50%)}
+.rm-sub.e{--tf0:translateX(-50%) translateY(16px);--tf1:translateX(-50%)}
+.rm-notes .dr{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.rm.go .rm-notes .dr{transition:stroke-dashoffset 1.2s var(--ease) 1.1s;stroke-dashoffset:0}
+.rm-m{display:none}
+@media (max-width:820px){
+ .rm{height:auto;padding:40px 16px 44px;text-align:center}
+ .rm .abs{position:relative;left:auto;right:auto;top:auto;transform:none}
+ .rm-badge{display:inline-flex;height:34px;font-size:14px;padding:0 16px}
+ .rm h2{font-size:clamp(38px,11vw,56px);line-height:1.02;margin:18px 0 14px}
+ .rm-sub{width:auto;font-size:16px;line-height:1.55;max-width:30em;margin:0 auto}
+ .rail{height:250px;margin:28px -16px 26px}
+ .rm-btnwrap{display:inline-flex;width:240px;height:66px}.rm-btn{height:52px;font-size:16px}
+ .rm-notes{display:none}.rm-m{display:block;font:600 24px Caveat,cursive;color:#08482D;transform:rotate(-6deg);margin-top:12px}
+ .rm-badge.e,.rm-sub.e{--tf0:translateY(16px);--tf1:none}
+}
+@media (prefers-reduced-motion:reduce){.rm .e{opacity:1!important;animation:none!important}.rm-notes .dr{stroke-dashoffset:0!important}}
+/* pay box */
+.paybox{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px;border:1px solid var(--line);padding:18px}
+.paybox img{width:110px;height:auto;display:block}
+.paybox b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
+.paybox p{margin:2px 0 12px;color:var(--mute);font-size:14.5px}
+
 @media (max-width:860px){
  .signin{display:none}
  .brand{height:46px}.menu{width:40px;height:40px}.drop{top:50px}
@@ -197,6 +252,22 @@ h1{margin:26px 0 0;font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spaci
  </div>
 </section>
 
+<section class="rm" id="reels">
+ <div class="abs rm-badge e" style="--d:.05s">Websites for shops, cafés &amp; salons</div>
+ <h2 class="abs"><span class="e" style="--d:.15s">Make Your Products</span><span class="e" style="--d:.27s">Look Irresistible</span></h2>
+ <p class="abs rm-sub e" style="--d:.4s">Modern websites with real product photos and smooth motion, built for your shop. We make your free sample first, you pay only if you love it.</p>
+ <div class="abs rail e" id="rail" style="--d:.5s"></div>
+ <svg class="rm-notes" id="rmNotes" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+  <g class="e" style="--d:1s"><path class="dr" style="--len:60" d="M263 300l-14 34M281 300l-14 34"/></g>
+  <g class="e" style="--d:1.1s"><text x="1205" y="235" font-size="38" transform="rotate(16 1250 250)">Be seen</text><text x="1215" y="272" font-size="38" transform="rotate(16 1250 250)">online</text></g>
+  <path class="dr" style="--len:330" d="M1262 300c34 40 30 110-12 160-22 26-44 36-70 44"/><path class="dr" style="--len:40" d="M1194 492l-16 13 20 4"/>
+  <g class="e" style="--d:1.2s"><text x="395" y="872" font-size="36" transform="rotate(-14 450 865)">Free sample</text></g>
+  <path class="dr" style="--len:90" d="M520 884c22 10 46 10 68 0"/><path class="dr" style="--len:30" d="M578 877l11 7-10 8"/>
+ </svg>
+ <div class="abs rm-btnwrap e" style="--d:.7s;--tf0:scale(.85)"><a class="rm-btn" href="#contact">Get My Free Sample</a></div>
+ <div class="rm-m">↑ free sample, no risk</div>
+</section>
+
 <section class="night" id="night">
  <canvas id="nightGL" aria-hidden="true"></canvas>
  <div class="nwrap">
@@ -209,10 +280,10 @@ h1{margin:26px 0 0;font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spaci
 </section>
 
 <section class="sec" id="prices">
- <h2 class="serif rv">Simple prices</h2>
- <p class="sub rv" style="--d:.06s">One-time price. Free sample first, pay only when you like it.</p>
+ <h2 class="serif rv">Want a website like this one?</h2>
+ <p class="sub rv" style="--d:.06s">Professional websites from just €30, one-time price. We make your free sample first, you pay only when you love it.</p>
  <div class="plans" id="plans"></div>
- <div class="pay rv"><span>Pay safely with PayPal, everything online.</span><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">Pay with PayPal</a></div>
+ <div class="paybox rv"><img src="../paypal-qr.png" alt="PayPal QR code for Novaflare Web" width="110" height="136" loading="lazy"><div><b>Pay safely with PayPal</b><p>Scan the code or tap the button. Buyer protection, card or PayPal balance, no cash needed.</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">Pay with PayPal</a></div></div>
  <p class="note">Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
 </section>
 
@@ -397,6 +468,66 @@ feat.addEventListener('pointerleave',function(){cimg.style.transform='';glass.st
 /* plans */
 var PL=[["Start","30","Your business online",["One page","Hours and map","Message button"]],["Menu","50","Page + menu",["Menu or services with prices","Photos","Greek and English"]],["Shop","60","Show your products",["Product list with prices","Order button","Greek and English"]],["Business","70","Up to 3 pages",["Everything in Shop","Photo gallery","Contact form","Google Maps setup"],1],["3D Premium","120","Like our demos",["Real 3D product or scene","Animations","Up to 5 pages","1 month free changes"]]];
 document.getElementById('plans').innerHTML=PL.map(function(p,j){return '<div class="plan rv'+(p[4]?' main':'')+'" style="--d:'+(j*.07)+'s">'+(p[4]?'<span class="badge">Most popular</span>':'')+'<h3>'+p[0]+'</h3><div class="pr">€'+p[1]+'</div><p class="ds">'+p[2]+'</p><ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+
+
+/* ---------- reels carousel ---------- */
+(function(){
+var sec=document.getElementById('reels'),rail=document.getElementById('rail');
+var POSTER='https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp';
+var VID='https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/04fd3d5f-99d7-476e-98a4-46c08518ffb3.mp4';
+var N=10,PITCH=196,LOOP=N*PITCH,cards=[],src=null,srcOk=false,isVid=false;
+for(var i=0;i<N;i++){var c=document.createElement('div');c.className='rcard';var cv=document.createElement('canvas');var ic=document.createElement('i');c.appendChild(cv);c.appendChild(ic);rail.appendChild(c);cards.push({el:c,cv:cv,cx:cv.getContext('2d'),ic:ic,w:0,h:0})}
+var poster=new Image();poster.onload=function(){if(!isVid){src=poster;srcOk=true}};poster.src=POSTER;
+if(!reduce){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=VID;
+ v.addEventListener('playing',function(){src=v;isVid=true;srcOk=true});
+ var vio=new IntersectionObserver(function(es){if(es[0].isIntersecting){var pr=v.play();pr&&pr.catch(function(){})}else v.pause()});vio.observe(sec)}
+var off=0,vel=0,drag=false,lx=0,lt=0,last=performance.now(),inView=false;
+rail.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;lt=performance.now();vel=0;rail.classList.add('drag');rail.setPointerCapture(e.pointerId)});
+rail.addEventListener('pointermove',function(e){if(!drag)return;var k=scale(),now=performance.now(),dx=(e.clientX-lx)/k;off-=dx;var dt=Math.max(1,now-lt)/1000;vel=-dx/dt*.6+vel*.4;lx=e.clientX;lt=now});
+function up(){if(!drag)return;drag=false;rail.classList.remove('drag')}
+rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);
+function mobile(){return innerWidth<=820}
+function scale(){return mobile()?rail.clientWidth/640:rail.clientWidth/1440}
+function setRU(){sec.style.setProperty('--ru',(sec.clientWidth/1440)+'px')}
+setRU();addEventListener('resize',setRU);
+function rq(x0,y0,x1,y1,x2,y2){return ' Q'+x1.toFixed(1)+' '+y1.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)}
+function draw(){
+ var k=scale(),W=rail.clientWidth,H=rail.clientHeight,mid=H/2,mob=mobile();
+ for(var i=0;i<N;i++){
+  var t=((i*PITCH-off)%LOOP+LOOP)%LOOP-LOOP/2;
+  var x=720+t*(1+.083*Math.pow(t/706,2)),d=Math.abs(x-720)/706,w=170+48*d*d;
+  var xl=x-w/2,xr=x+w/2,ql=Math.abs(xl-720)/706,qr=Math.abs(xr-720)/706;
+  var hl=280+92*Math.pow(ql,2.6),hr=280+92*Math.pow(qr,2.6),cy=(mob?0:-12*d*d);
+  var px=(xl-720)*k+W/2,pw=w*k,hL=hl*k,hR=hr*k,top=Math.min(-hL,-hR)/2,boxH=Math.max(hL,hR);
+  var c=cards[i],el=c.el;
+  if(px>W+20||px+pw<-20){el.style.visibility='hidden';continue}
+  el.style.visibility='';
+  var by=mid+cy*k+top;
+  el.style.width=pw+'px';el.style.height=boxH+'px';el.style.transform='translate('+px.toFixed(1)+'px,'+by.toFixed(1)+'px)';
+  var r=15*k,yLt=(boxH-hL)/2,yRt=(boxH-hR)/2,yLb=yLt+hL,yRb=yRt+hR;
+  var pth='M'+r+' '+(yLt+r*(yRt-yLt)/pw).toFixed(1)+
+   ' L'+(pw-r).toFixed(1)+' '+(yRt-r*(yRt-yLt)/pw).toFixed(1)+rq(0,0,pw,yRt,pw,yRt+r)+
+   ' L'+pw.toFixed(1)+' '+(yRb-r).toFixed(1)+rq(0,0,pw,yRb,pw-r,yRb+r*(yLb-yRb)/pw)+
+   ' L'+r+' '+(yLb-r*(yLb-yRb)/pw).toFixed(1)+rq(0,0,0,yLb,0,yLb-r)+
+   ' L0 '+(yLt+r).toFixed(1)+rq(0,0,0,yLt,r,yLt+r*(yRt-yLt)/pw)+' Z';
+  el.style.clipPath="path('"+pth+"')";el.style.webkitClipPath="path('"+pth+"')";
+  c.ic.style.left=(12*k+4)+'px';c.ic.style.top=(boxH/2+Math.min(hL,hR)/2-28-14*k)+'px';
+  if(srcOk){
+   var dpr=Math.min(devicePixelRatio||1,2),cw=Math.round(pw*dpr),ch=Math.round(boxH*dpr);
+   if(Math.abs(cw-c.w)>2||Math.abs(ch-c.h)>2){c.cv.width=cw;c.cv.height=ch;c.w=cw;c.h=ch}
+   var sw=(isVid?src.videoWidth:src.naturalWidth)/5,sh=(isVid?src.videoHeight:src.naturalHeight)/2;
+   if(sw>0){var col=i%5,row=Math.floor(i/5),ta=sw/sh,ca=c.w/c.h,cw2=sw,ch2=sh,sx=col*sw,sy=row*sh;
+    if(ca>ta){ch2=sw/ca;sy+=(sh-ch2)/2}else{cw2=sh*ca;sx+=(sw-cw2)/2}
+    try{c.cx.drawImage(src,sx,sy,cw2,ch2,0,0,c.w,c.h);c.cv.classList.add('ok')}catch(e){}}
+  }
+ }
+}
+function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(inView){if(!drag&&!reduce){off+=50*dt+vel*dt;vel*=Math.pow(.05,dt)}draw()}
+ requestAnimationFrame(loop)}
+new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(inView){sec.classList.add('go');draw()}},{threshold:.12}).observe(sec);
+draw();requestAnimationFrame(loop);
+})();
 
 /* reveals */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target===feat){featVis=true;chart(D[cur])}if(e.target!==feat)io.unobserve(e.target)}else if(e.target===feat)featVis=false})},{threshold:.15});
