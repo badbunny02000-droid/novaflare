@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2b8bf2;--blue2:#1f78dc;--ink:#14161c;--mute:#7b7f8a;--line:#e6e7ea;--ease:cubic-bezier(.2,.8,.2,1);
@@ -184,6 +185,59 @@ h1{margin:26px 0 0;font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spaci
 .paybox b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
 .paybox p{margin:2px 0 12px;color:var(--mute);font-size:14.5px}
 
+
+/* CLOSING CTA + FOOTER */
+.end{position:relative;background:#0D0D0D;color:#ADADAD;margin-top:clamp(60px,7vw,110px);overflow:hidden;font-family:"Google Sans Flex","Inter Tight",var(--sans);letter-spacing:-.005em}
+.end-cta{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:clamp(56px,7vw,110px) clamp(20px,5vw,80px) clamp(40px,5vw,70px);min-height:clamp(420px,40vw,600px)}
+.end-copy{position:relative;z-index:2;align-self:center}
+.pill2{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:99px;background:#1D1510;border:1px solid rgba(240,162,76,.45);color:#F0A24C;font-size:14px;font-weight:500}
+.pill2 svg{width:14px;height:14px;fill:#F0A24C}
+.end h2{color:#fff;font-weight:500;font-size:clamp(40px,4.8vw,72px);line-height:1;letter-spacing:-.04em;margin:22px 0 18px}
+.end h2 .ln>span{transition-duration:1.1s}
+.end-copy p{max-width:30em;margin:0 0 30px;font-size:17px;line-height:1.55;color:#ADADAD}
+.gbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:99px;color:#fff;font-weight:500;font-size:16px;
+ background:linear-gradient(180deg,#2C241D,#7A5832);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(240,162,76,.7),inset 0 0 0 1px rgba(240,162,76,.35),0 10px 40px -8px rgba(240,162,76,.55);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.gbtn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(240,162,76,.9),inset 0 0 0 1px rgba(240,162,76,.5),0 16px 50px -8px rgba(240,162,76,.75)}
+.end-alt{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#7D7D7D}
+.end-alt a{color:#E0A165}.end-alt a:hover{color:#F0A24C}
+.editor{position:absolute;right:-2%;top:-4%;width:min(62%,912px);z-index:1;pointer-events:none}
+.editor img{width:100%;height:auto;display:block}
+.end-foot{position:relative;z-index:2;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.6fr;gap:34px;padding:40px clamp(20px,5vw,80px) 0;border-top:1px solid rgba(255,255,255,.07)}
+.fbrand a.lg{display:flex;align-items:center;gap:10px;color:#fff;font-size:22px;font-weight:500;letter-spacing:-.03em}
+.fbrand svg.sail{width:26px;height:26px}
+.fbrand p{margin:14px 0 18px;font-size:14.5px;line-height:1.55;color:#7D7D7D}
+.soc{display:flex;gap:10px}
+.soc a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(224,161,101,.35);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.soc a:hover{border-color:#E0A165;background:rgba(224,161,101,.08)}
+.soc svg{width:16px;height:16px;fill:none;stroke:#E0A165;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fcol h4{margin:4px 0 14px;color:#fff;font-size:14.5px;font-weight:500}
+.fcol a{display:block;padding:5px 0;font-size:14.5px;color:#7D7D7D;transition:color .25s}
+.fcol a:hover{color:#F0A24C}
+.news h4{margin:4px 0 14px;color:#fff;font-size:14.5px;font-weight:500}
+.nf{display:flex;align-items:center;height:50px;border-radius:99px;padding:5px 5px 5px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.nf input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:14.5px}
+.nf input::placeholder{color:#717171}
+.nf button{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f7c98f,#b8783a 55%,#6e4520);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px -4px rgba(240,162,76,.6)}
+.nf button svg{width:16px;height:16px;fill:none;stroke:#1b120a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.news small{display:block;margin-top:10px;color:#717171;font-size:13px}
+.end-bottom{position:relative;height:clamp(260px,30vw,440px);margin-top:20px}
+.hand{position:absolute;height:auto;bottom:clamp(70px,9vw,140px);pointer-events:none;z-index:2;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.hand.l{left:0;width:clamp(170px,30vw,450px)}.hand.r{right:0;width:clamp(165px,29vw,430px)}
+.copy3{position:absolute;left:50%;bottom:clamp(110px,13vw,200px);transform:translateX(-50%);text-align:center;font-size:13.5px;line-height:1.6;color:#717171;z-index:3;white-space:nowrap}
+.copy3 b{display:block;color:#ADADAD;font-weight:500}
+.wordmark{position:absolute;left:50%;bottom:0;transform:translate(-50%,30%);font-size:clamp(90px,20vw,300px);font-weight:300;letter-spacing:-.06em;line-height:1;color:#5A3418;white-space:nowrap;z-index:1;pointer-events:none}
+.end .ea{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.end .editor.ea{transform:perspective(1200px) rotateY(-14deg) rotateX(6deg) scale(.92);transition-duration:1.4s}
+.end.in .ea{opacity:1;transform:none}
+@media (max-width:900px){
+ .end-cta{grid-template-columns:1fr;min-height:0;padding-bottom:0}
+ .editor{position:relative;right:auto;top:auto;width:100%;margin:10px 0 -10%}
+ .end-foot{grid-template-columns:1fr 1fr;gap:28px}
+ .fbrand,.news{grid-column:1/-1}
+ .copy3{bottom:clamp(80px,22vw,130px)}
+}
+@media (prefers-reduced-motion:reduce){.end .ea{opacity:1;transform:none;transition:none}}
+
 @media (max-width:860px){
  .signin{display:none}
  .brand{height:46px}.menu{width:40px;height:40px}.drop{top:50px}
@@ -287,17 +341,42 @@ h1{margin:26px 0 0;font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spaci
  <p class="note">Optional updates after: €5/month. A domain name like yourshop.gr is extra.</p>
 </section>
 
-<section class="sec" id="contact">
- <h2 class="serif rv">Get your free sample</h2>
- <p class="sub rv" style="--d:.06s">Send us your shop name and we'll make a sample in 24 hours. Greek or English.</p>
- <div class="contact rv" style="--d:.12s">
-  <a class="cbtn" href="mailto:ghumn50@gmail.com?subject=Free%20website%20sample"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>Email</a>
-  <a class="cbtn" href="https://wa.me/306949504738?text=Hi%20Jack%2C%20I%20would%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
-  <a class="cbtn" href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+<section class="end" id="contact">
+ <div class="end-cta">
+  <div class="end-copy">
+   <span class="pill2 ea"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Free Sample First</span>
+   <h2><span class="ln"><span>Your new website</span></span><span class="ln"><span>starts now.</span></span></h2>
+   <p class="ea" style="--d:.35s">Send us your shop name. We design a free sample of your new website in 24 hours. You pay only when you love it, safely with PayPal. No cash, no meetings, everything online.</p>
+   <a class="gbtn ea" style="--d:.5s" href="mailto:ghumn50@gmail.com?subject=Free%20website%20sample&amp;body=Hi%20Jack%2C%20my%20shop%20name%20is%3A%20">Get My Free Sample <span aria-hidden="true">→</span></a>
+   <div class="end-alt ea" style="--d:.6s"><span>Or message us:</span><a href="https://wa.me/306949504738?text=Hi%20Jack%2C%20I%20would%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener">Facebook</a><a href="mailto:ghumn50@gmail.com">ghumn50@gmail.com</a></div>
+  </div>
+  <div class="editor ea" style="--d:.55s"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5bc1d856-0342-40d4-b7ca-c490ac20624a.png" alt="" width="912" height="700" loading="lazy"></div>
+ </div>
+ <div class="end-foot">
+  <div class="fbrand ea" style="--d:.1s">
+   <a class="lg" href="#hero"><svg class="sail" viewBox="0 0 24 24"><path d="M12 2L5 17h7z" fill="#F0A24C"/><path d="M13 5l6 12h-6z" fill="#b8783a"/><path d="M3 19h18l-2 3H5z" fill="#E0A165"/></svg>novaflare</a>
+   <p>Modern websites for shops, cafés and salons.<br>Free sample first, pay only when you love it.</p>
+   <div class="soc">
+    <a href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+    <a href="https://wa.me/306949504738" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+    <a href="mailto:ghumn50@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol ea" style="--d:.18s"><h4>Our Work</h4><a href="../v3/work/">Gallery</a><a href="../gelato/">Gelato demo</a><a href="../v3/work/flower/">Fleur demo</a><a href="../v3/work/blendy/">Blendy demo</a></div>
+  <div class="fcol ea" style="--d:.26s"><h4>Prices</h4><a href="#prices">Start · €30</a><a href="#prices">Business · €70</a><a href="#prices">3D Premium · €120</a><a href="https://www.paypal.com/qrcodes/p2pqrc/MXQDB3M2QWMB4" target="_blank" rel="noopener">Pay with PayPal</a></div>
+  <div class="fcol ea" style="--d:.34s"><h4>Contact</h4><a href="mailto:ghumn50@gmail.com">Email</a><a href="https://wa.me/306949504738" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/share/1E2DaHHVJi/" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="news ea" style="--d:.42s"><h4>Free website check</h4>
+   <form class="nf" id="checkForm"><input type="text" id="checkIn" placeholder="yourshop.gr or shop name" aria-label="Your website or shop name"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+   <small>We reply the same day, Greek or English.</small>
+  </div>
+ </div>
+ <div class="end-bottom">
+  <img class="hand l" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4c029f38-d0a0-46d1-9ebc-3edcdaa11fc1.png" alt="" width="582" height="290" loading="lazy">
+  <img class="hand r" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/7eba3f06-a99e-44b8-bd46-7ccfaf6b2363.png" alt="" width="558" height="328" loading="lazy">
+  <div class="copy3">©2026<b>Novaflare Web</b>Websites that win customers.</div>
+  <div class="wordmark" aria-hidden="true">Novaflare</div>
  </div>
 </section>
-
-<footer class="foot"><span>© 2026 Novaflare Web</span><span>Jack · Novaflare Web · Fully online, worldwide</span></footer>
 </div>
 
 <script>
@@ -527,6 +606,14 @@ function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;
  requestAnimationFrame(loop)}
 new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(inView){sec.classList.add('go');draw()}},{threshold:.12}).observe(sec);
 draw();requestAnimationFrame(loop);
+})();
+
+
+/* closing section */
+(function(){var end=document.getElementById('contact');
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting){end.classList.add('in');end.querySelectorAll('.ln').forEach(function(l){l.parentNode.classList.add('in')});o.disconnect()}},{threshold:.12}).observe(end);
+ document.getElementById('checkForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('checkIn').value.trim();
+  location.href='mailto:ghumn50@gmail.com?subject='+encodeURIComponent('Free website check')+'&body='+encodeURIComponent('Hi Jack, please check my website / shop: '+v)});
 })();
 
 /* reveals */
